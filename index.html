@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weckruf Deutsch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#121A3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weckruf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a student's marked-up workbook. Highlighter = what is awake (C1), pen = corrections. Left-aligned, asymmetric two-column sections. Default palette "Strom": navy ink, electric orange marker; a picker in the nav swaps palettes. */
+:root{
+  --paper:#F3F4FA; --card:#FFFFFF; --ink:#121A3A; --muted:#5A6284; --line:#D8DBEA;
+  --marker:#FF9A3C; --on-marker:#121A3A; --pen:#D6245A; --good:#12805A;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C1130; --card:#141B42; --ink:#E9ECFA; --muted:#98A0C6;
+    --line:#262E5C; --marker:#FFA552; --on-marker:#0C1130; --pen:#FF5C8A; --good:#4FD69C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C1130; --card:#141B42; --ink:#E9ECFA; --muted:#98A0C6;
+  --line:#262E5C; --marker:#FFA552; --on-marker:#0C1130; --pen:#FF5C8A; --good:#4FD69C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+body{margin:0; background:var(--paper); color:var(--ink); font:18px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0; line-height:1.02}
+h2{font-size:clamp(34px,5vw,52px); font-weight:800; font-stretch:80%; letter-spacing:-.01em}
+h3{font-size:22px; font-weight:700; font-stretch:90%}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--pen); outline-offset:2px}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+@media (max-width:480px){.wrap{padding:0 16px}}
+
+/* nav */
+nav{position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1.5px solid var(--ink)}
+nav .wrap{display:flex; align-items:center; gap:24px; height:56px}
+.brand{font-family:var(--display); font-weight:800; font-size:22px; font-stretch:80%; text-decoration:none; white-space:nowrap}
+.brand span{background:var(--marker); color:var(--on-marker); padding:0 4px}
+.links{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+.links a{font-family:var(--display); font-size:15px; font-weight:600; text-decoration:none; padding:6px 10px; border-radius:4px; white-space:nowrap}
+.links a:hover{background:var(--marker); color:var(--on-marker)}
+
+/* marker */
+.mark{background-image:linear-gradient(100deg,transparent 0 .5%,var(--marker) 2% 97%,transparent 99%);
+  background-repeat:no-repeat; background-size:100% 100%; background-position:0 0; color:var(--on-marker);
+  -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:.02em .14em; border-radius:2px}
+.mark.on{animation:swipe .6s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes swipe{from{background-size:0% 100%; color:var(--ink)}to{background-size:100% 100%; color:var(--on-marker)}}
+.sleepy{color:var(--muted); background:none}
+.pen{color:var(--pen)}
+
+/* hero */
+header.hero{padding:56px 0 40px}
+.hero-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:48px; align-items:start}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr; gap:32px}}
+.hero h1{font-size:clamp(48px,8.4vw,104px); font-weight:800; font-stretch:75%; letter-spacing:-.02em}
+.hero h1 .mark{color:var(--on-marker)}
+.hero h1 .mark.on{animation-delay:.35s}
+.lede{max-width:34em; margin-top:22px; font-size:20px}
+.lede strong{font-weight:600}
+
+.ladder{background:var(--card); border:1.5px solid var(--ink); border-radius:6px; padding:22px; box-shadow:6px 6px 0 var(--ink)}
+.ladder-top{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.kicker{font-family:var(--display); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.lvls{display:flex; gap:0; border:1.5px solid var(--ink); border-radius:4px; overflow:hidden}
+.lv{border:0; background:transparent; padding:6px 12px; font-family:var(--mono); font-weight:700; font-size:14px; cursor:pointer}
+.lv+.lv{border-left:1.5px solid var(--ink)}
+.lv[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+#ladder-text{display:inline; font-family:var(--display); font-weight:700; font-size:clamp(26px,3vw,34px); line-height:1.2; font-stretch:88%}
+.ladder-stage{min-height:150px; display:flex; align-items:center; margin:18px 0 14px}
+.ladder-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-size:15px; color:var(--muted)}
+
+/* buttons */
+.btn{border:1.5px solid var(--ink); background:var(--ink); color:var(--paper); font-family:var(--display); font-weight:700; font-size:16px; padding:9px 16px; border-radius:4px; cursor:pointer}
+.btn:hover{background:var(--pen); border-color:var(--pen)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--marker); color:var(--on-marker); border-color:var(--ink)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+/* today */
+.today{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:44px}
+@media (max-width:900px){.today{grid-template-columns:1fr}}
+.panel{border-top:1.5px solid var(--ink); padding-top:16px}
+.panel-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap}
+.score-row{display:grid; grid-template-columns:96px 64px 1fr 110px; gap:12px; align-items:center; padding:7px 0; border-bottom:1px solid var(--line); font-size:16px}
+@media (max-width:520px){.score-row{grid-template-columns:84px 58px 1fr} .score-row .gap{grid-column:1/-1; text-align:left!important}}
+.score-row label{font-family:var(--display); font-weight:700}
+.score-row input{width:64px; padding:4px 6px; border:1.5px solid var(--line); border-radius:4px; background:var(--card); font-family:var(--mono); font-variant-numeric:tabular-nums}
+.bar{position:relative; height:12px; background:var(--line); border-radius:2px}
+.bar i{position:absolute; inset:0 auto 0 0; background:var(--ink); border-radius:2px; transition:width .3s}
+.bar b{position:absolute; left:60%; top:-5px; bottom:-5px; width:2px; background:var(--pen)}
+.gap{font-family:var(--mono); font-size:13px; text-align:right; color:var(--pen)}
+.gap.ok{color:var(--good)}
+.note{font-size:14px; color:var(--muted); margin-top:10px}
+#plan{list-style:none; margin:0; padding:0}
+#plan li{display:grid; grid-template-columns:1fr auto auto; gap:14px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); font-size:17px}
+#plan label{display:flex; gap:10px; align-items:center; cursor:pointer}
+#plan input{width:18px; height:18px; accent-color:var(--ink)}
+#plan li.done span.t{text-decoration:line-through; text-decoration-color:var(--pen); text-decoration-thickness:2px; color:var(--muted)}
+#plan .mins{font-family:var(--mono); font-size:13px; color:var(--muted)}
+#plan a{font-family:var(--display); font-weight:700; font-size:15px}
+.streak{font-family:var(--mono); font-size:14px}
+.streak b{background:var(--marker); color:var(--on-marker); padding:0 5px}
+
+/* sections */
+section.mod{padding:64px 0; border-top:1.5px solid var(--ink)}
+.mod-grid{display:grid; grid-template-columns:minmax(220px,1fr) 2.1fr; gap:48px; align-items:start}
+@media (max-width:900px){.mod-grid{grid-template-columns:1fr; gap:24px}}
+.mod-side{position:sticky; top:84px}
+@media (max-width:900px){.mod-side{position:static}}
+.tag{display:inline-block; font-family:var(--mono); font-size:13px; font-weight:700; border:1.5px solid var(--ink); padding:2px 8px; border-radius:3px; margin-bottom:14px}
+.mod-side p{margin-top:14px; color:var(--muted); max-width:30em}
+.mod-side ul{margin:14px 0 0; padding-left:18px; color:var(--muted); font-size:16px}
+.tools{display:grid; gap:28px}
+.card{background:var(--card); border:1.5px solid var(--ink); border-radius:6px; padding:22px}
+.card-head{display:flex; justify-content:space-between; gap:12px; align-items:baseline; margin-bottom:14px; flex-wrap:wrap}
+.meta{font-family:var(--mono); font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+
+/* flashcards */
+.flash{min-height:210px; display:grid; gap:12px; align-content:start}
+.flash .from{font-size:22px}
+.flash .to{font-family:var(--display); font-weight:700; font-size:clamp(24px,2.8vw,30px); font-stretch:88%; line-height:1.2}
+.flash .hint{font-size:15px; color:var(--muted); font-style:italic}
+.cat{font-family:var(--mono); font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+
+/* quiz */
+.q{font-size:22px; margin:8px 0 16px}
+.blank{display:inline-block; min-width:3.5em; border-bottom:2px solid var(--ink); text-align:center}
+.opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+.opt{border:1.5px solid var(--ink); background:transparent; padding:10px 12px; border-radius:4px; cursor:pointer; text-align:left; font-size:17px}
+.opt:hover:not(:disabled){background:var(--marker); color:var(--on-marker)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good); border-color:var(--good); color:#fff}
+.opt.wrong{border-color:var(--pen); color:var(--pen); text-decoration:line-through}
+.ex{margin-top:14px; font-size:16px; min-height:1.5em}
+.ex b{font-weight:600}
+.result{display:grid; gap:10px; justify-items:start}
+.big{font-family:var(--display); font-size:64px; font-weight:800; font-stretch:75%; line-height:1}
+.typed{display:flex; gap:10px; flex-wrap:wrap}
+.typed input{flex:1 1 160px; padding:9px 12px; border:1.5px solid var(--ink); border-radius:4px; background:var(--paper); font-size:18px}
+
+/* lesen */
+.text{font-size:19px; line-height:1.85; max-width:40em}
+.text select{border:1.5px solid var(--ink); border-radius:3px; background:var(--paper); padding:1px 4px; font-size:17px}
+.text select.right{border-color:var(--good); background:color-mix(in srgb,var(--good) 18%,var(--paper))}
+.text select.wrong{border-color:var(--pen); background:color-mix(in srgb,var(--pen) 14%,var(--paper))}
+.tf{display:grid; gap:10px; margin-top:20px; padding-top:16px; border-top:1px solid var(--line)}
+.tf-row{display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; font-size:17px}
+.tf-row .seg{display:flex; border:1.5px solid var(--ink); border-radius:4px; overflow:hidden}
+.tf-row .seg button{border:0; background:transparent; padding:5px 10px; cursor:pointer; font-size:15px; font-family:var(--display); font-weight:600}
+.tf-row .seg button+button{border-left:1.5px solid var(--ink)}
+.tf-row .seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.tf-row.right .seg{border-color:var(--good); box-shadow:0 0 0 2px var(--good)}
+.tf-row.wrong .seg{border-color:var(--pen); box-shadow:0 0 0 2px var(--pen)}
+
+/* hoeren */
+textarea{width:100%; border:1.5px solid var(--ink); border-radius:4px; background:var(--paper); padding:12px; font-size:18px; line-height:1.55; resize:vertical}
+.diff{font-size:20px; line-height:1.7; margin-top:14px}
+.diff .ok{color:var(--good)}
+.diff .miss{color:var(--pen); text-decoration:underline wavy var(--pen); text-underline-offset:4px}
+.extra{font-size:15px; color:var(--muted); margin-top:6px}
+.extra s{color:var(--pen)}
+.status{font-size:14px; color:var(--muted); margin-top:10px}
+.speed{display:flex; gap:6px; align-items:center; font-size:15px}
+.speed select{border:1.5px solid var(--ink); border-radius:4px; background:var(--paper); padding:6px}
+
+/* schreiben */
+.prompt{font-size:18px; border-left:4px solid var(--marker); padding:4px 0 4px 14px; margin-bottom:14px}
+.write-grid{display:grid; grid-template-columns:1.6fr 1fr; gap:20px}
+@media (max-width:760px){.write-grid{grid-template-columns:1fr}}
+.write-grid textarea{min-height:360px}
+.checks{display:grid; gap:0; align-content:start}
+.check{display:grid; grid-template-columns:1fr auto; gap:8px; padding:9px 0; border-bottom:1px solid var(--line); font-size:15px}
+.check .lbl{font-family:var(--display); font-weight:700; font-size:15px}
+.check .det{grid-column:1/-1; color:var(--muted); font-size:14px; line-height:1.4}
+.pill{font-family:var(--mono); font-size:12px; font-weight:700; padding:2px 8px; border-radius:20px; border:1.5px solid currentColor; white-space:nowrap; align-self:start}
+.pill.ok{color:var(--good)}
+.pill.no{color:var(--pen)}
+.timer{font-family:var(--mono); font-size:30px; font-weight:700; font-variant-numeric:tabular-nums}
+.timer.low{color:var(--pen)}
+
+/* sprechen */
+.topic{font-family:var(--display); font-size:clamp(26px,3vw,34px); font-weight:800; font-stretch:82%; line-height:1.1}
+.phases{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:0}
+.phases li{display:grid; grid-template-columns:86px 1fr; gap:14px; padding:10px 8px; border-bottom:1px solid var(--line); transition:background .2s}
+.phases li .when{font-family:var(--mono); font-size:13px; color:var(--muted); padding-top:3px}
+.phases li .what{font-family:var(--display); font-weight:700}
+.phases li .say{font-size:15px; color:var(--muted); font-style:italic; grid-column:2}
+.phases li.now{background:var(--marker); color:var(--on-marker)}
+.phases li.now .when,.phases li.now .say{color:var(--on-marker)}
+.objection{margin-top:16px; font-size:21px; font-style:italic; border-left:4px solid var(--pen); padding:4px 0 4px 14px; min-height:2em}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.chip{font-size:15px; border:1.5px dashed var(--muted); border-radius:20px; padding:3px 11px}
+
+/* 80/20 */
+.levers{list-style:none; padding:0; margin:0; border-top:1.5px solid var(--ink)}
+.lever{display:grid; grid-template-columns:56px 1fr 150px; gap:18px; padding:18px 0; border-bottom:1px solid var(--line); align-items:start}
+.lever .n{font-family:var(--display); font-weight:800; font-size:46px; font-stretch:75%; line-height:.85}
+.lever h3{font-size:21px}
+.lever p{color:var(--muted); font-size:16px; margin-top:6px; max-width:38em}
+.lever p.do{color:var(--ink)}
+.lever p.do b{background:var(--marker); color:var(--on-marker); font-weight:600; padding:0 3px}
+.lever .side{display:grid; gap:8px; justify-items:end; text-align:right}
+.dots{display:flex; gap:4px}
+.dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--ink)}
+.dots i.on{background:var(--ink)}
+.mtag{font-family:var(--mono); font-size:12px; border:1px solid var(--muted); border-radius:3px; padding:1px 6px; color:var(--muted)}
+@media (max-width:600px){.lever{grid-template-columns:40px 1fr}.lever .side{grid-column:2; justify-items:start; text-align:left}}
+.skip-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px 24px; margin:0; padding:0; list-style:none}
+.skip-list li{font-size:16px; padding-left:16px; position:relative}
+.skip-list li::before{content:""; position:absolute; left:0; top:.7em; width:9px; height:2px; background:var(--pen)}
+
+/* wortliste */
+.filters{display:flex; gap:6px; flex-wrap:wrap}
+.fchip{border:1.5px solid var(--ink); background:transparent; border-radius:20px; padding:4px 12px; cursor:pointer; font-family:var(--display); font-weight:600; font-size:15px}
+.fchip:hover{background:var(--marker); color:var(--on-marker)}
+.fchip[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.affix{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:0 28px}
+.affix div{padding:9px 0; border-bottom:1px solid var(--line); font-size:15px; line-height:1.4}
+.affix b{font-family:var(--display); font-size:19px; margin-right:6px}
+.affix .ax{color:var(--muted); display:block; font-style:italic}
+.family{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:0 28px; margin-top:14px}
+.fam-row{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:16px}
+.fam-row b{font-family:var(--display); font-size:17px; white-space:nowrap}
+.fam-row b em{font-style:normal; background:var(--marker); color:var(--on-marker); padding:0 2px}
+.fam-row span{color:var(--muted); text-align:right}
+.search{padding:7px 12px; border:1.5px solid var(--ink); border-radius:4px; background:var(--paper); font-size:16px; flex:1 1 180px}
+#wl{list-style:none; padding:0; margin:14px 0 0; max-height:560px; overflow-y:auto; border-top:1px solid var(--line)}
+.wl-row{display:grid; grid-template-columns:auto 1fr auto; gap:2px 14px; padding:10px 4px; border-bottom:1px solid var(--line); align-items:baseline}
+.wl-row input{width:18px; height:18px; accent-color:var(--good); align-self:center; grid-row:span 2}
+.wl-w{font-family:var(--display); font-weight:700; font-size:18px}
+.wl-en{color:var(--muted); font-size:15px; text-align:right}
+.wl-ex{grid-column:2/-1; font-size:15px; font-style:italic; color:var(--muted)}
+.wl-row.known .wl-w{color:var(--good)}
+.fn{font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; border:1px solid currentColor; border-radius:3px; padding:0 5px; margin-left:8px; color:var(--pen); vertical-align:2px}
+.cover .bar i{background:var(--good)}
+.cover .bar b{display:none}
+.wq-word{font-family:var(--display); font-weight:800; font-size:clamp(30px,4vw,42px); font-stretch:80%; line-height:1.05}
+
+/* strip */
+.strip{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px}
+@media (max-width:900px){.strip{grid-template-columns:1fr}}
+.countdown{font-family:var(--display); font-weight:800; font-size:28px; font-stretch:80%}
+.countdown b{background:var(--marker); color:var(--on-marker); padding:0 6px}
+
+/* umformung */
+.um-src{font-family:var(--display); font-weight:700; font-size:clamp(21px,2.4vw,26px); font-stretch:90%; line-height:1.25; margin:6px 0 12px}
+.um-hint{font-family:var(--mono); font-size:13px; color:var(--pen); margin-bottom:10px}
+.keys{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.key{font-family:var(--mono); font-size:13px; padding:2px 9px; border-radius:20px; border:1.5px solid currentColor}
+.key.ok{color:var(--good)}
+.key.no{color:var(--pen)}
+.model{margin-top:12px; font-size:19px}
+
+/* listening */
+.lq-q{border:0; padding:10px 0; margin:0; border-bottom:1px solid var(--line); min-width:0}
+.lq-q legend{font-weight:600; padding:0; margin-bottom:6px; font-size:17px}
+.lq-q label{display:flex; gap:8px; align-items:baseline; padding:3px 0; cursor:pointer; font-size:17px}
+.lq-q input{accent-color:var(--ink)}
+.lq-q.right legend{color:var(--good)}
+.lq-q.wrong legend{color:var(--pen)}
+.lq-q label.sol{font-weight:700; color:var(--good)}
+details.transcript{margin-top:14px; font-size:16px; color:var(--muted)}
+details.transcript summary{cursor:pointer; font-family:var(--display); font-weight:700; color:var(--ink)}
+
+/* mock */
+.mock-sec{border-top:1.5px solid var(--ink); padding-top:14px; margin-top:22px}
+.mock-sec:first-child{border-top:0; margin-top:0; padding-top:0}
+.rubric{display:grid; gap:0}
+.rub{display:grid; grid-template-columns:1fr auto; gap:6px 16px; padding:10px 0; border-bottom:1px solid var(--line); align-items:center}
+.rub .d{grid-column:1; font-size:14px; color:var(--muted)}
+.rub b{font-family:var(--display)}
+.rub .seg{display:flex; border:1.5px solid var(--ink); border-radius:4px; overflow:hidden; grid-row:span 2}
+.rub .seg button{border:0; background:transparent; width:34px; padding:6px 0; cursor:pointer; font-family:var(--mono); font-weight:700}
+.rub .seg button+button{border-left:1.5px solid var(--ink)}
+.rub .seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.verdict{display:flex; gap:20px; align-items:baseline; flex-wrap:wrap}
+
+/* progress */
+#chart svg{width:100%; height:auto; display:block}
+.legend{display:flex; gap:18px; flex-wrap:wrap; margin-top:10px; font-size:15px}
+.legend span{display:flex; gap:6px; align-items:center}
+.legend i{width:14px; height:4px; border-radius:2px; display:inline-block}
+.heat{display:grid; grid-template-rows:repeat(7,14px); grid-auto-flow:column; grid-auto-columns:14px; gap:4px; overflow-x:auto}
+.heat i{border-radius:3px; background:var(--line)}
+.boxes{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; align-items:end; height:140px}
+.boxes div{display:grid; gap:4px; justify-items:center; align-content:end; height:100%; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.boxes div i{width:100%; background:var(--ink); border-radius:3px 3px 0 0; min-height:2px}
+
+/* palette picker */
+.pal{display:flex; gap:6px; margin-left:auto; flex:none}
+.pal button{width:24px; height:24px; border-radius:50%; border:2px solid var(--ink); cursor:pointer; padding:0; position:relative; overflow:hidden; background:var(--sw-a)}
+.pal button::after{content:""; position:absolute; inset:50% 0 0 0; background:var(--sw-b)}
+.pal button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--pen)}
+@media (max-width:640px){.pal button{width:20px; height:20px}}
+.links a .badge{font-family:var(--mono); font-size:11px; background:var(--pen); color:var(--paper); border-radius:10px; padding:0 6px; margin-left:4px}
+
+/* fehlerheft */
+#fh-list{list-style:none; padding:0; margin:0; border-top:1px solid var(--line); max-height:420px; overflow-y:auto}
+.fh-row{display:grid; grid-template-columns:auto 1fr auto; gap:4px 14px; padding:10px 4px; border-bottom:1px solid var(--line); align-items:baseline; font-size:16px}
+.fh-row .k{font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; color:var(--pen); border:1px solid currentColor; border-radius:3px; padding:0 5px}
+.fh-row .a{font-family:var(--display); font-weight:700}
+.fh-row .x{grid-column:2/-1; font-size:14px; color:var(--muted)}
+.fh-row button{border:0; background:none; color:var(--muted); cursor:pointer; font-size:14px; text-decoration:underline}
+.empty{padding:16px 4px; color:var(--muted)}
+
+footer{border-top:1.5px solid var(--ink); padding:28px 0 48px; color:var(--muted); font-size:15px}
+footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mark.on{animation:none}
+  .bar i,.phases li{transition:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#start">Weck<span>ruf</span></a>
+    <div class="links">
+      <a href="#pareto">80/20</a>
+      <a href="#fehlerheft">Fehlerheft<span class="badge" id="fh-badge" hidden></span></a>
+      <a href="#wortliste">Wortliste</a>
+      <a href="#wortschatz">Wortschatz</a>
+      <a href="#grammatik">Grammatik</a>
+      <a href="#lesen">Lesen</a>
+      <a href="#hoeren">Hören</a>
+      <a href="#schreiben">Schreiben</a>
+      <a href="#sprechen">Sprechen</a>
+      <a href="#pruefung">Prüfung</a>
+      <a href="#fortschritt">Fortschritt</a>
+    </div>
+    <div class="pal" id="pal" role="group" aria-label="Farbschema wählen"></div>
+  </div>
+</nav>
+
+<header class="hero" id="start">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Dein Deutsch ist nicht weg. Es <span class="mark on">schläft</span> nur.</h1>
+        <p class="lede">Rund 50 Punkte in jedem Modul heißt: Das B2 sitzt. Für C1 fehlen dir <strong>etwa 10 Punkte pro Teil</strong>, und die holst du dir mit präziseren Wendungen, sauberem Satzbau und täglicher Routine. Hier trainierst du alle vier Prüfungsteile, jeden Tag ein bisschen.</p>
+      </div>
+      <div class="ladder" aria-labelledby="ladder-k">
+        <div class="ladder-top">
+          <span class="kicker" id="ladder-k">Derselbe Gedanke, vier Niveaus</span>
+          <div class="lvls" role="group" aria-label="Niveau wählen">
+            <button class="lv" data-lv="B1" aria-pressed="false">B1</button>
+            <button class="lv" data-lv="B2" aria-pressed="false">B2</button>
+            <button class="lv" data-lv="C1" aria-pressed="true">C1</button>
+            <button class="lv" data-lv="C2" aria-pressed="false">C2</button>
+          </div>
+        </div>
+        <div class="ladder-stage"><span id="ladder-text" class="mark">Das stellt eine erhebliche Herausforderung dar.</span></div>
+        <div class="ladder-foot">
+          <span id="ladder-count">Satz 1 von 6</span>
+          <button class="btn ghost" id="ladder-next">Nächster Gedanke</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="today">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Dein Sommer-Ergebnis</h3>
+          <span class="meta">bestanden ab 60 / 100 je Modul</span>
+        </div>
+        <div id="scores"></div>
+        <p class="note">Trag deine echten Punkte ein. Das schwächste Modul landet automatisch öfter im Tagesplan.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Heute, ca. 30 Minuten</h3>
+          <span class="streak" id="streak"></span>
+        </div>
+        <ul id="plan"></ul>
+        <p class="note">Aufgaben haken sich ab, sobald du eine Runde beendest. Fortschritt bleibt nur in diesem Browser.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="panel">
+        <div class="panel-head"><h3>Wort des Tages</h3><span class="meta" id="wotd-cat"></span></div>
+        <p class="wq-word" id="wotd-w"></p>
+        <p class="note" id="wotd-x" style="margin-top:6px"></p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Dein Prüfungstermin</h3><label for="exam-date" class="meta">Datum wählen</label></div>
+        <div class="row"><input type="date" id="exam-date" class="search" style="flex:0 1 200px"><span class="countdown" id="exam-left"></span></div>
+        <p class="note" id="exam-note"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="mod" id="pareto">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Strategie · 80/20</span>
+      <h2>Die 20&nbsp;%, die die meisten Punkte bringen</h2>
+      <p>Von 50 auf 60 kommst du nicht, indem du alles ein bisschen besser machst. Ein paar Hebel bringen den Großteil der Punkte. Sortiert nach Wirkung, geschätzt aus der Bewertungslogik der Prüfung.</p>
+    </div>
+    <div class="tools">
+      <ol class="levers" id="levers"></ol>
+      <div class="card">
+        <div class="card-head"><h3>Weniger Zeit investieren in …</h3><span class="meta">die anderen 80 %</span></div>
+        <ul class="skip-list">
+          <li>seltene Einzelwörter ohne Kontext auswendig lernen</li>
+          <li>Grammatiktabellen pauken, ohne damit Sätze zu bauen</li>
+          <li>Serien passiv schauen, ohne Aufgabe oder Notizen</li>
+          <li>an einer schweren Lesen-Frage hängen bleiben</li>
+          <li>jeden Text perfekt machen, statt die Leitpunkte abzuarbeiten</li>
+          <li>beim Sprechen Pausen machen, um den perfekten Satz zu suchen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="fehlerheft">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Fehlerheft · der stärkste 80/20-Hebel</span>
+      <h2>Deine eigenen Fehler zuerst</h2>
+      <p>Jede falsche Antwort aus den Übungen und jedes Wort, das du auf „Noch lernen“ setzt, landet automatisch hier. Deine Fehler zeigen genau, wo deine Punkte verloren gehen. Wiederhol sie, bis sie sitzen.</p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>Wiederholen</h3><span class="meta" id="fh-meta"></span></div>
+        <div id="fh-quiz"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Alle Einträge</h3><button class="btn ghost" id="fh-clear" style="font-size:14px; padding:5px 10px">Alles leeren</button></div>
+        <ul id="fh-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="wortliste">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Wortliste · vor allem Lesen &amp; Hören</span>
+      <h2>Wenige Wörter, große Lücken geschlossen</h2>
+      <p>Drei Abkürzungen: Präfixe und Suffixe verraten die Bedeutung unbekannter Wörter. Zwölf Grundverben ergeben mit Präfixen fast hundert Prüfungsverben. Und eine Kernliste abstrakter Wörter taucht in fast jedem C1-Text auf.</p>
+      <div class="cover" style="margin-top:20px">
+        <div class="row" style="justify-content:space-between"><span class="kicker">Sicher in der Kernliste</span><span class="meta" id="wl-count"></span></div>
+        <div class="bar" style="margin-top:8px" aria-hidden="true"><i id="wl-bar" style="width:0%"></i><b></b></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>1 · Präfix- und Suffix-Logik</h3><span class="meta">Bedeutung erraten statt nachschlagen</span></div>
+        <div class="affix" id="affix"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>2 · Wortfamilien: 12 Verben, viele Bedeutungen</h3><span class="meta" id="fam-meta"></span></div>
+        <div class="filters" id="fam-pick" role="group" aria-label="Grundverb wählen"></div>
+        <div class="family" id="family"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>3 · Kernwortliste</h3><span class="meta">Haken setzen, wenn du es sicher kannst</span></div>
+        <div class="row">
+          <div class="filters" id="wl-cats" role="group" aria-label="Wortart filtern"></div>
+          <input class="search" id="wl-search" type="search" placeholder="Wort oder Bedeutung suchen" aria-label="Wortliste durchsuchen">
+        </div>
+        <ul id="wl"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Abfrage: nur was du noch nicht kannst</h3><span class="meta" id="wq-meta"></span></div>
+        <div id="wq"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="wortschatz">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Wortschatz · für alle vier Module</span>
+      <h2>Vom B2-Satz zur C1-Wendung</h2>
+      <p>Der größte Unterschied zwischen 50 und 65 Punkten im Schreiben und Sprechen ist oft der Ausdruck. Sag die C1-Version laut, bevor du sie aufdeckst.</p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>Redemittel hochstufen</h3><span class="meta" id="rm-meta"></span></div>
+        <div class="flash" id="flash"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn" id="rm-reveal">Aufdecken</button>
+          <button class="btn ghost" id="rm-again" hidden>Nochmal üben</button>
+          <button class="btn ghost" id="rm-ok" hidden>Saß</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Nomen-Verb-Verbindungen</h3><span class="meta">6 pro Runde</span></div>
+        <div id="nvv"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="grammatik">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Grammatik · Lesen &amp; Schreiben</span>
+      <h2>Satzbau, der trägt</h2>
+      <p>Konnektoren wie <em>zumal</em>, <em>sofern</em> und <em>wohingegen</em> machen Texte auf C1-Niveau dicht und logisch. Die Präpositionen hinter den Verben kosten im Lesen-Teil Punkte, wenn sie wackeln.</p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>Umformung: der C1-Klassiker</h3><span class="meta" id="um-meta"></span></div>
+        <div class="filters" id="um-cats" role="group" aria-label="Art der Umformung"></div>
+        <div id="um" style="margin-top:16px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Konnektoren</h3><span class="meta">6 pro Runde</span></div>
+        <div id="konn"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Verben mit Präpositionen</h3><span class="meta">tippen, Enter drücken</span></div>
+        <div id="prep"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="lesen">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Lesen</span>
+      <h2>Lücken mit Logik füllen</h2>
+      <p>Lies erst den ganzen Absatz, dann entscheide. Jede Lücke hängt am Satz davor oder danach: Kasus, Konnektor, feste Wendung.</p>
+      <p>In Lesen und Hören steht die Lösung fast nie wörtlich im Text. Die Umschreibungen trainieren genau das: dieselbe Aussage mit anderen Worten erkennen.</p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>Umschreibungen erkennen</h3><span class="meta">6 pro Runde</span></div>
+        <div id="para"></div>
+      </div>
+      <div class="card">
+        <div class="filters" id="lesen-pick" role="group" aria-label="Text wählen" style="margin-bottom:16px"></div>
+        <div class="card-head"><h3 id="lesen-title"></h3><span class="meta" id="lesen-meta"></span></div>
+        <div class="text" id="lesen-text"></div>
+        <div class="tf" id="lesen-tf"></div>
+        <div class="row" style="margin-top:18px">
+          <button class="btn" id="lesen-check">Auswerten</button>
+          <button class="btn ghost" id="lesen-reset">Zurücksetzen</button>
+        </div>
+        <p class="ex" id="lesen-res" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="hoeren">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Hören</span>
+      <h2>Diktat in Prüfungstempo</h2>
+      <p>Hör den Satz einmal, schreib ihn auf, vergleiche. Diktate trainieren genau das, was im Hören-Teil fehlt: lange Satzklammern bis zum Verb am Ende behalten.</p>
+      <ul><li>Erst normal hören, nur bei Bedarf langsam.</li><li>Großschreibung zählt mit.</li></ul>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>Satz <span id="d-num">1</span> von <span id="d-total">8</span></h3>
+          <div class="speed"><label for="d-rate">Tempo</label>
+            <select id="d-rate"><option value="0.75">langsam</option><option value="0.95" selected>normal</option><option value="1.1">schnell</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" id="d-play">Satz anhören</button>
+          <button class="btn ghost" id="d-next">Nächster Satz</button>
+        </div>
+        <p class="status" id="d-status"></p>
+        <label for="d-input" class="kicker" style="display:block; margin:16px 0 6px">Was hast du gehört?</label>
+        <textarea id="d-input" rows="3" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="d-check">Vergleichen</button>
+          <button class="btn ghost" id="d-show">Lösung zeigen</button>
+        </div>
+        <div class="diff" id="d-diff" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Hörtexte mit Aufgaben</h3><span class="meta">erst die Fragen lesen, dann hören</span></div>
+        <div class="filters" id="ht-pick" role="group" aria-label="Hörtext wählen"></div>
+        <div id="ht" style="margin-top:14px"></div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="ht-check">Auswerten</button><button class="btn ghost" id="ht-reset">Neu starten</button></div>
+        <p class="ex" id="ht-res" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="schreiben">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Schreiben</span>
+      <h2>Schreiben mit Rotstift</h2>
+      <p>Während du schreibst, zählt die Seite mit, was Prüfende auf C1 sehen wollen: Textlänge, Konnektoren, Nominalstil, Konjunktiv und keine Wortwiederholungen.</p>
+      <ul><li>Forumsbeitrag: ca. 230 Wörter</li><li>Formelle E-Mail: ca. 120 Wörter</li></ul>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head">
+          <h3 id="w-type">Forumsbeitrag</h3>
+          <div class="row"><span class="timer" id="w-timer">30:00</span>
+            <select id="w-min" aria-label="Zeit wählen" class="btn ghost" style="padding:7px"><option value="20">20 Min</option><option value="30" selected>30 Min</option><option value="50">50 Min</option></select>
+            <button class="btn" id="w-start">Start</button>
+          </div>
+        </div>
+        <p class="prompt" id="w-prompt"></p>
+        <div class="row" style="margin-bottom:14px"><button class="btn ghost" id="w-new">Andere Aufgabe</button><button class="btn ghost" id="w-copy">Text kopieren</button></div>
+        <div class="write-grid">
+          <div><label for="w-text" class="kicker" style="display:block; margin-bottom:6px">Dein Text</label><textarea id="w-text" spellcheck="true" lang="de" placeholder="Fang einfach an. Der erste Satz muss nicht perfekt sein."></textarea></div>
+          <div class="checks" id="w-checks" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="sprechen">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Sprechen</span>
+      <h2>Vier Minuten, laut</h2>
+      <p>Stell dich hin und sprich wirklich laut. Der Timer zeigt, in welchem Abschnitt deines Vortrags du gerade sein solltest. Danach kommt ein Einwand, auf den du reagierst.</p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><span class="kicker">Vortrag · ca. 4 Minuten</span><span class="timer" id="s-timer">4:00</span></div>
+        <p class="topic" id="s-topic"></p>
+        <div class="row" style="margin-top:16px">
+          <button class="btn" id="s-start">Vortrag starten</button>
+          <button class="btn ghost" id="s-new">Anderes Thema</button>
+        </div>
+        <ol class="phases" id="s-phases"></ol>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Diskussion: Reagier auf den Einwand</h3><span class="timer" id="o-timer">1:00</span></div>
+        <div class="row"><button class="btn" id="o-draw">Einwand ziehen</button></div>
+        <p class="objection" id="o-text">Zieh einen Einwand und antworte 60 Sekunden lang.</p>
+        <div class="chips" id="o-chips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mod" id="pruefung">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Prüfungssimulation</span>
+      <h2>Ein Modul unter echten Bedingungen</h2>
+      <p>Mit Zeitlimit, ohne Hilfen, mit einem Ergebnis von 0 bis 100. Das Ergebnis wird als deine aktuelle Punktzahl übernommen und im Fortschritt gespeichert. So passt sich der Tagesplan an.</p>
+      <ul><li>Lesen und Hören werden automatisch ausgewertet.</li><li>Schreiben und Sprechen bewertest du selbst nach den Kriterien. Sei streng mit dir.</li><li>Alle zwei Wochen ein Modul reicht.</li></ul>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>Modul wählen</h3><span class="timer" id="mock-timer"></span></div>
+        <div class="filters" id="mock-pick" role="group" aria-label="Modul für die Simulation"></div>
+        <div id="mock" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="fortschritt">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Fortschritt</span>
+      <h2>Wo du stehst</h2>
+      <p>Jede Simulation wird ein Punkt im Diagramm. Die rote Linie ist die Bestehensgrenze von 60 Punkten.</p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="card-head"><h3>Simulationen</h3><span class="meta" id="chart-meta"></span></div>
+        <div id="chart"></div>
+        <div class="legend" id="chart-legend"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Übungstage, letzte 12 Wochen</h3><span class="meta" id="heat-meta"></span></div>
+        <div id="heat" class="heat" role="img"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Wiederholungsfächer</h3><span class="meta">Fach 5 = sitzt langfristig</span></div>
+        <div id="boxes" class="boxes"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Fortschritt sichern oder übertragen</h3><span class="meta">z. B. vom Laptop aufs Handy</span></div>
+        <p class="note" style="margin:0 0 12px">Dein Fortschritt liegt nur in diesem Browser. Kopiere ihn hier und füge ihn auf dem anderen Gerät ein.</p>
+        <div class="row"><button class="btn" id="bk-copy">Fortschritt kopieren</button></div>
+        <label for="bk-in" class="kicker" style="display:block; margin:16px 0 6px">Kopierten Fortschritt einfügen</label>
+        <textarea id="bk-in" rows="3" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="bk-load">Laden und ersetzen</button><span class="meta" id="bk-msg" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Weckruf Deutsch · Übungsmaterial für den Weg von B2 zu C1</span>
+    <span>Fortschritt und Entwürfe werden nur lokal in deinem Browser gespeichert.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtTime=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+/* ---------- storage ---------- */
+const KEY='weckruf-v1';
+let S={scores:{lesen:50,hoeren:50,schreiben:50,sprechen:50},days:{},draft:''};
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);S=Object.assign(S,p);S.scores=Object.assign({lesen:50,hoeren:50,schreiben:50,sprechen:50},p.scores||{});}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+
+/* ---------- palettes ---------- */
+const PALETTES={
+ strom:{name:'Strom',
+  light:{paper:'#F3F4FA',card:'#FFFFFF',ink:'#121A3A',muted:'#5A6284',line:'#D8DBEA',marker:'#FF9A3C','on-marker':'#121A3A',pen:'#D6245A',good:'#12805A'},
+  dark:{paper:'#0C1130',card:'#141B42',ink:'#E9ECFA',muted:'#98A0C6',line:'#262E5C',marker:'#FFA552','on-marker':'#0C1130',pen:'#FF5C8A',good:'#4FD69C'}},
+ wald:{name:'Wald',
+  light:{paper:'#F1F4EE',card:'#FFFFFF',ink:'#10241B',muted:'#566B5F',line:'#D3DCD0',marker:'#C2F05E','on-marker':'#10241B',pen:'#D9432B',good:'#1C7A52'},
+  dark:{paper:'#0C1812',card:'#13241B',ink:'#E5EFE8',muted:'#93A89B',line:'#233A2D',marker:'#B4E853','on-marker':'#0C1812',pen:'#FF7A5F',good:'#5BD69A'}},
+ kirsche:{name:'Kirsche',
+  light:{paper:'#FBF2F2',card:'#FFFFFF',ink:'#2B0E16',muted:'#7A5560',line:'#EDD5DA',marker:'#FFB3C7','on-marker':'#2B0E16',pen:'#B3123F',good:'#24775A'},
+  dark:{paper:'#1A0B10',card:'#26121A',ink:'#F6E7EB',muted:'#C29AA6',line:'#43222D',marker:'#FF8FB0','on-marker':'#1A0B10',pen:'#FF6B8E',good:'#5ED3A4'}},
+ klassik:{name:'Klassik (gelb)',
+  light:{paper:'#FAF7EC',card:'#FFFFFF',ink:'#17150F',muted:'#6B6555',line:'#E2DAC2',marker:'#FFE14D','on-marker':'#17150F',pen:'#C92E1C',good:'#2B7A4B'},
+  dark:{paper:'#14130E',card:'#1D1B15',ink:'#EFEADB',muted:'#A39D8A',line:'#343025',marker:'#F0CF2E','on-marker':'#17150F',pen:'#FF6E5A',good:'#5DC48B'}}
+};
+const root=document.documentElement;
+let mq=null;try{mq=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}
+function isDark(){const t=root.getAttribute('data-theme');if(t==='dark')return true;if(t==='light')return false;return !!(mq&&mq.matches);}
+function applyPalette(){
+  const p=PALETTES[S.palette]||PALETTES.strom;const v=p[isDark()?'dark':'light'];
+  Object.entries(v).forEach(([k,c])=>root.style.setProperty('--'+k,c));
+  root.style.colorScheme=isDark()?'dark':'light';
+  $$('#pal button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===(S.palette||'strom'))));
+}
+$('#pal').innerHTML=Object.entries(PALETTES).map(([k,p])=>`<button data-p="${k}" title="${p.name}" aria-label="Farbschema ${p.name}" style="--sw-a:${p.light.ink};--sw-b:${p.light.marker}"></button>`).join('');
+$$('#pal button').forEach(b=>b.onclick=()=>{S.palette=b.dataset.p;save();applyPalette();});
+try{new MutationObserver(applyPalette).observe(root,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
+try{mq&&mq.addEventListener('change',applyPalette);}catch(e){}
+applyPalette();
+
+/* ---------- spaced repetition (Leitner: 5 Fächer) ---------- */
+S.srs=S.srs&&typeof S.srs==='object'?S.srs:{};
+const IV=[0,1,3,7,14,30];
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dkey(d);};
+function srsDue(id){const r=S.srs[id];return !r||r.due<=today();}
+function srsBox(id){return S.srs[id]?S.srs[id].b:0;}
+function srsGrade(id,ok){const b=ok?Math.min(srsBox(id)+1,5):1;S.srs[id]={b,due:addDays(ok?IV[b]:0)};save();return b;}
+
+/* ---------- fehlerheft store ---------- */
+S.errors=Array.isArray(S.errors)?S.errors:[];
+const KIND={nvv:'Nomen-Verb',konn:'Konnektor',prep:'Präposition',wort:'Wort',lesen:'Lesen',para:'Umschreiben',um:'Umformung',hoer:'Hören'};
+const fhId=e=>'fh:'+e.k+':'+e.q;
+const fhDue=()=>S.errors.filter(e=>srsDue(fhId(e)));
+function addError(e){
+  S.srs[fhId(e)]={b:0,due:today()};
+  const i=S.errors.findIndex(x=>x.q===e.q&&x.k===e.k);
+  if(i>=0)S.errors[i].n=(S.errors[i].n||1)+1;else S.errors.unshift(Object.assign({n:1,d:today()},e));
+  save();if(window.__renderFehler)window.__renderFehler();
+}
+
+/* ---------- data ---------- */
+const LADDER=[
+ {B1:'Ich finde das nicht gut.',B2:'Damit bin ich nicht einverstanden.',C1:'Diese Auffassung teile ich nicht.',C2:'Dem kann ich mich beim besten Willen nicht anschließen.'},
+ {B1:'Das ist ein großes Problem.',B2:'Das ist ein ernstes Problem.',C1:'Das stellt eine erhebliche Herausforderung dar.',C2:'Daraus erwächst eine Herausforderung, die sich kaum überschätzen lässt.'},
+ {B1:'Viele Leute denken das.',B2:'Viele Menschen sind dieser Meinung.',C1:'Diese Ansicht ist weit verbreitet.',C2:'Diese Sichtweise genießt breiten Rückhalt in der Bevölkerung.'},
+ {B1:'Wir müssen schnell etwas machen.',B2:'Wir müssen dringend handeln.',C1:'Es besteht dringender Handlungsbedarf.',C2:'Weiteres Zögern können wir uns schlichtweg nicht leisten.'},
+ {B1:'Das hat Vorteile und Nachteile.',B2:'Es gibt sowohl Vor- als auch Nachteile.',C1:'Den Vorteilen stehen gewichtige Nachteile gegenüber.',C2:'Bei aller Begeisterung darf man die Schattenseiten nicht unterschlagen.'},
+ {B1:'Am Ende sage ich: Es ist gut.',B2:'Zum Schluss möchte ich sagen, dass es sinnvoll ist.',C1:'Abschließend lässt sich festhalten, dass sich der Aufwand lohnt.',C2:'Unterm Strich überwiegt der Nutzen bei Weitem.'}
+];
+const REDEMITTEL=[
+ ['Meinung','Ich finde, dass …','Ich vertrete die Auffassung, dass …'],
+ ['Meinung','Ich glaube, das stimmt nicht ganz.','Das halte ich für zu kurz gegriffen.'],
+ ['Meinung','Das ist sicher.','Das steht außer Frage.'],
+ ['Meinung','Viele Leute denken, dass …','Weit verbreitet ist die Ansicht, dass …'],
+ ['Widerspruch','Ich bin nicht einverstanden.','Da muss ich Ihnen entschieden widersprechen.'],
+ ['Widerspruch','Ich verstehe dich, aber …','Ich kann Ihren Standpunkt durchaus nachvollziehen, allerdings …'],
+ ['Widerspruch','Das ist ein gutes Argument.','Dieses Argument ist nicht von der Hand zu weisen.'],
+ ['Widerspruch','Das sehe ich anders.','Hier gehen unsere Ansichten auseinander.'],
+ ['Argument','Das ist wichtig.','Dem kommt eine zentrale Bedeutung zu.'],
+ ['Argument','Das ist ein Problem.','Das stellt eine erhebliche Herausforderung dar.'],
+ ['Argument','Man muss auch an … denken.','Man darf dabei nicht außer Acht lassen, dass …'],
+ ['Argument','Das kommt darauf an.','Das hängt maßgeblich davon ab, ob …'],
+ ['Argument','Das führt zu …','Das hat zur Folge, dass … / Das zieht … nach sich.'],
+ ['Argument','Ein Beispiel ist …','Exemplarisch sei hier … genannt.'],
+ ['Argument','Das hat mit … zu tun.','Das hängt unmittelbar mit … zusammen.'],
+ ['Argument','Es gibt Vorteile und Nachteile.','Den Vorteilen stehen jedoch gewichtige Nachteile gegenüber.'],
+ ['Struktur','Zuerst möchte ich sagen …','Einleitend möchte ich darauf hinweisen, dass …'],
+ ['Struktur','Darüber spricht man viel.','Dieses Thema wird derzeit kontrovers diskutiert.'],
+ ['Struktur','Ich möchte noch etwas sagen.','Ich möchte noch einen weiteren Aspekt ergänzen.'],
+ ['Struktur','Zum Schluss …','Abschließend lässt sich festhalten, dass …'],
+ ['Struktur','Kurz gesagt …','Zusammenfassend lässt sich sagen, dass …'],
+ ['Struktur','Jetzt komme ich zu …','Damit komme ich zum nächsten Punkt: …'],
+ ['E-Mail','Ich schreibe, weil …','Ich wende mich an Sie, da …'],
+ ['E-Mail','Bitte antworten Sie schnell.','Für eine baldige Rückmeldung wäre ich Ihnen sehr dankbar.'],
+ ['E-Mail','Ich bin nicht zufrieden.','Ich muss Ihnen leider mitteilen, dass ich mit … keineswegs zufrieden bin.'],
+ ['E-Mail','Ich will mein Geld zurück.','Ich erwarte daher eine angemessene Erstattung.'],
+ ['Hypothese','Vielleicht ist es besser, wenn …','Es wäre durchaus denkbar, dass …'],
+ ['Hypothese','Wenn das passiert, dann …','Sollte dies eintreten, hätte das zur Folge, dass …'],
+ ['Diskussion','Was meinst du?','Wie stehen Sie zu dieser Frage?'],
+ ['Diskussion','Du hast recht, aber …','Da gebe ich Ihnen teilweise recht, dennoch …'],
+ ['Diskussion','Lass mich noch was sagen.','Darf ich an dieser Stelle kurz einhaken?'],
+ ['Struktur','Das heißt …','Mit anderen Worten: …']
+];
+const NVV=[
+ {q:'eine Entscheidung ___',a:'treffen',d:['machen','geben','stellen'],ex:'<b>eine Entscheidung treffen</b>: sich entscheiden.'},
+ {q:'an einem Vorschlag Kritik ___',a:'üben',d:['machen','sagen','setzen'],ex:'<b>Kritik üben (an + Dat.)</b>: kritisieren.'},
+ {q:'eine Möglichkeit in Betracht ___',a:'ziehen',d:['nehmen','stellen','bringen'],ex:'<b>in Betracht ziehen</b>: als Möglichkeit überlegen.'},
+ {q:'Räume zur Verfügung ___',a:'stellen',d:['geben','legen','setzen'],ex:'<b>zur Verfügung stellen</b>: bereitstellen.'},
+ {q:'Wert auf Pünktlichkeit ___',a:'legen',d:['stellen','setzen','machen'],ex:'<b>Wert legen auf + Akk.</b>: etwas wichtig finden.'},
+ {q:'Nachteile in Kauf ___',a:'nehmen',d:['bringen','ziehen','legen'],ex:'<b>in Kauf nehmen</b>: akzeptieren, obwohl es negativ ist.'},
+ {q:'seine Sorge zum Ausdruck ___',a:'bringen',d:['stellen','setzen','nehmen'],ex:'<b>zum Ausdruck bringen</b>: äußern, zeigen.'},
+ {q:'einen Beitrag zum Klimaschutz ___',a:'leisten',d:['machen','geben','tun'],ex:'<b>einen Beitrag leisten (zu + Dat.)</b>: beitragen.'},
+ {q:'Rücksicht auf andere ___',a:'nehmen',d:['geben','halten','tragen'],ex:'<b>Rücksicht nehmen auf + Akk.</b>: berücksichtigen.'},
+ {q:'Hilfe in Anspruch ___',a:'nehmen',d:['stellen','bringen','halten'],ex:'<b>in Anspruch nehmen</b>: nutzen.'},
+ {q:'die Verantwortung ___',a:'übernehmen',d:['machen','geben','setzen'],ex:'<b>Verantwortung übernehmen</b> (auch: Verantwortung tragen).'},
+ {q:'ein heikles Thema zur Sprache ___',a:'bringen',d:['stellen','legen','ziehen'],ex:'<b>zur Sprache bringen</b>: ansprechen.'},
+ {q:'Einfluss auf die Politik ___',a:'ausüben',d:['machen','stellen','legen'],ex:'<b>Einfluss ausüben auf + Akk.</b>: beeinflussen.'},
+ {q:'die Mitarbeitenden unter Druck ___',a:'setzen',d:['legen','nehmen','machen'],ex:'<b>unter Druck setzen</b>: Druck machen.'},
+ {q:'eine Vereinbarung ___',a:'treffen',d:['machen','stellen','legen'],ex:'<b>eine Vereinbarung treffen</b>: etwas vereinbaren.'},
+ {q:'auf eine frühere Aussage Bezug ___',a:'nehmen',d:['machen','setzen','geben'],ex:'<b>Bezug nehmen auf + Akk.</b>: sich beziehen auf.'},
+ {q:'die Ergebnisse in Frage ___',a:'stellen',d:['setzen','legen','machen'],ex:'<b>in Frage stellen</b>: bezweifeln.'},
+ {q:'Maßnahmen gegen die Wohnungsnot ___',a:'ergreifen',d:['fassen','holen','machen'],ex:'<b>Maßnahmen ergreifen</b> (auch: Maßnahmen treffen).'},
+ {q:'eine wichtige Rolle ___',a:'spielen',d:['machen','haben','tun'],ex:'<b>eine Rolle spielen</b>: wichtig sein.'},
+ {q:'einen Entschluss ___',a:'fassen',d:['machen','nehmen','stellen'],ex:'<b>einen Entschluss fassen</b>: sich entschließen.'}
+];
+const KONN=[
+ {q:'Er hat die Prüfung bestanden, ___ er kaum gelernt hatte.',a:'obwohl',d:['weil','sodass','damit'],ex:'<b>obwohl</b> + Nebensatz: Gegengrund. Verb am Ende.'},
+ {q:'Ich komme gern mit, ___ das Wetter mitspielt.',a:'sofern',d:['sodass','zumal','indem'],ex:'<b>sofern</b> = unter der Bedingung, dass.'},
+ {q:'Die Stadt ist teuer, ___ das Land deutlich günstiger ist.',a:'wohingegen',d:['weshalb','damit','sobald'],ex:'<b>wohingegen</b> stellt zwei Dinge gegenüber.'},
+ {q:'Wir sollten früh losfahren, ___ freitags immer Stau ist.',a:'zumal',d:['sodass','obgleich','falls'],ex:'<b>zumal</b> = besonders weil. Ein zusätzlicher Grund.'},
+ {q:'___ man regelmäßig liest, erweitert man seinen Wortschatz.',a:'Indem',d:['Damit','Obwohl','Sodass'],ex:'<b>indem</b> nennt das Mittel oder die Methode.'},
+ {q:'Je mehr man übt, ___ flüssiger spricht man.',a:'desto',d:['als','wie','dann'],ex:'<b>je … desto / umso</b> + Komparativ. Nach <em>desto</em> kommt das Verb direkt.'},
+ {q:'Das Projekt scheiterte, ___ es gut finanziert war.',a:'obgleich',d:['weil','sofern','damit'],ex:'<b>obgleich</b> ist eine gehobene Variante von <em>obwohl</em>.'},
+ {q:'Die Wohnung ist ___ klein, ___ sie liegt sehr zentral.',a:'zwar … aber',d:['sowohl … als auch','weder … noch','je … desto'],ex:'<b>zwar … aber</b> räumt etwas ein und schränkt dann ein.'},
+ {q:'Er arbeitete so lange, ___ er völlig erschöpft war.',a:'bis',d:['sodass','damit','indem'],ex:'<b>so lange, bis</b>: zeitliche Grenze. <em>so …, dass</em> wäre eine Folge.'},
+ {q:'___ der Kritik hielt die Regierung an ihrem Plan fest.',a:'Trotz',d:['Wegen','Dank','Statt'],ex:'<b>trotz</b> + Genitiv: Gegengrund als Präposition.'},
+ {q:'___ des schlechten Wetters wurde das Konzert abgesagt.',a:'Aufgrund',d:['Trotz','Statt','Anstelle'],ex:'<b>aufgrund</b> + Genitiv: Grund im Nominalstil.'},
+ {q:'Er tat so, ___ hätte er nichts gehört.',a:'als',d:['als ob','wie','ob'],ex:'<b>als</b> + Verb direkt danach (als hätte er …). Mit <em>als ob</em> steht das Verb am Ende.'},
+ {q:'___ ich das gewusst hätte, wäre ich früher gekommen.',a:'Wenn',d:['Ob','Als','Damit'],ex:'Irrealer Bedingungssatz: <b>wenn</b> + Konjunktiv II der Vergangenheit.'},
+ {q:'Sie spart jeden Monat Geld, ___ sie im Sommer reisen kann.',a:'damit',d:['sodass','indem','weil'],ex:'<b>damit</b> nennt ein Ziel, bei unterschiedlichem oder gleichem Subjekt.'},
+ {q:'Es regnete stark, ___ das Spiel unterbrochen werden musste.',a:'sodass',d:['damit','zumal','obwohl'],ex:'<b>sodass</b> nennt eine Folge.'},
+ {q:'Die Zahlen sind gestiegen. ___ bleibt die Lage angespannt.',a:'Dennoch',d:['Deshalb','Zumal','Obwohl'],ex:'<b>dennoch</b> (Hauptsatz, Verb an Position 2) = trotzdem.'},
+ {q:'___ der Diskussion meldete sich niemand zu Wort.',a:'Während',d:['Nachdem','Seit','Sobald'],ex:'<b>während</b> + Genitiv als Präposition. Die anderen sind hier Konjunktionen.'},
+ {q:'Die Mieten steigen. ___ ziehen viele Familien an den Stadtrand.',a:'Infolgedessen',d:['Dagegen','Trotzdem','Zwar'],ex:'<b>infolgedessen</b> = als Folge davon.'}
+];
+const PREP=[
+ {s:'Ich beschäftige mich seit Jahren ___ diesem Thema.',a:['mit'],v:'sich beschäftigen mit + Dat.'},
+ {s:'Das hängt ganz ___ der Situation ab.',a:['von'],v:'abhängen von + Dat.'},
+ {s:'Sie hat sich beim Vermieter ___ den Lärm beschwert.',a:['über'],v:'sich beschweren über + Akk.'},
+ {s:'Viele verzichten inzwischen ___ Fleisch.',a:['auf'],v:'verzichten auf + Akk.'},
+ {s:'Er bewirbt sich ___ eine Stelle in Berlin.',a:['um'],v:'sich bewerben um + Akk.'},
+ {s:'Das Team besteht ___ fünf Personen.',a:['aus'],v:'bestehen aus + Dat.'},
+ {s:'Ich habe mich noch nicht ___ das Klima gewöhnt.',a:['an'],v:'sich gewöhnen an + Akk.'},
+ {s:'Experten warnen ___ den Folgen.',a:['vor'],v:'warnen vor + Dat.'},
+ {s:'Niemand zweifelt ___ ihrer Kompetenz.',a:['an'],v:'zweifeln an + Dat.'},
+ {s:'Sie setzt sich ___ die Rechte von Geflüchteten ein.',a:['für'],v:'sich einsetzen für + Akk.'},
+ {s:'Jeder kann ___ einer Lösung beitragen.',a:['zu'],v:'beitragen zu + Dat.'},
+ {s:'Wir müssen uns kritisch ___ dieser Frage auseinandersetzen.',a:['mit'],v:'sich auseinandersetzen mit + Dat.'},
+ {s:'Er neigt ___ Übertreibungen.',a:['zu'],v:'neigen zu + Dat.'},
+ {s:'Sie hat sich ___ einem Neuanfang entschlossen.',a:['zu'],v:'sich entschließen zu + Dat.'},
+ {s:'Auf ihn kann man sich immer ___.',a:['verlassen'],v:'sich verlassen auf + Akk.: Hier fehlt das Verb!'},
+ {s:'Die Regierung reagierte schnell ___ die Krise.',a:['auf'],v:'reagieren auf + Akk.'},
+ {s:'Es geht ___ die Zukunft unserer Kinder.',a:['um'],v:'es geht um + Akk.'},
+ {s:'Ich bin ___ das Ergebnis sehr gespannt.',a:['auf'],v:'gespannt sein auf + Akk.'},
+ {s:'Die Studie befasst sich ___ den Ursachen von Stress.',a:['mit'],v:'sich befassen mit + Dat.'},
+ {s:'Sie leidet ___ Schlafstörungen.',a:['an','unter'],v:'leiden an (Krankheit) / unter (Belastung) + Dat.'},
+ {s:'Wir haben uns ___ den Preis geeinigt.',a:['auf'],v:'sich einigen auf + Akk.'},
+ {s:'Das Gesetz zielt ___ ab, Emissionen zu senken.',a:['darauf'],v:'abzielen auf + Akk. → darauf, … zu'}
+];
+const LESEN=[
+ 'Wer heute ein Wartezimmer betritt, sieht kaum noch Menschen, die einfach nur dasitzen. Der Griff zum Smartphone ist längst zum Reflex geworden, ',
+ {a:'sobald',d:['obwohl','damit']},
+ ' auch nur eine Minute Leerlauf droht. Psychologinnen und Psychologen betrachten diese Entwicklung mit Sorge, ',
+ {a:'denn',d:['deshalb','trotzdem']},
+ ' gerade die vermeintlich nutzlosen Momente erfüllen eine wichtige Funktion: Muss das Gehirn keine äußeren Reize verarbeiten, ',
+ {a:'schaltet',d:['stellt','legt']},
+ ' es in einen Ruhemodus um, in dem Erinnerungen sortiert und Ideen miteinander verknüpft werden. Nicht ',
+ {a:'ohne',d:['von','aus']},
+ ' Grund berichten viele Menschen, dass ihnen die besten Einfälle unter der Dusche kommen. Langeweile ist ',
+ {a:'demnach',d:['dennoch','dagegen']},
+ ' kein Zustand, den man um jeden Preis vermeiden sollte. Sie ',
+ {a:'regt',d:['bringt','stellt']},
+ ' vielmehr dazu an, sich mit den eigenen Gedanken auseinanderzusetzen. Wer sich ',
+ {a:'dieser',d:['diese','diesen']},
+ ' Erfahrung dauerhaft entzieht, verzichtet womöglich auf eine wertvolle Quelle der Kreativität. Das Handy bewusst wegzulegen, fällt allerdings schwer, ',
+ {a:'zumal',d:['sodass','indem']},
+ ' viele Apps gezielt darauf ausgelegt sind, unsere Aufmerksamkeit zu binden.'
+];
+const LESEN_TF=[
+ {s:'Laut Text ist Langeweile grundsätzlich schädlich.',a:false},
+ {s:'Im Ruhezustand verarbeitet das Gehirn Erinnerungen.',a:true},
+ {s:'Dass das Smartphone schwer wegzulegen ist, liegt auch an der Gestaltung der Apps.',a:true}
+];
+const TEXTS=[
+ {title:'Die Kunst des Nichtstuns',segs:LESEN,tf:LESEN_TF},
+ {title:'Zurück ins Büro?',segs:[
+  'Seit der Pandemie hat sich das Arbeiten von zu Hause in vielen Branchen fest etabliert. Was anfangs als Notlösung galt, ',
+  {a:'erweist',d:['beweist','verweist']},
+  ' sich inzwischen für zahlreiche Unternehmen als dauerhaftes Modell. Beschäftigte schätzen vor allem die gewonnene Zeit, ',
+  {a:'da',d:['falls','bis']},
+  ' der tägliche Arbeitsweg entfällt. Gleichwohl mehren sich kritische Stimmen. Führungskräfte ',
+  {a:'bemängeln',d:['befürworten','bewältigen']},
+  ', dass der informelle Austausch zwischen Kolleginnen und Kollegen zu kurz komme. Einigen Studien ',
+  {a:'zufolge',d:['gegenüber','wegen']},
+  ' leidet zudem die Bindung an das Unternehmen, ',
+  {a:'wenn',d:['ob','als']},
+  ' Mitarbeitende dauerhaft nur digital kommunizieren. Viele Firmen setzen deshalb auf hybride Modelle, ',
+  {a:'bei',d:['mit','für']},
+  ' denen feste Bürotage mit flexiblen Tagen zu Hause kombiniert werden. Ob sich dieser Kompromiss ',
+  {a:'bewährt',d:['bewirkt','bewahrt']},
+  ', wird sich erst in einigen Jahren zeigen. Entscheidend dürfte sein, ',
+  {a:'inwiefern',d:['insofern','sofern']},
+  ' es gelingt, Vertrauen statt Kontrolle in den Mittelpunkt zu ',
+  {a:'stellen',d:['legen','setzen']},
+  '.'
+ ],tf:[
+  {s:'Das Homeoffice gilt heute in vielen Firmen als dauerhafte Lösung.',a:true},
+  {s:'Laut Text fördert die Arbeit von zu Hause den informellen Austausch.',a:false},
+  {s:'Ob hybride Modelle funktionieren, ist bereits wissenschaftlich bewiesen.',a:false}
+ ]},
+ {title:'Mehrsprachigkeit von Anfang an',segs:[
+  'Lange Zeit hielt sich die Befürchtung, Kinder seien mit mehreren Sprachen überfordert. Diese Annahme gilt ',
+  {a:'inzwischen',d:['zunächst','bislang']},
+  ' als widerlegt. Zahlreiche Untersuchungen ',
+  {a:'belegen',d:['beruhen','bestehen']},
+  ', dass mehrsprachig aufwachsende Kinder ihre Aufmerksamkeit flexibler steuern können. Zwar kann es vorkommen, ',
+  {a:'dass',d:['ob','damit']},
+  ' sie anfangs Wörter aus beiden Sprachen mischen, ',
+  {a:'doch',d:['denn','sodass']},
+  ' dieses Phänomen ist kein Zeichen von Verwirrung, sondern Ausdruck sprachlicher Kreativität. ',
+  {a:'Voraussetzung',d:['Vorstellung','Vorschrift']},
+  ' für eine gelungene Entwicklung ist allerdings, dass beide Sprachen im Alltag regelmäßig ',
+  {a:'gebraucht',d:['verbraucht','missbraucht']},
+  ' werden. Eltern sollten ',
+  {a:'daher',d:['dagegen','dabei']},
+  ' nicht auf ihre Herkunftssprache verzichten, ',
+  {a:'nur',d:['erst','noch']},
+  ' weil sie befürchten, ihr Kind könne sonst in der Schule Nachteile haben.'
+ ],tf:[
+  {s:'Die Sorge, Mehrsprachigkeit überfordere Kinder, gilt heute als falsch.',a:true},
+  {s:'Wenn Kinder Sprachen mischen, zeigt das laut Text eine Verwirrung.',a:false},
+  {s:'Der Text rät Eltern, mit dem Kind in ihrer Herkunftssprache zu sprechen.',a:true}
+ ]}
+];
+const LEVERS=[
+ {t:'Jeden Leitpunkt der Aufgabe abarbeiten',m:'Schreiben · Sprechen',h:4,href:'#schreiben',why:'Die Aufgabenerfüllung ist ein eigenes Bewertungskriterium. Ein vergessener Punkt kostet oft mehr als mehrere kleine Grammatikfehler.',do:'Vor dem Schreiben: <b>alle Leitpunkte nummerieren</b> und jedem einen eigenen Absatz geben.'},
+ {t:'Ein festes Gerüst auswendig können',m:'Schreiben · Sprechen',h:5,href:'#wortschatz',why:'Einleitung, Überleitungen, Gegenargument und Schluss sind in jeder Aufgabe gleich. Wer sie fertig im Kopf hat, spart Zeit und klingt sofort nach C1.',do:'<b>12 Redemittel</b> aus „Struktur“ und „Widerspruch“ so lange üben, bis sie automatisch kommen.'},
+ {t:'Signalwörter lesen wie Verkehrsschilder',m:'Lesen · Hören',h:5,href:'#wortliste',why:'Nach allerdings, jedoch, zwar … aber kommt meist die eigentliche Aussage. Genau dort setzen viele Prüfungsfragen an.',do:'In der Kernwortliste den Filter <b>Signalwort</b> wählen und die Funktion jedes Worts lernen.'},
+ {t:'Wortfamilien statt Einzelwörter',m:'Lesen · Hören',h:4,href:'#wortliste',why:'Wer stellen, setzen, ziehen, nehmen mit ihren Präfixen kennt, versteht fast hundert Verben. Präfixlogik erklärt viele unbekannte Wörter ganz ohne Wörterbuch.',do:'<b>Eine Wortfamilie pro Tag</b> durchgehen und zu drei Verben einen eigenen Satz bilden.'},
+ {t:'Erst die Fragen, dann der Text',m:'Lesen · Hören',h:4,href:'#lesen',why:'Wer weiß, was gefragt ist, liest und hört gezielt. Achte auf Synonyme: Der Text sagt es fast nie mit denselben Worten wie die Aufgabe.',do:'Schlüsselwörter der Aufgabe <b>unterstreichen</b> und vorher überlegen, wie man sie umschreiben könnte.'},
+ {t:'Täglich 10 Minuten Diktat',m:'Hören',h:3,href:'#hoeren',why:'Im Deutschen kommt das wichtigste Verb oft erst am Satzende. Diktate trainieren genau dieses Behalten langer Satzklammern.',do:'<b>Drei Sätze pro Tag</b>, nur bei Bedarf langsam anhören.'},
+ {t:'Flüssig vor perfekt',m:'Sprechen',h:4,href:'#sprechen',why:'Lange Pausen und Abbrüche fallen stärker ins Gewicht als ein falscher Artikel. Wer sich selbst korrigieren kann, zeigt zusätzlich Kompetenz.',do:'Den 4-Minuten-Vortrag <b>ohne Stopp</b> durchhalten, auch wenn ein Satz schiefgeht.'},
+ {t:'Nie an einer Frage hängen bleiben',m:'Alle Module',h:3,href:'#lesen',why:'Jede Frage bringt gleich viele Punkte. Zeit an einer schweren Frage fehlt bei drei leichten.',do:'Nach <b>90 Sekunden</b> markieren, weitergehen, am Ende zurückkommen.'}
+];
+const AFFIX=[
+ ['be-','macht ein Verb transitiv (+ Akk.)','antworten auf → etwas beantworten'],
+ ['ver-','falsch, weg oder verändert','sich verlaufen, verschwenden, verbessern'],
+ ['ent-','weg, Gegenteil, Beginn','entfernen, entlasten, entstehen'],
+ ['er-','Ergebnis, Erfolg','erreichen, erarbeiten, erkämpfen'],
+ ['zer-','kaputt, in Teile','zerstören, zerbrechen'],
+ ['miss-','falsch, schlecht','missverstehen, misstrauen'],
+ ['über- (untrennbar)','zu viel, prüfen, hinweg','überschätzen, überprüfen, überwinden'],
+ ['unter- (untrennbar)','zu wenig, unterbrechen','unterschätzen, unterbrechen'],
+ ['durch-','bis zum Ende, gegen Widerstand','durchführen, durchsetzen'],
+ ['nach-','danach, nachprüfen, kopieren','nachweisen, nachfragen, nachahmen'],
+ ['ab-','weg, weniger, Ende','abnehmen, abbauen, ablehnen'],
+ ['aus-','nach außen, ganz zu Ende','ausführen, ausschöpfen'],
+ ['-bar','kann man (Passiv-Bedeutung)','machbar, nachvollziehbar, verzichtbar'],
+ ['-los','ohne','zwecklos, ratlos, bedingungslos'],
+ ['un-','Gegenteil (Adjektive, Nomen)','unumgänglich, Unsicherheit'],
+ ['-ung / -heit / -keit','Nomen, immer feminin: die','entwickeln → die Entwicklung, möglich → die Möglichkeit'],
+ ['-weise','auf diese Art (Adverb)','beispielsweise, schrittweise, teilweise'],
+ ['-mäßig','in Bezug auf, regelmäßig wie','zahlenmäßig, regelmäßig, planmäßig']
+];
+const FAMILIES={
+ stellen:[['dar','to depict, represent'],['fest','to determine, notice'],['her','to produce'],['vor','to introduce; (sich) imagine'],['ein','to hire; adjust; stop'],['um','to switch over'],['bereit','to provide'],['sicher','to ensure'],['zu','to deliver (mail)']],
+ setzen:[['durch','to push through, enforce'],['voraus','to presuppose'],['um','to implement'],['ein','to deploy; (sich) campaign for'],['er','to replace'],['fort','to continue'],['zusammen','to compose'],['aus','to suspend; expose']],
+ ziehen:[['be','to refer to; obtain; move into'],['er','to bring up (children)'],['vor','to prefer'],['ent','to withdraw'],['um','to move house'],['ab','to deduct'],['nach','to follow suit'],['über','to overdraw']],
+ nehmen:[['an','to accept; assume'],['ab','to decrease; take off'],['zu','to increase'],['über','to take over'],['unter','to undertake'],['wahr','to perceive'],['teil','to take part'],['vor','(sich) to resolve to'],['ent','to take from; infer']],
+ halten:[['ent','to contain'],['er','to receive; preserve'],['ver','(sich) to behave'],['unter','to entertain; maintain; chat'],['auf','to stop; (sich) stay'],['ein','to comply with'],['fest','to hold on to; state'],['vor','to reproach'],['zurück','to hold back']],
+ legen:[['fest','to determine, fix'],['dar','to set out, explain'],['aus','to interpret'],['über','to consider'],['wider','to refute'],['zu','to gain, add'],['ab','to take off; pass (an exam)'],['ver','to relocate; postpone']],
+ führen:[['durch','to carry out'],['ein','to introduce'],['aus','to execute; explain in detail'],['zurück','to attribute to (auf)'],['herbei','to bring about'],['an','to cite; lead'],['ver','to tempt']],
+ weisen:[['hin','to point out (auf)'],['nach','to prove'],['ver','to refer (auf)'],['auf','to exhibit, show'],['zurück','to reject'],['be','to prove'],['an','to instruct']],
+ gehen:[['vor','to proceed'],['ein','to address (auf); enter into'],['aus','to assume (von)'],['um','to handle (mit)'],['hervor','to emerge, follow (aus)'],['zurück','to decline'],['ent','to escape, miss'],['über','to pass over; switch (zu)']],
+ sehen:[['ab','to foresee; refrain (von)'],['an','to look at; regard as'],['vor','to plan, provide for'],['über','to overlook'],['ein','to realize, accept'],['ver','to provide with (mit)'],['nach','to check, look up']],
+ schlagen:[['vor','to suggest'],['nach','to look up'],['auf','to open (a book); go up (prices)'],['aus','to turn down (an offer)'],['um','to change suddenly'],['nieder','(sich) to be reflected in'],['ab','to refuse, decline']],
+ fallen:[['auf','to stand out, be noticed'],['aus','to be cancelled'],['ein','to occur to (sb)'],['ent','to be dropped, not apply'],['an','to arise (costs, work)'],['ver','to expire, decay'],['zurück','to fall back']]
+};
+const WORDS=[
+ ['beeinträchtigen','Verb','to impair','Lärm beeinträchtigt die Konzentration.'],
+ ['gewährleisten','Verb','to guarantee','Die Sicherheit muss jederzeit gewährleistet sein.'],
+ ['bewältigen','Verb','to cope with','Sie hat die Krise erstaunlich gut bewältigt.'],
+ ['berücksichtigen','Verb','to take into account','Dabei müssen auch die Kosten berücksichtigt werden.'],
+ ['erfordern','Verb','to require','Diese Aufgabe erfordert viel Geduld.'],
+ ['ermöglichen','Verb','to enable','Das Stipendium ermöglicht ihr ein Studium im Ausland.'],
+ ['verdeutlichen','Verb','to make clear','Das Beispiel verdeutlicht das Problem.'],
+ ['hervorheben','Verb','to emphasize','Die Autorin hebt vor allem die Risiken hervor.'],
+ ['bewirken','Verb','to bring about','Die Reform hat kaum etwas bewirkt.'],
+ ['fördern','Verb','to promote, support','Der Staat fördert erneuerbare Energien.'],
+ ['sich erweisen als','Verb','to prove to be','Die Idee erwies sich als Fehler.'],
+ ['beruhen auf','Verb','to be based on','Die Ergebnisse beruhen auf einer Umfrage.'],
+ ['zurückführen auf','Verb','to attribute to','Der Erfolg ist auf gute Planung zurückzuführen.'],
+ ['betreffen','Verb','to concern, affect','Die Regel betrifft alle Mitarbeitenden.'],
+ ['umfassen','Verb','to comprise','Das Programm umfasst zwölf Kurse.'],
+ ['gelten als','Verb','to be regarded as','Er gilt als Experte auf diesem Gebiet.'],
+ ['bestreiten','Verb','to dispute, deny','Niemand bestreitet, dass es ein Problem gibt.'],
+ ['befürworten','Verb','to advocate','Die Mehrheit befürwortet den Vorschlag.'],
+ ['einräumen','Verb','to concede','Der Minister räumte Fehler ein.'],
+ ['verzeichnen','Verb','to record (a figure)','Die Branche verzeichnet ein deutliches Wachstum.'],
+ ['voraussetzen','Verb','to presuppose','Die Stelle setzt Erfahrung voraus.'],
+ ['verringern','Verb','to reduce','Man will den Verbrauch verringern.'],
+ ['steigern','Verb','to increase','Sport steigert die Leistungsfähigkeit.'],
+ ['sich auswirken auf','Verb','to affect','Stress wirkt sich auf den Schlaf aus.'],
+ ['überwiegen','Verb','to outweigh, predominate','Die Vorteile überwiegen deutlich.'],
+ ['erörtern','Verb','to discuss in depth','Im Seminar wurde die Frage ausführlich erörtert.'],
+ ['ausgehen von','Verb','to assume','Ich gehe davon aus, dass alle kommen.'],
+ ['sich herausstellen','Verb','to turn out','Es stellte sich heraus, dass er recht hatte.'],
+ ['abwägen','Verb','to weigh up','Man muss Nutzen und Risiken sorgfältig abwägen.'],
+ ['anstreben','Verb','to strive for','Die Firma strebt Klimaneutralität an.'],
+ ['bemängeln','Verb','to criticize, find fault','Kunden bemängeln den schlechten Service.'],
+ ['entsprechen','Verb','to correspond to (+ Dat.)','Das entspricht nicht meinen Erwartungen.'],
+ ['die Voraussetzung','Nomen','prerequisite','Gute Deutschkenntnisse sind eine Voraussetzung.'],
+ ['die Auswirkung','Nomen','effect, impact','Die Auswirkungen sind noch nicht absehbar.'],
+ ['der Zusammenhang','Nomen','connection, context','In diesem Zusammenhang ist Folgendes wichtig.'],
+ ['die Maßnahme','Nomen','measure','Die Maßnahmen zeigen erste Wirkung.'],
+ ['der Aufwand','Nomen','effort, expense','Der Aufwand lohnt sich.'],
+ ['die Herausforderung','Nomen','challenge','Das stellt eine große Herausforderung dar.'],
+ ['der Umgang mit','Nomen','handling of','Der Umgang mit Medien will gelernt sein.'],
+ ['der Anteil','Nomen','share, proportion','Der Anteil älterer Menschen steigt.'],
+ ['die Ursache','Nomen','cause','Die Ursache ist bislang unklar.'],
+ ['der Bedarf','Nomen','need, demand','Es besteht großer Bedarf an Pflegekräften.'],
+ ['die Bereitschaft','Nomen','willingness','Die Bereitschaft zur Veränderung fehlt.'],
+ ['der Ansatz','Nomen','approach','Ein neuer Ansatz könnte helfen.'],
+ ['die Einschränkung','Nomen','restriction','Ohne Einschränkung kann ich das nicht empfehlen.'],
+ ['der Vorwurf','Nomen','accusation','Er weist den Vorwurf zurück.'],
+ ['das Anliegen','Nomen','concern, request','Ich habe ein wichtiges Anliegen.'],
+ ['die Auseinandersetzung','Nomen','debate, dispute','Eine kritische Auseinandersetzung mit dem Thema fehlt.'],
+ ['der Wandel','Nomen','change, transformation','Der demografische Wandel betrifft alle.'],
+ ['die Wahrnehmung','Nomen','perception','Die Wahrnehmung der Bürger ist eine andere.'],
+ ['die Belastung','Nomen','burden, strain','Die Belastung für Familien ist hoch.'],
+ ['das Ausmaß','Nomen','extent','Das Ausmaß der Schäden ist enorm.'],
+ ['die Grundlage','Nomen','basis','Auf dieser Grundlage wurde entschieden.'],
+ ['der Rückgang','Nomen','decline','Man verzeichnet einen Rückgang der Geburten.'],
+ ['der Anstieg','Nomen','rise','Der Anstieg der Preise trifft viele.'],
+ ['das Bewusstsein','Nomen','awareness','Das Bewusstsein für Umweltschutz wächst.'],
+ ['der Fortschritt','Nomen','progress','Technischer Fortschritt hat auch Schattenseiten.'],
+ ['die Hinsicht','Nomen','respect (in dieser Hinsicht)','In dieser Hinsicht hat sie recht.'],
+ ['erheblich','Adjektiv','considerable','Die Kosten sind erheblich gestiegen.'],
+ ['maßgeblich','Adjektiv','decisive, significant','Sie war maßgeblich am Erfolg beteiligt.'],
+ ['zunehmend','Adjektiv','increasingly','Das Thema wird zunehmend wichtig.'],
+ ['unumgänglich','Adjektiv','unavoidable','Eine Reform ist unumgänglich.'],
+ ['fragwürdig','Adjektiv','questionable','Diese Methode ist fragwürdig.'],
+ ['nachvollziehbar','Adjektiv','understandable','Ihre Kritik ist durchaus nachvollziehbar.'],
+ ['umstritten','Adjektiv','controversial','Das Gesetz ist politisch umstritten.'],
+ ['vorrangig','Adjektiv','primary, as a priority','Vorrangig geht es um die Sicherheit.'],
+ ['nachhaltig','Adjektiv','sustainable, lasting','Das hat das Vertrauen nachhaltig beschädigt.'],
+ ['ausschlaggebend','Adjektiv','decisive','Ausschlaggebend war der Preis.'],
+ ['wesentlich','Adjektiv','essential, considerably','Das ist wesentlich teurer.'],
+ ['gravierend','Adjektiv','serious, grave','Es gab gravierende Mängel.'],
+ ['zwangsläufig','Adjektiv','inevitably','Das führt zwangsläufig zu Konflikten.'],
+ ['bedenklich','Adjektiv','worrying','Die Entwicklung ist bedenklich.'],
+ ['unverzichtbar','Adjektiv','indispensable','Ehrenamtliche sind unverzichtbar.'],
+ ['herkömmlich','Adjektiv','conventional','Im Vergleich zu herkömmlichen Autos …'],
+ ['bisherig','Adjektiv','previous, so far','Die bisherigen Ergebnisse sind gut.'],
+ ['allerdings','Signalwort','however','Das klingt gut, allerdings ist es teuer.','Gegensatz'],
+ ['jedoch','Signalwort','however','Er versuchte es, jedoch ohne Erfolg.','Gegensatz'],
+ ['hingegen','Signalwort','on the other hand','Sie liebt die Stadt, er hingegen das Land.','Gegensatz'],
+ ['zwar … aber','Signalwort','admittedly … but','Zwar ist es teuer, aber es lohnt sich.','Einräumung'],
+ ['dennoch','Signalwort','nevertheless','Es regnete, dennoch gingen wir los.','Gegensatz'],
+ ['zumal','Signalwort','especially since','Ich bleibe hier, zumal es spät ist.','Grund'],
+ ['folglich','Signalwort','consequently','Er fehlte oft, folglich bestand er nicht.','Folge'],
+ ['demnach','Signalwort','accordingly','Demnach ist die Zahl gestiegen.','Folge'],
+ ['vielmehr','Signalwort','rather','Es ist kein Problem, vielmehr eine Chance.','Korrektur'],
+ ['keineswegs','Signalwort','by no means','Das ist keineswegs sicher.','Verneinung'],
+ ['durchaus','Signalwort','quite, definitely','Das ist durchaus möglich.','Verstärkung'],
+ ['lediglich','Signalwort','merely','Es fehlen lediglich zwei Unterschriften.','Einschränkung'],
+ ['weitgehend','Signalwort','largely','Das Projekt ist weitgehend abgeschlossen.','Einschränkung'],
+ ['vermutlich','Signalwort','presumably','Vermutlich kommt er später.','Vermutung'],
+ ['offenbar','Signalwort','apparently','Offenbar hat niemand etwas bemerkt.','Vermutung'],
+ ['nach wie vor','Signalwort','still','Das Problem besteht nach wie vor.','Zeit'],
+ ['bislang','Signalwort','so far','Bislang gibt es keine Lösung.','Zeit'],
+ ['zudem','Signalwort','moreover','Es ist billig und zudem praktisch.','Ergänzung'],
+ ['insbesondere','Signalwort','especially','Insbesondere Kinder sind betroffen.','Verstärkung'],
+ ['ohnehin','Signalwort','anyway','Ich muss ohnehin in die Stadt.','Ergänzung'],
+ ['gleichwohl','Signalwort','nonetheless','Gleichwohl bleiben Zweifel.','Gegensatz'],
+ ['infolgedessen','Signalwort','as a result','Infolgedessen stiegen die Preise.','Folge']
+];
+const DIKTAT=[
+ 'Angesichts der steigenden Energiepreise denken viele Haushalte darüber nach, wie sie ihren Verbrauch senken können.',
+ 'Es ist keineswegs selbstverständlich, dass ältere Menschen mit digitalen Angeboten problemlos zurechtkommen.',
+ 'Nachdem die Ergebnisse veröffentlicht worden waren, entbrannte eine heftige Debatte über die Methodik.',
+ 'Je früher Kinder mit mehreren Sprachen in Berührung kommen, desto leichter fällt ihnen später das Lernen.',
+ 'Die Maßnahmen, die gestern beschlossen wurden, treten voraussichtlich erst im kommenden Frühjahr in Kraft.',
+ 'Ob sich dieser Ansatz langfristig bewährt, lässt sich zum jetzigen Zeitpunkt kaum abschätzen.',
+ 'Viele Beschäftigte wünschen sich mehr Flexibilität, ohne dabei auf soziale Kontakte verzichten zu müssen.',
+ 'Hätte man die Bevölkerung rechtzeitig einbezogen, wäre der Widerstand vermutlich geringer ausgefallen.',
+ 'Entscheidend ist nicht, wie viel man lernt, sondern wie regelmäßig man es tut.',
+ 'Die Studie kommt zu dem Schluss, dass ausreichend Schlaf die Gedächtnisleistung erheblich steigert.',
+ 'Trotz zahlreicher Bemühungen ist es bislang nicht gelungen, den Fachkräftemangel nennenswert zu verringern.',
+ 'Wer sich für ein Ehrenamt entscheidet, erhält oft mehr zurück, als er ursprünglich erwartet hatte.'
+];
+const PROMPTS=[
+ {t:'Forumsbeitrag',w:230,p:'Immer mehr Städte sperren ihre Innenstädte für Autos. Schreiben Sie einen Beitrag für ein Online-Forum: Nennen Sie Gründe für diese Entwicklung, wägen Sie Vor- und Nachteile ab, beschreiben Sie die Situation in Ihrem Heimatland und nehmen Sie begründet Stellung.'},
+ {t:'Forumsbeitrag',w:230,p:'Sollte ein soziales Jahr nach der Schule für alle Pflicht werden? Erläutern Sie, warum diese Frage diskutiert wird, nennen Sie Argumente dafür und dagegen, vergleichen Sie mit Ihrem Heimatland und äußern Sie Ihre eigene Meinung.'},
+ {t:'Forumsbeitrag',w:230,p:'Künstliche Intelligenz im Unterricht: Chance oder Risiko? Beschreiben Sie, wie KI heute beim Lernen genutzt wird, wägen Sie Chancen und Gefahren ab und machen Sie einen Vorschlag, wie Schulen damit umgehen sollten.'},
+ {t:'Forumsbeitrag',w:230,p:'In mehreren Ländern wird die Vier-Tage-Woche getestet. Erklären Sie, was dafür spricht, welche Probleme entstehen können, wie die Arbeitswelt in Ihrem Heimatland aussieht und ob Sie das Modell befürworten.'},
+ {t:'Formelle E-Mail',w:120,p:'Sie haben an einem Wochenendseminar teilgenommen, das nicht der Beschreibung im Programm entsprach. Schreiben Sie an die Veranstalterin: Beschreiben Sie das Problem, erklären Sie, was Sie erwartet hatten, und formulieren Sie eine Forderung.'},
+ {t:'Formelle E-Mail',w:120,p:'Sie möchten Ihren Mietvertrag aus beruflichen Gründen vorzeitig beenden. Schreiben Sie an die Hausverwaltung: Nennen Sie den Grund, schlagen Sie einen Termin vor und bitten Sie um eine Nachmieter-Regelung.'}
+];
+const TOPICS=[
+ {t:'Sollten Innenstädte autofrei werden?',o:['Aber was ist mit älteren Menschen, die auf das Auto angewiesen sind?','Der Einzelhandel in der Innenstadt würde doch massiv darunter leiden.']},
+ {t:'Homeoffice: Fluch oder Segen?',o:['Ohne Büro verliert man doch jeden Kontakt zu den Kollegen.','Zu Hause arbeitet doch niemand wirklich konzentriert.']},
+ {t:'Brauchen wir in Zukunft noch Bargeld?',o:['Wer nur digital bezahlt, macht sich komplett gläsern.','Ohne Bargeld verlieren viele Menschen den Überblick über ihre Ausgaben.']},
+ {t:'Sollte Fast Fashion stärker reguliert werden?',o:['Viele Familien können sich teure Kleidung schlicht nicht leisten.','Strengere Regeln würden Arbeitsplätze in ärmeren Ländern vernichten.']},
+ {t:'Muss Massentourismus begrenzt werden?',o:['Viele Regionen leben doch fast ausschließlich vom Tourismus.','Reisen darf nicht zum Privileg der Reichen werden.']},
+ {t:'Ein soziales Pflichtjahr für alle jungen Menschen?',o:['Ein Pflichtjahr ist ein Eingriff in die persönliche Freiheit.','Junge Leute verlieren dadurch ein ganzes Jahr für Ausbildung oder Studium.']}
+];
+/* ---- Umformung ---- */
+const UMF_I={
+ 'Nominalisierung':'Forme den Nebensatz in eine Präpositionalgruppe um.',
+ 'Verbalisierung':'Forme die Präpositionalgruppe in einen Nebensatz um.',
+ 'Passiv-Ersatz':'Forme mit der angegebenen Struktur um.',
+ 'Partizip':'Forme um: Relativsatz ↔ Partizipialattribut.'
+};
+const UMF=[
+ {c:'Nominalisierung',s:'Weil die Preise steigen, kaufen viele weniger.',m:'Aufgrund steigender Preise kaufen viele weniger.',k:[['aufgrund','wegen'],['steigender preise']]},
+ {c:'Nominalisierung',s:'Nachdem er sein Studium abgeschlossen hatte, zog er nach Wien.',m:'Nach dem Abschluss seines Studiums zog er nach Wien.',k:[['nach dem abschluss','nach abschluss'],['studiums']]},
+ {c:'Nominalisierung',s:'Obwohl es stark regnete, fand das Fest statt.',m:'Trotz des starken Regens fand das Fest statt.',k:[['trotz'],['starken regens']]},
+ {c:'Nominalisierung',s:'Wenn man die Regeln nicht einhält, droht eine Strafe.',m:'Bei Nichteinhaltung der Regeln droht eine Strafe.',k:[['bei nichteinhaltung','bei nicht-einhaltung'],['der regeln']]},
+ {c:'Nominalisierung',s:'Damit die Umwelt geschützt wird, gelten neue Gesetze.',m:'Zum Schutz der Umwelt gelten neue Gesetze.',k:[['zum schutz'],['der umwelt']]},
+ {c:'Nominalisierung',s:'Indem man regelmäßig übt, verbessert man sich.',m:'Durch regelmäßiges Üben verbessert man sich.',k:[['durch regelmäßiges üben']]},
+ {c:'Nominalisierung',s:'Bevor die Prüfung beginnt, müssen alle Handys ausgeschaltet werden.',m:'Vor Beginn der Prüfung müssen alle Handys ausgeschaltet werden.',k:[['vor beginn','vor dem beginn'],['der prüfung']]},
+ {c:'Nominalisierung',s:'Seitdem das Gesetz eingeführt wurde, sinkt die Zahl der Unfälle.',m:'Seit der Einführung des Gesetzes sinkt die Zahl der Unfälle.',k:[['seit der einführung','seit einführung'],['des gesetzes']]},
+ {c:'Nominalisierung',s:'Falls es Probleme gibt, wenden Sie sich an uns.',m:'Bei Problemen wenden Sie sich an uns.',k:[['bei problemen']]},
+ {c:'Nominalisierung',s:'Während die Konferenz stattfand, blieb das Büro geschlossen.',m:'Während der Konferenz blieb das Büro geschlossen.',k:[['während der konferenz']]},
+ {c:'Verbalisierung',s:'Wegen der hohen Mieten ziehen viele aufs Land.',m:'Weil die Mieten hoch sind, ziehen viele aufs Land.',k:[['weil','da'],['mieten'],['hoch sind']]},
+ {c:'Verbalisierung',s:'Trotz intensiver Vorbereitung fiel er durch.',m:'Obwohl er sich intensiv vorbereitet hatte, fiel er durch.',k:[['obwohl','obgleich'],['vorbereitet']]},
+ {c:'Verbalisierung',s:'Nach der Ankunft des Zuges stiegen alle aus.',m:'Nachdem der Zug angekommen war, stiegen alle aus.',k:[['nachdem'],['angekommen war']]},
+ {c:'Verbalisierung',s:'Zur Verbesserung der Luftqualität werden Fahrverbote verhängt.',m:'Um die Luftqualität zu verbessern, werden Fahrverbote verhängt.',k:[['um','damit'],['luftqualität'],['verbessern','verbessert']]},
+ {c:'Verbalisierung',s:'Bei schlechtem Wetter fällt der Ausflug aus.',m:'Wenn das Wetter schlecht ist, fällt der Ausflug aus.',k:[['wenn','falls'],['wetter schlecht ist']]},
+ {c:'Verbalisierung',s:'Durch den Ausbau der Radwege soll der Autoverkehr sinken.',m:'Indem die Radwege ausgebaut werden, soll der Autoverkehr sinken.',k:[['indem','dadurch dass'],['radwege'],['ausgebaut']]},
+ {c:'Verbalisierung',s:'Vor der Unterzeichnung des Vertrags sollten Sie alles genau lesen.',m:'Bevor Sie den Vertrag unterzeichnen, sollten Sie alles genau lesen.',k:[['bevor','ehe'],['vertrag'],['unterzeichnen','unterschreiben']]},
+ {c:'Passiv-Ersatz',h:'sich lassen',s:'Das Problem kann gelöst werden.',m:'Das Problem lässt sich lösen.',k:[['lässt sich lösen']]},
+ {c:'Passiv-Ersatz',h:'sein + zu + Infinitiv',s:'Die Anträge müssen bis Freitag eingereicht werden.',m:'Die Anträge sind bis Freitag einzureichen.',k:[['sind'],['einzureichen']]},
+ {c:'Passiv-Ersatz',h:'Adjektiv auf -bar',s:'Dieser Fehler kann nicht vermieden werden.',m:'Dieser Fehler ist nicht vermeidbar. / … ist unvermeidbar.',k:[['nicht vermeidbar','unvermeidbar']]},
+ {c:'Passiv-Ersatz',h:'Adjektiv auf -bar',s:'Die Ergebnisse können leicht überprüft werden.',m:'Die Ergebnisse sind leicht überprüfbar.',k:[['leicht überprüfbar']]},
+ {c:'Passiv-Ersatz',h:'sich lassen',s:'Das Gerät kann man einfach bedienen.',m:'Das Gerät lässt sich einfach bedienen.',k:[['lässt sich'],['bedienen']]},
+ {c:'Passiv-Ersatz',h:'sein + zu + Infinitiv',s:'Die Regeln müssen beachtet werden.',m:'Die Regeln sind zu beachten.',k:[['sind zu beachten']]},
+ {c:'Passiv-Ersatz',h:'sein + zu + Infinitiv',s:'Man kann diese Entwicklung kaum aufhalten.',m:'Diese Entwicklung ist kaum aufzuhalten.',k:[['ist kaum aufzuhalten']]},
+ {c:'Partizip',h:'→ Partizipialattribut',s:'die Studie, die gestern veröffentlicht wurde',m:'die gestern veröffentlichte Studie',k:[['gestern veröffentlichte studie']]},
+ {c:'Partizip',h:'→ Partizipialattribut',s:'die Kosten, die ständig steigen',m:'die ständig steigenden Kosten',k:[['ständig steigenden kosten']]},
+ {c:'Partizip',h:'→ Partizipialattribut (zu + Partizip I)',s:'das Problem, das gelöst werden muss',m:'das zu lösende Problem',k:[['zu lösende problem']]},
+ {c:'Partizip',h:'→ Relativsatz',s:'die gestern eröffnete Ausstellung',m:'die Ausstellung, die gestern eröffnet wurde',k:[['ausstellung die'],['eröffnet wurde','eröffnet worden ist']]},
+ {c:'Partizip',h:'→ Relativsatz',s:'die in Deutschland lebenden Studierenden',m:'die Studierenden, die in Deutschland leben',k:[['studierenden die'],['in deutschland leben']]},
+ {c:'Partizip',h:'→ Relativsatz',s:'eine nicht zu unterschätzende Gefahr',m:'eine Gefahr, die nicht unterschätzt werden darf',k:[['gefahr die'],['nicht unterschätzt werden']]}
+];
+/* ---- Umschreibungen ---- */
+const PARA=[
+ {q:'„Die Maßnahme stieß auf breite Ablehnung.“',a:'Viele lehnten die Maßnahme ab.',d:['Viele begrüßten die Maßnahme.','Kaum jemand kannte die Maßnahme.'],ex:'<b>auf Ablehnung stoßen</b> = abgelehnt werden.'},
+ {q:'„Er hat die Frist verstreichen lassen.“',a:'Er hat die Frist nicht genutzt.',d:['Er hat die Frist verlängert.','Er hat die Frist eingehalten.'],ex:'<b>verstreichen lassen</b> = ungenutzt vorbeigehen lassen.'},
+ {q:'„Das Angebot ist an keine Bedingungen geknüpft.“',a:'Für das Angebot gibt es keine Voraussetzungen.',d:['Das Angebot gilt nur kurze Zeit.','Das Angebot hat einige Einschränkungen.'],ex:'<b>an Bedingungen geknüpft sein</b> = Bedingungen haben.'},
+ {q:'„Von einer Einigung kann keine Rede sein.“',a:'Man hat sich keineswegs geeinigt.',d:['Über die Einigung wird nicht gesprochen.','Die Einigung steht kurz bevor.'],ex:'<b>Davon kann keine Rede sein</b> = das ist überhaupt nicht der Fall.'},
+ {q:'„Die Zahl der Bewerbungen blieb hinter den Erwartungen zurück.“',a:'Es gab weniger Bewerbungen als erwartet.',d:['Es gab mehr Bewerbungen als erwartet.','Die Bewerbungen kamen zu spät.'],ex:'<b>hinter den Erwartungen zurückbleiben</b> = schlechter sein als erwartet.'},
+ {q:'„Sie ließ sich nicht beirren.“',a:'Sie blieb bei ihrem Kurs.',d:['Sie war sich unsicher.','Sie ließ sich überzeugen.'],ex:'<b>sich nicht beirren lassen</b> = sich nicht verunsichern lassen.'},
+ {q:'„Der Erfolg ist nicht zuletzt dem Team zu verdanken.“',a:'Das Team hat wesentlich zum Erfolg beigetragen.',d:['Das Team war zuletzt erfolgreich.','Das Team hat sich nicht bedankt.'],ex:'<b>nicht zuletzt</b> = auch und besonders.'},
+ {q:'„Das Projekt steht auf der Kippe.“',a:'Es ist unsicher, ob das Projekt weitergeht.',d:['Das Projekt ist abgeschlossen.','Das Projekt läuft hervorragend.'],ex:'<b>auf der Kippe stehen</b> = gefährdet, unsicher sein.'},
+ {q:'„Die Kritik ist nicht von der Hand zu weisen.“',a:'Die Kritik ist berechtigt.',d:['Die Kritik wird abgelehnt.','Die Kritik ist übertrieben.'],ex:'<b>nicht von der Hand zu weisen</b> = man kann es nicht bestreiten.'},
+ {q:'„Er hielt sich mit seiner Meinung zurück.“',a:'Er äußerte seine Meinung kaum.',d:['Er änderte seine Meinung.','Er widersprach laut.'],ex:'<b>sich zurückhalten</b> = sich nicht (stark) äußern.'},
+ {q:'„Die Preise haben sich binnen eines Jahres verdoppelt.“',a:'Innerhalb eines Jahres sind die Preise auf das Doppelte gestiegen.',d:['Die Preise steigen seit zwei Jahren.','Die Preise sind um die Hälfte gesunken.'],ex:'<b>binnen</b> = innerhalb.'},
+ {q:'„Das kommt für mich nicht infrage.“',a:'Das lehne ich ab.',d:['Danach frage ich nach.','Das ist mir unklar.'],ex:'<b>nicht infrage kommen</b> = keine Möglichkeit sein.'},
+ {q:'„Die Ergebnisse lassen zu wünschen übrig.“',a:'Die Ergebnisse sind nicht zufriedenstellend.',d:['Die Ergebnisse übertreffen alle Wünsche.','Die Ergebnisse fehlen noch.'],ex:'<b>zu wünschen übrig lassen</b> = nicht gut genug sein.'},
+ {q:'„Es bleibt abzuwarten, ob die Reform greift.“',a:'Ob die Reform wirkt, ist noch offen.',d:['Die Reform wirkt bereits.','Die Reform wurde abgesagt.'],ex:'<b>greifen</b> (Maßnahme) = wirken. <b>Es bleibt abzuwarten</b> = man weiß es noch nicht.'},
+ {q:'„Er hat das Angebot ausgeschlagen.“',a:'Er hat das Angebot abgelehnt.',d:['Er hat das Angebot angenommen.','Er hat das Angebot überarbeitet.'],ex:'<b>ausschlagen</b> = ablehnen (aus der Wortfamilie schlagen).'},
+ {q:'„Die neuen Regeln entfallen ab März.“',a:'Ab März gelten die neuen Regeln nicht mehr.',d:['Ab März gelten neue Regeln.','Im März fallen die Regeln auf.'],ex:'<b>entfallen</b> = wegfallen, nicht mehr gelten.'}
+];
+/* ---- Hörtexte ---- */
+const HOER=[
+ {title:'Radiobeitrag: Repair-Cafés',text:'In immer mehr Städten treffen sich Menschen in sogenannten Repair-Cafés, um kaputte Geräte gemeinsam zu reparieren. Die Idee stammt ursprünglich aus den Niederlanden und hat sich inzwischen weltweit verbreitet. Ehrenamtliche Helferinnen und Helfer stellen ihr Wissen kostenlos zur Verfügung, die Besucher bringen ihre defekten Toaster, Fahrräder oder Kleidungsstücke mit. Dabei geht es nicht nur ums Geldsparen. Viele Teilnehmende betonen, dass sie vor allem das Gefühl schätzen, etwas selbst in der Hand zu haben, statt es einfach wegzuwerfen. Kritiker wenden allerdings ein, dass Hersteller ihre Produkte zunehmend so bauen, dass eine Reparatur kaum möglich ist. Die Europäische Union hat deshalb Regeln beschlossen, die ein Recht auf Reparatur stärken sollen. Ob diese Vorgaben ausreichen, wird sich zeigen.',q:[
+  {q:'Woher stammt die Idee der Repair-Cafés?',a:'aus den Niederlanden',d:['aus Deutschland','aus den USA']},
+  {q:'Was schätzen viele Teilnehmende am meisten?',a:'selbst aktiv zu werden, statt wegzuwerfen',d:['das gesparte Geld','neue Geräte günstig zu kaufen']},
+  {q:'Was kritisieren manche?',a:'Produkte werden oft schwer reparierbar gebaut.',d:['Die Helfer sind schlecht ausgebildet.','Die Cafés sind zu teuer.']},
+  {q:'Wie bewertet der Beitrag die EU-Regeln?',a:'Ihre Wirkung ist noch offen.',d:['Sie gehen viel zu weit.','Sie haben das Problem gelöst.']}]},
+ {title:'Vortrag: Schlaf und Lernen',text:'Guten Tag. Ich möchte heute über einen Faktor sprechen, der beim Lernen häufig unterschätzt wird: den Schlaf. Viele Studierende verzichten vor Prüfungen auf Schlaf, weil sie glauben, die zusätzliche Lernzeit bringe mehr. Die Forschung zeigt jedoch das Gegenteil. Während wir schlafen, werden die Informationen des Tages im Gehirn gefestigt und mit vorhandenem Wissen verknüpft. Wer zu wenig schläft, kann neu Gelerntes daher schlechter abrufen. Besonders wirksam ist es übrigens, kurz vor dem Schlafengehen noch einmal zu wiederholen. Ein kurzer Mittagsschlaf von etwa zwanzig Minuten kann ebenfalls helfen. Er sollte aber nicht länger dauern, da man sonst eher müder aufwacht. Mein Rat lautet also: Planen Sie Ihren Schlaf genauso bewusst wie Ihre Lernzeit.',q:[
+  {q:'Warum schlafen viele Studierende vor Prüfungen weniger?',a:'Sie hoffen, mit mehr Lernzeit besser abzuschneiden.',d:['Sie sind zu nervös zum Schlafen.','Sie müssen nebenbei arbeiten.']},
+  {q:'Was passiert laut Vortrag im Schlaf?',a:'Neues Wissen wird gefestigt und verknüpft.',d:['Unwichtige Erinnerungen werden vollständig gelöscht.','Man lernt neue Vokabeln.']},
+  {q:'Wann ist Wiederholen besonders wirksam?',a:'kurz vor dem Schlafengehen',d:['direkt nach dem Aufstehen','während des Mittagsschlafs']},
+  {q:'Was wird über den Mittagsschlaf gesagt?',a:'Er sollte etwa zwanzig Minuten nicht überschreiten.',d:['Er ist grundsätzlich schädlich.','Er sollte mindestens eine Stunde dauern.']}]},
+ {title:'Bericht: Vier Tage arbeiten',text:'In unserer Sendung berichten wir heute über ein Pilotprojekt zur Vier-Tage-Woche. Rund vierzig Unternehmen haben ein halbes Jahr lang getestet, ob ihre Beschäftigten bei vollem Lohn auch in vier Tagen ihre Arbeit schaffen. Das Ergebnis fällt überwiegend positiv aus: Die meisten Firmen berichten von gleichbleibender oder sogar höherer Produktivität. Gleichzeitig sank die Zahl der Krankheitstage. Allerdings zeigte sich auch, dass das Modell nicht für jede Branche geeignet ist. Gerade in der Pflege oder im Einzelhandel, wo Personal vor Ort sein muss, stießen die Betriebe an ihre Grenzen. Die Mehrheit der teilnehmenden Unternehmen will dennoch an dem Modell festhalten, wenn auch teilweise in angepasster Form.',q:[
+  {q:'Wie lange dauerte der Test?',a:'sechs Monate',d:['ein Jahr','vier Wochen']},
+  {q:'Was berichten die meisten Firmen?',a:'Die Produktivität blieb gleich oder stieg.',d:['Die Produktivität sank deutlich.','Die Löhne wurden gekürzt.']},
+  {q:'Wo gab es Schwierigkeiten?',a:'in Branchen, in denen Personal vor Ort sein muss',d:['in großen Industriekonzernen','in der IT-Branche']},
+  {q:'Was planen die meisten Unternehmen?',a:'das Modell weiterzuführen, teils verändert',d:['zur Fünf-Tage-Woche zurückzukehren','die Arbeitszeit weiter zu verkürzen']}]},
+ {title:'Gespräch: Ehrenamt im Museum',text:'Heute bei uns im Studio ist eine Frau, die seit drei Jahren ehrenamtlich in einem Stadtmuseum arbeitet. Sie erzählt, dass sie nach ihrem Renteneintritt zunächst nach einer sinnvollen Beschäftigung gesucht habe. Inzwischen führt sie zweimal pro Woche Schulklassen durch die Ausstellung. Am meisten Freude bereite ihr, wenn Jugendliche, die anfangs gelangweilt wirken, am Ende plötzlich viele Fragen stellen. Gleichzeitig räumt sie ein, dass die Arbeit anstrengender sei als erwartet, weil sie sich ständig in neue Themen einarbeiten müsse. Das Museum könnte ohne Ehrenamtliche viele Angebote gar nicht aufrechterhalten. Sie wünscht sich deshalb mehr Anerkennung, etwa durch kostenlose Fortbildungen.',q:[
+  {q:'Wann hat sie mit dem Ehrenamt begonnen?',a:'nachdem sie in Rente gegangen war',d:['während ihres Studiums','als sie ihre Stelle verloren hatte']},
+  {q:'Was gefällt ihr besonders?',a:'wenn anfangs desinteressierte Jugendliche neugierig werden',d:['dass sie kaum Vorbereitung braucht','dass sie dafür bezahlt wird']},
+  {q:'Was sagt sie über den Aufwand?',a:'Er ist höher, als sie dachte.',d:['Er ist sehr gering.','Er hat in letzter Zeit abgenommen.']},
+  {q:'Was wünscht sie sich?',a:'mehr Wertschätzung, zum Beispiel Fortbildungen',d:['ein festes Gehalt','weniger Führungen pro Woche']}]}
+];
+TEXTS.push(
+ {title:'Ehrenamt im Wandel',segs:[
+  'Das klassische Ehrenamt, bei dem man sich über Jahrzehnte an einen Verein bindet, verliert an Bedeutung. ',
+  {a:'Stattdessen',d:['Trotzdem','Deshalb']},
+  ' suchen vor allem jüngere Menschen nach Möglichkeiten, sich zeitlich begrenzt und projektbezogen ',
+  {a:'einzubringen',d:['einzubeziehen','einzuführen']},
+  '. Vereine stellt das vor neue Herausforderungen, ',
+  {a:'zumal',d:['damit','sobald']},
+  ' viele Aufgaben langfristige Verantwortung erfordern. Wer etwa einen Sportverein ',
+  {a:'leitet',d:['leistet','leidet']},
+  ', kann nicht nach drei Monaten wieder aufhören. Einige Organisationen reagieren darauf, ',
+  {a:'indem',d:['sodass','obwohl']},
+  ' sie Aufgaben in kleinere Einheiten aufteilen. Auf diese Weise ',
+  {a:'lassen',d:['werden','sind']},
+  ' sich auch Menschen gewinnen, die nur wenig Zeit haben. Ob das ausreicht, um den Nachwuchsmangel ',
+  {a:'auszugleichen',d:['auszugeben','auszulösen']},
+  ', ist ',
+  {a:'allerdings',d:['außerdem','ebenfalls']},
+  ' fraglich.'
+ ],tf:[
+  {s:'Jüngere Menschen engagieren sich lieber zeitlich begrenzt.',a:true},
+  {s:'Vereinsvorsitzende dürfen laut Text nach drei Monaten aufhören.',a:false},
+  {s:'Der Text ist sicher, dass kleinere Aufgaben das Nachwuchsproblem lösen.',a:false}
+ ]},
+ {title:'Städte im Hitzestress',segs:[
+  'Die Sommer in Mitteleuropa werden heißer, und besonders in Städten ',
+  {a:'macht',d:['bringt','stellt']},
+  ' sich das bemerkbar. Asphalt und Beton speichern die Wärme, ',
+  {a:'sodass',d:['damit','obwohl']},
+  ' es nachts kaum abkühlt. Stadtplaner setzen deshalb verstärkt auf Grünflächen und Wasser. Bäume spenden nicht nur Schatten, ',
+  {a:'sondern',d:['aber','sowie']},
+  ' kühlen durch Verdunstung auch die Umgebungsluft. Allerdings brauchen sie Jahre, ',
+  {a:'bis',d:['bevor','seit']},
+  ' sie ihre volle Wirkung entfalten. Kurzfristig ',
+  {a:'greifen',d:['grenzen','gelten']},
+  ' Städte daher zu einfacheren Mitteln, etwa öffentlichen Trinkbrunnen oder sogenannten Hitzeplänen. Diese sehen vor, dass besonders ',
+  {a:'gefährdete',d:['gefährliche','gefährdende']},
+  ' Gruppen wie ältere Menschen gezielt informiert und betreut werden. Fachleute ',
+  {a:'betonen',d:['bemühen','bewerben']},
+  ' jedoch, dass solche Maßnahmen den langfristigen Umbau der Städte nicht ersetzen können.'
+ ],tf:[
+  {s:'Städte kühlen nachts schlecht ab, weil Baumaterialien Wärme speichern.',a:true},
+  {s:'Neu gepflanzte Bäume helfen sofort gegen die Hitze.',a:false},
+  {s:'Hitzepläne können den Umbau der Städte laut Fachleuten ersetzen.',a:false}
+ ]}
+);
+PROMPTS.push(
+ {t:'Forumsbeitrag',w:230,p:'Sollten Hausaufgaben an Schulen abgeschafft werden? Erläutern Sie, warum darüber diskutiert wird, nennen Sie Vor- und Nachteile, beschreiben Sie die Situation in Ihrem Heimatland und nehmen Sie Stellung.'},
+ {t:'Formelle E-Mail',w:120,p:'Ihre Stadtbibliothek plant, die Öffnungszeiten am Wochenende zu streichen. Schreiben Sie an die Leitung: Erklären Sie, wofür Sie das Angebot nutzen, welche Folgen die Änderung hätte, und machen Sie einen Gegenvorschlag.'}
+);
+TOPICS.push(
+ {t:'Sollte das Wahlalter auf 16 Jahre gesenkt werden?',o:['Mit 16 sind die meisten doch politisch noch gar nicht informiert.','Dann müsste man auch andere Rechte und Pflichten früher vergeben.']},
+ {t:'Sollten soziale Medien erst ab 16 erlaubt sein?',o:['Ein Verbot lässt sich in der Praxis doch gar nicht kontrollieren.','Jugendliche lernen den Umgang mit Medien nur, wenn sie sie nutzen.']},
+ {t:'Lohnt sich ein Studium heute noch?',o:['Viele Fachkräfte mit Ausbildung verdienen mehr als Akademiker.','Ohne Studienabschluss bleiben einem viele Türen verschlossen.']},
+ {t:'Sollte Fleisch höher besteuert werden?',o:['Das trifft vor allem Menschen mit wenig Geld.','Der Staat sollte nicht vorschreiben, was die Menschen essen.']}
+);
+LEVERS.splice(4,0,{t:'Umformen statt nur erkennen',m:'Lesen · Schreiben',h:4,href:'#grammatik',why:'Nominalisierung, Passiv-Ersatz und Partizipialattribute sind typische C1-Strukturen. Wer sie selbst bilden kann, versteht sie auch in dichten Texten sofort und schreibt sachlicher.',do:'<b>5 Umformungen am Tag</b>, schriftlich und dann laut.'});
+LEVERS.push({t:'Alle zwei Wochen eine Simulation',m:'Alle Module',h:3,href:'#pruefung',why:'Nur unter Zeitdruck merkst du, wo du wirklich stehst. Das Ergebnis steuert deinen Tagesplan.',do:'Jede zweite Woche <b>ein Modul unter Prüfungsbedingungen</b>, im Wechsel.'});
+const PHASES=[
+ {from:0,to:30,what:'Einleitung: Thema und Aufbau nennen',say:'„In meinem Vortrag geht es um die Frage, ob … Zunächst …, anschließend …“'},
+ {from:30,to:90,what:'Situation im Heimatland, Beispiel',say:'„In meinem Heimatland sieht die Lage folgendermaßen aus: … Ein typisches Beispiel ist …“'},
+ {from:90,to:165,what:'Vor- und Nachteile abwägen',say:'„Dafür spricht vor allem, dass … Dem steht jedoch entgegen, dass …“'},
+ {from:165,to:210,what:'Eigene Meinung begründen',say:'„Ich persönlich vertrete die Auffassung, dass … Ausschlaggebend ist für mich …“'},
+ {from:210,to:240,what:'Schluss und Zusammenfassung',say:'„Abschließend lässt sich festhalten, dass … Vielen Dank für Ihre Aufmerksamkeit.“'}
+];
+const WIDERSPRUCH=['Das ist ein berechtigter Einwand, allerdings …','Da muss ich Ihnen widersprechen: …','Das sehe ich etwas anders, denn …','Gerade deshalb halte ich es für wichtig, dass …','Ich verstehe Ihre Bedenken, dennoch …'];
+
+/* ---------- tasks / plan ---------- */
+const SKILLS=['lesen','hoeren','schreiben','sprechen'];
+const NAMES={lesen:'Lesen',hoeren:'Hören',schreiben:'Schreiben',sprechen:'Sprechen'};
+const TASKS={
+ fehler:{t:'Fehlerheft: 5 fällige Einträge wiederholen',h:'#fehlerheft',m:'4 Min'},
+ umform:{t:'5 Umformungen (Nominalstil & Co.)',h:'#grammatik',m:'6 Min'},
+ para:{t:'Umschreibungen erkennen, 1 Runde',h:'#lesen',m:'4 Min'},
+ mock:{t:'Prüfungssimulation: 1 Modul',h:'#pruefung',m:'30–60 Min'},
+ redemittel:{t:'10 Redemittel hochstufen',h:'#wortschatz',m:'5 Min'},
+ wortliste:{t:'15 Kernwörter abfragen + 1 Wortfamilie',h:'#wortliste',m:'6 Min'},
+ nvv:{t:'Nomen-Verb-Verbindungen, 1 Runde',h:'#wortschatz',m:'4 Min'},
+ konn:{t:'Konnektoren, 1 Runde',h:'#grammatik',m:'4 Min'},
+ prep:{t:'Verben mit Präpositionen, 1 Runde',h:'#grammatik',m:'4 Min'},
+ lesen:{t:'Lückentext lösen',h:'#lesen',m:'8 Min'},
+ hoeren:{t:'3 Sätze diktieren',h:'#hoeren',m:'8 Min'},
+ schreiben:{t:'Ein Text auf Zeit',h:'#schreiben',m:'20 Min'},
+ sprechen:{t:'Ein Vortrag, laut, 4 Minuten',h:'#sprechen',m:'8 Min'}
+};
+const dayIndex=()=>Math.floor((new Date().setHours(12,0,0,0))/864e5);
+function plan(){
+  const di=dayIndex();
+  const sk=SKILLS.map((s,i)=>({s,v:+S.scores[s]||0,r:(i+di)%4})).sort((a,b)=>a.v-b.v||a.r-b.r);
+  const base=[di%2?'redemittel':'wortliste',sk[0].s,sk[1].s,['umform','konn','para','nvv','umform','prep'][di%6]];
+  const res=Array.isArray(S.results)?S.results:[];
+  const last=res.length?res[res.length-1].d:null;
+  const mockDue=!last||(Date.parse(today())-Date.parse(last))/864e5>=14;
+  if(mockDue&&new Date().getDay()%6===0)base.push('mock');
+  return fhDue().length?['fehler',...base]:base;
+}
+function streak(){
+  let n=0;const d=new Date();
+  const has=k=>S.days[k]&&Object.values(S.days[k]).some(Boolean);
+  if(!has(dkey(d)))d.setDate(d.getDate()-1);
+  while(has(dkey(d))){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+function renderPlan(){
+  const d=S.days[today()]||{};
+  $('#plan').innerHTML=plan().map(id=>`<li class="${d[id]?'done':''}"><label><input type="checkbox" data-task="${id}" ${d[id]?'checked':''}><span class="t">${TASKS[id].t}</span></label><span class="mins">${TASKS[id].m}</span><a href="${TASKS[id].h}">Los</a></li>`).join('');
+  const n=streak();
+  $('#streak').innerHTML=n?`<b>${n}</b> ${n===1?'Tag':'Tage'} in Folge`:'Heute ist Tag 1';
+}
+function markDone(id,val=true){const t=today();S.days[t]=S.days[t]||{};S.days[t][id]=val;save();renderPlan();}
+$('#plan').addEventListener('change',e=>{if(e.target.dataset.task)markDone(e.target.dataset.task,e.target.checked);});
+
+/* ---------- scores ---------- */
+function gapInfo(v){return v>=60?['bestanden','gap ok']:[`noch ${60-v} Punkte`,'gap'];}
+$('#scores').innerHTML=SKILLS.map(s=>{const v=S.scores[s];const [t,c]=gapInfo(v);return `<div class="score-row"><label for="sc-${s}">${NAMES[s]}</label><input id="sc-${s}" type="number" min="0" max="100" inputmode="numeric" value="${v}" data-skill="${s}"><div class="bar" aria-hidden="true"><i style="width:${v}%"></i><b></b></div><span class="${c}">${t}</span></div>`;}).join('');
+$('#scores').addEventListener('input',e=>{
+  const s=e.target.dataset.skill;if(!s)return;
+  let v=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));
+  S.scores[s]=v;save();
+  const row=e.target.closest('.score-row');row.querySelector('.bar i').style.width=v+'%';
+  const [t,c]=gapInfo(v);const g=row.querySelector('.gap');g.textContent=t;g.className=c;
+  renderPlan();
+});
+
+/* ---------- ladder ---------- */
+let li=1,lv='C1';
+function renderLadder(anim){
+  const el=$('#ladder-text');
+  el.textContent=LADDER[li][lv];
+  const awake=lv==='C1'||lv==='C2';
+  el.className=awake?'mark':'sleepy';
+  if(awake&&anim){void el.offsetWidth;el.classList.add('on');}
+  $$('.lv').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===lv)));
+  $('#ladder-count').textContent=`Gedanke ${li+1} von ${LADDER.length}`;
+}
+$$('.lv').forEach(b=>b.onclick=()=>{lv=b.dataset.lv;renderLadder(true);});
+$('#ladder-next').onclick=()=>{li=(li+1)%LADDER.length;lv='B1';renderLadder(false);};
+renderLadder(false);
+
+/* ---------- flashcards ---------- */
+const rmId=r=>'rm:'+r[2];
+let deck=shuffle(REDEMITTEL).sort((a,b)=>(srsDue(rmId(b))-srsDue(rmId(a)))||(srsBox(rmId(a))-srsBox(rmId(b)))),seen=0;
+function showCard(){
+  const [cat,from,to]=deck[0];const b=srsBox(rmId(deck[0]));
+  $('#flash').innerHTML=`<span class="cat">${esc(cat)} · ${b?'Fach '+b+' von 5':'neu'}</span><p class="from">${esc(from)}</p><p class="hint">Wie klingt das auf C1? Sag es laut.</p>`;
+  $('#rm-reveal').hidden=false;$('#rm-again').hidden=true;$('#rm-ok').hidden=true;
+  const due=REDEMITTEL.filter(r=>srsDue(rmId(r))).length;
+  $('#rm-meta').textContent=`${seen} von 10 heute · ${due} fällig`;
+}
+$('#rm-reveal').onclick=()=>{
+  const [cat,from,to]=deck[0];
+  $('#flash').innerHTML=`<span class="cat">${esc(cat)}</span><p class="from sleepy">${esc(from)}</p><p class="to"><span class="mark on">${esc(to)}</span></p>`;
+  $('#rm-reveal').hidden=true;$('#rm-again').hidden=false;$('#rm-ok').hidden=false;$('#rm-ok').focus();
+};
+function nextCard(again){
+  const c=deck.shift();srsGrade(rmId(c),!again);
+  if(again)deck.splice(Math.min(3,deck.length),0,c);else deck.push(c);
+  seen++;if(seen===10)markDone('redemittel');
+  showCard();
+}
+$('#rm-ok').onclick=()=>nextCard(false);
+$('#rm-again').onclick=()=>nextCard(true);
+showCard();
+
+/* ---------- multiple choice ---------- */
+function mcQuiz(root,items,n,taskId){
+  let round,i,score;
+  function start(){round=shuffle(items).slice(0,n);i=0;score=0;show();}
+  function show(){
+    if(i>=round.length){
+      const msg=score===round.length?'Fehlerfrei. Hellwach.':score>=round.length-2?'Stark, fast fehlerfrei.':'Noch etwas verschlafen. Gleich nochmal?';
+      root.innerHTML=`<div class="result"><span class="big">${score}/${round.length}</span><p>${msg}</p><button class="btn">Neue Runde</button></div>`;
+      $('button',root).onclick=start;$('button',root).focus();
+      if(taskId)markDone(taskId);return;
+    }
+    const it=round[i];const opts=shuffle([it.a,...it.d]);
+    root.innerHTML=`<div class="meta">Frage ${i+1} von ${round.length} · ${score} richtig</div><p class="q">${esc(it.q).replace('___','<span class="blank">___</span>').replace('___','<span class="blank">___</span>')}</p><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="ex" aria-live="polite"></p><button class="btn" data-next hidden>Weiter</button>`;
+    $$('.opt',root).forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.o===it.a;if(ok)score++;
+      $$('.opt',root).forEach(x=>{x.disabled=true;if(x.dataset.o===it.a)x.classList.add('right');});
+      if(!ok){b.classList.add('wrong');addError({k:taskId,q:it.q,a:it.a,ex:it.ex});}
+      $('.ex',root).innerHTML=(ok?'<span style="color:var(--good)">Richtig.</span> ':'<span class="pen">Nicht ganz.</span> ')+it.ex;
+      const nx=$('[data-next]',root);nx.hidden=false;nx.focus();nx.onclick=()=>{i++;show();};
+    });
+  }
+  start();
+}
+mcQuiz($('#nvv'),NVV,6,'nvv');
+mcQuiz($('#konn'),KONN,6,'konn');
+mcQuiz($('#para'),PARA,6,'para');
+
+/* ---------- typed quiz ---------- */
+(function(){
+  const root=$('#prep');let round,i,score,answered;
+  const norm=s=>s.trim().toLowerCase().replace(/ue/g,'ü').replace(/ae/g,'ä').replace(/oe/g,'ö');
+  function start(){round=shuffle(PREP).slice(0,6);i=0;score=0;show();}
+  function show(){
+    if(i>=round.length){
+      root.innerHTML=`<div class="result"><span class="big">${score}/${round.length}</span><p>${score===round.length?'Jede Präposition sitzt.':'Die falschen kommen in der nächsten Runde vielleicht wieder.'}</p><button class="btn">Neue Runde</button></div>`;
+      $('button',root).onclick=start;$('button',root).focus();markDone('prep');return;
+    }
+    answered=false;const it=round[i];
+    root.innerHTML=`<div class="meta">Satz ${i+1} von ${round.length} · ${score} richtig</div><p class="q">${esc(it.s).replace('___','<span class="blank">___</span>')}</p><form class="typed"><input id="prep-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Fehlendes Wort"><button class="btn">Prüfen</button></form><p class="ex" aria-live="polite"></p>`;
+    const inp=$('#prep-in');inp.focus({preventScroll:true});
+    $('form',root).onsubmit=e=>{
+      e.preventDefault();
+      if(answered){i++;show();return;}
+      const ok=it.a.map(norm).includes(norm(inp.value));
+      if(ok)score++;else addError({k:'prep',q:it.s,a:it.a.join(' / '),ex:esc(it.v)});
+      answered=true;inp.readOnly=true;
+      inp.style.borderColor=ok?'var(--good)':'var(--pen)';
+      $('.ex',root).innerHTML=(ok?'<span style="color:var(--good)">Richtig.</span> ':`<span class="pen">Lösung: ${esc(it.a.join(' / '))}.</span> `)+`<b>${esc(it.v)}</b> · Enter für weiter.`;
+      $('form button',root).textContent='Weiter';
+    };
+  }
+  start();
+})();
+
+/* ---------- lesen ---------- */
+let tIdx=0;
+function renderLesenPick(){
+  $('#lesen-pick').innerHTML=TEXTS.map((t,i)=>`<button class="fchip" data-i="${i}" aria-pressed="${i===tIdx}">Text ${i+1}</button>`).join('');
+  $$('#lesen-pick .fchip').forEach(b=>b.onclick=()=>{tIdx=+b.dataset.i;renderLesenPick();renderLesen();});
+}
+function renderLesen(){
+  let g=0;const T=TEXTS[tIdx],LESEN_TF=T.tf;
+  $('#lesen-title').textContent=T.title;
+  $('#lesen-meta').textContent=`${T.segs.filter(s=>typeof s!=='string').length} Lücken · ${T.tf.length} Aussagen`;
+  $('#lesen-text').innerHTML=T.segs.map(seg=>{
+    if(typeof seg==='string')return esc(seg);
+    g++;const opts=shuffle([seg.a,...seg.d]);
+    return `<select id="gap-${g}" data-a="${esc(seg.a)}" aria-label="Lücke ${g}"><option value="">(${g})</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+  }).join('');
+  $('#lesen-tf').innerHTML='<span class="kicker">Richtig oder falsch?</span>'+LESEN_TF.map((t,i)=>`<div class="tf-row" data-i="${i}"><span>${esc(t.s)}</span><div class="seg" role="group" aria-label="Aussage ${i+1}"><button type="button" data-v="1" aria-pressed="false">richtig</button><button type="button" data-v="0" aria-pressed="false">falsch</button></div></div>`).join('');
+  $$('#lesen-tf .seg button').forEach(b=>b.onclick=()=>{$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');});
+  $('#lesen-res').textContent='';
+}
+$('#lesen-check').onclick=()=>{
+  let ok=0,tot=0;
+  $$('#lesen-text select').forEach(s=>{tot++;const r=s.value===s.dataset.a;if(r)ok++;s.classList.toggle('right',r);s.classList.toggle('wrong',!r);});
+  $$('#lesen-tf .tf-row').forEach(row=>{tot++;const p=$('[aria-pressed="true"]',row);const r=p&&(p.dataset.v==='1')===TEXTS[tIdx].tf[row.dataset.i].a;if(r)ok++;row.classList.toggle('right',!!r);row.classList.toggle('wrong',!r);});
+  const pts=Math.round(ok/tot*100);
+  $('#lesen-res').innerHTML=`<b>${ok} von ${tot}</b> richtig, das wären ungefähr ${pts} von 100. ${pts>=60?'Bestanden-Niveau.':'Schau dir die roten Lücken an: Welches Wort davor oder danach entscheidet?'}`;
+  markDone('lesen');
+};
+$('#lesen-reset').onclick=renderLesen;
+renderLesenPick();
+renderLesen();
+
+/* ---------- 80/20 levers ---------- */
+$('#levers').innerHTML=LEVERS.map((l,i)=>`<li class="lever"><span class="n">${i+1}</span><div><h3>${esc(l.t)}</h3><p>${esc(l.why)}</p><p class="do">${l.do}</p></div><div class="side"><span class="mtag">${esc(l.m)}</span><span class="dots" role="img" aria-label="Hebelwirkung ${l.h} von 5">${[1,2,3,4,5].map(k=>`<i class="${k<=l.h?'on':''}"></i>`).join('')}</span><a href="${l.href}" style="font-family:var(--display);font-weight:700;font-size:15px">Trainieren</a></div></li>`).join('');
+
+/* ---------- wortliste ---------- */
+(function(){
+  S.known=S.known||{};
+  $('#affix').innerHTML=AFFIX.map(([a,m,x])=>`<div><b>${esc(a)}</b>${esc(m)}<span class="ax">${esc(x)}</span></div>`).join('');
+  const roots=Object.keys(FAMILIES);let root=roots[dayIndex()%roots.length];
+  const famTotal=roots.reduce((n,r)=>n+FAMILIES[r].length,0);
+  $('#fam-meta').textContent=`${famTotal} Verben aus ${roots.length} Wurzeln`;
+  function renderFam(){
+    $('#fam-pick').innerHTML=roots.map(r=>`<button class="fchip" data-r="${r}" aria-pressed="${r===root}">${r}</button>`).join('');
+    $$('#fam-pick .fchip').forEach(b=>b.onclick=()=>{root=b.dataset.r;renderFam();});
+    $('#family').innerHTML=FAMILIES[root].map(([p,en])=>`<div class="fam-row"><b><em>${esc(p)}</em>${esc(root)}</b><span>${esc(en)}</span></div>`).join('');
+  }
+  renderFam();
+
+  const CATS=['Alle','Verb','Nomen','Adjektiv','Signalwort','Noch offen'];let cat='Alle',q='';
+  $('#wl-cats').innerHTML=CATS.map(c=>`<button class="fchip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+  $$('#wl-cats .fchip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('#wl-cats .fchip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderList();renderQuiz(true);});
+  $('#wl-search').oninput=e=>{q=e.target.value.trim().toLowerCase();renderList();};
+  const inCat=w=>cat==='Alle'||(cat==='Noch offen'?!S.known[w[0]]:w[1]===cat);
+  function renderCount(){
+    const n=WORDS.filter(w=>S.known[w[0]]).length;
+    $('#wl-count').textContent=`${n} von ${WORDS.length}`;
+    $('#wl-bar').style.width=Math.round(n/WORDS.length*100)+'%';
+  }
+  function renderList(){
+    const rows=WORDS.filter(inCat).filter(w=>!q||w[0].toLowerCase().includes(q)||w[2].toLowerCase().includes(q));
+    $('#wl').innerHTML=rows.length?rows.map(w=>{const id='wl-'+WORDS.indexOf(w);const k=!!S.known[w[0]];return `<li class="wl-row ${k?'known':''}"><input type="checkbox" id="${id}" data-w="${esc(w[0])}" ${k?'checked':''} aria-label="${esc(w[0])} sicher"><label for="${id}" class="wl-w">${esc(w[0])}${w[4]?`<span class="fn">${esc(w[4])}</span>`:''}</label><span class="wl-en">${esc(w[2])}</span><span class="wl-ex">${esc(w[3])}</span></li>`;}).join(''):'<li class="note" style="padding:12px 4px">Keine Treffer. Anderer Filter oder anderes Suchwort?</li>';
+  }
+  $('#wl').addEventListener('change',e=>{const w=e.target.dataset.w;if(!w)return;if(e.target.checked)S.known[w]=true;else delete S.known[w];save();e.target.closest('.wl-row').classList.toggle('known',e.target.checked);renderCount();if(cat==='Noch offen')renderList();});
+
+  let pool=[],asked=0,revealed=false;
+  function renderQuiz(reset){
+    const wid=w=>'w:'+w[0];
+    if(reset||!pool.length)pool=shuffle(WORDS.filter(w=>!S.known[w[0]]&&srsDue(wid(w))&&(cat==='Alle'||cat==='Noch offen'||w[1]===cat))).sort((a,b)=>srsBox(wid(b))-srsBox(wid(a)));
+    $('#wq-meta').textContent=`${asked} von 15 heute · ${pool.length} fällig`;
+    if(!pool.length){$('#wq').innerHTML='<p>Für heute ist in dieser Auswahl nichts fällig. Wörter kommen nach 1, 3, 7, 14 und 30 Tagen wieder.</p>';return;}
+    const w=pool[0];revealed=false;const bx=srsBox(wid(w));
+    $('#wq').innerHTML=`<div class="flash"><span class="cat">${esc(w[1])}${w[4]?' · '+esc(w[4]):''} · ${bx?'Fach '+bx+' von 5':'neu'}</span><p class="wq-word">${esc(w[0])}</p><p class="hint">${esc(w[3])}</p><p class="from" id="wq-ans" hidden>${esc(w[2])}</p></div><div class="row" style="margin-top:16px"><button class="btn" id="wq-show">Bedeutung zeigen</button><button class="btn ghost" id="wq-know">Kenne ich</button><button class="btn ghost" id="wq-learn">Noch lernen</button></div>`;
+    $('#wq-show').onclick=()=>{$('#wq-ans').hidden=false;};
+    $('#wq-know').onclick=()=>{if(srsGrade('w:'+w[0],true)>=4)S.known[w[0]]=true;save();pool.shift();step();};
+    $('#wq-learn').onclick=()=>{srsGrade('w:'+w[0],false);addError({k:'wort',q:w[0],a:w[2],ex:esc(w[3])});pool.push(pool.shift());step();};
+  }
+  function step(){asked++;if(asked===15)markDone('wortliste');renderCount();renderList();renderQuiz(false);}
+  renderCount();renderList();renderQuiz(true);
+})();
+
+/* ---------- hoeren ---------- */
+(function(){
+  let di=0,voice=null,checks=0;const total=DIKTAT.length;
+  $('#d-total').textContent=total;
+  const status=$('#d-status');
+  const hasTTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+  function loadVoices(){
+    try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^de[-_]DE/i.test(v.lang))||vs.find(v=>/^de/i.test(v.lang))||null;}catch(e){voice=null;}
+    status.textContent=voice?`Stimme: ${voice.name}`:'Keine deutsche Stimme gefunden. Unter Windows: Einstellungen › Zeit und Sprache › Sprache › Deutsch hinzufügen (mit Sprachausgabe). Ohne Stimme kannst du die Lösung lesen und abschreiben.';
+  }
+  if(hasTTS){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}}
+  else status.textContent='Dein Browser unterstützt keine Sprachausgabe. Öffne die Seite in Chrome oder Edge.';
+  function show(){$('#d-num').textContent=di+1;$('#d-input').value='';$('#d-diff').innerHTML='';}
+  $('#d-play').onclick=()=>{
+    if(!hasTTS)return;
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DIKTAT[di]);u.lang='de-DE';if(voice)u.voice=voice;u.rate=parseFloat($('#d-rate').value);speechSynthesis.speak(u);}
+    catch(e){status.textContent='Die Wiedergabe wurde blockiert. Versuch es erneut oder in einem anderen Browser.';}
+  };
+  $('#d-next').onclick=()=>{di=(di+1)%total;show();};
+  const words=s=>s.replace(/[.,;:!?„“"()]/g,' ').split(/\s+/).filter(Boolean);
+  $('#d-check').onclick=()=>{
+    const T=words(DIKTAT[di]),U=words($('#d-input').value);
+    const m=T.length,n=U.length,dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+    for(let a=m-1;a>=0;a--)for(let b=n-1;b>=0;b--)dp[a][b]=T[a]===U[b]?dp[a+1][b+1]+1:Math.max(dp[a+1][b],dp[a][b+1]);
+    const hitT=new Set(),hitU=new Set();let a=0,b=0;
+    while(a<m&&b<n){if(T[a]===U[b]){hitT.add(a);hitU.add(b);a++;b++;}else if(dp[a+1][b]>=dp[a][b+1])a++;else b++;}
+    const extra=U.filter((w,k)=>!hitU.has(k));
+    const pct=Math.round(hitT.size/m*100);
+    $('#d-diff').innerHTML=`<div class="meta" style="margin-bottom:6px">${hitT.size} von ${m} Wörtern · ${pct} %</div>`+T.map((w,k)=>`<span class="${hitT.has(k)?'ok':'miss'}">${esc(w)}</span>`).join(' ')+(extra.length?`<p class="extra">Zu viel oder falsch geschrieben: ${extra.map(w=>`<s>${esc(w)}</s>`).join(', ')}</p>`:'');
+    checks++;if(checks===3)markDone('hoeren');
+  };
+  $('#d-show').onclick=()=>{$('#d-diff').innerHTML=`<span class="mark">${esc(DIKTAT[di])}</span>`;};
+  show();
+})();
+
+/* ---------- timer helper ---------- */
+function makeTimer(el,onTick,onEnd){
+  let id=null,end=0;
+  function tick(){const left=Math.max(0,Math.round((end-Date.now())/1000));el.textContent=fmtTime(left);if(onTick)onTick(left);if(left<=0){clearInterval(id);id=null;if(onEnd)onEnd();}}
+  return{start(sec){clearInterval(id);end=Date.now()+sec*1000;tick();id=setInterval(tick,250);},stop(){clearInterval(id);id=null;},get running(){return id!==null;}};
+}
+
+/* ---------- schreiben ---------- */
+(function(){
+  const CONN=['allerdings','jedoch','zudem','außerdem','darüber hinaus','folglich','somit','demnach','dennoch','trotzdem','zumal','wohingegen','obwohl','obgleich','sofern','indem','sodass','infolgedessen','einerseits','andererseits','zum einen','zum anderen','sondern auch','insofern','abschließend','zusammenfassend','beispielsweise','vielmehr','hingegen','dagegen','nichtsdestotrotz','aus diesem grund','deshalb','daher','deswegen','während','aufgrund','angesichts','im gegensatz dazu','letztlich'];
+  const C1=['auffassung','standpunkt','außer acht','von der hand zu weisen','zu kurz gegriffen','festhalten','gegenüber','in betracht','nachvollziehen','außer frage','maßgeblich','herausforderung','von großer bedeutung','bedeutung zu','vor diesem hintergrund','in hinblick auf','hinsichtlich','meines erachtens','wende mich an sie','dankbar'];
+  const STOP=new Set('aber auch dass diese dieser dieses diesem einen einer eines einem haben hatte hätte immer jedoch kann können man mehr muss nicht noch oder schon sehr sein sind sich sollte sondern ihrer ihren unsere unser viele vielen wenn werden wird würde wurden zwischen meiner meinen meine meinem damit davon dabei dafür daher denen deren durch eine einen gibt geht ganz heute ihnen ihre ihrem jeder jedoch kaum kein keine möchte nach ohne seine seiner selbst sowie über unter weil wieder wollen worden wäre wären'.split(' '));
+  let pi=0,timer;
+  const ta=$('#w-text');
+  ta.value=S.draft||'';
+  function renderPrompt(){const p=PROMPTS[pi];$('#w-type').textContent=p.t;$('#w-prompt').textContent=p.p;analyze();}
+  function count(re,txt){return (txt.match(re)||[]).length;}
+  function analyze(){
+    const txt=ta.value,low=txt.toLowerCase(),target=PROMPTS[pi].w;
+    const words=(txt.match(/[A-Za-zÄÖÜäöüß-]+/g)||[]);
+    const wc=words.length;
+    const conns=CONN.filter(c=>new RegExp('(^|[^a-zäöüß])'+c.replace(/ /g,'\\s+')+'(?![a-zäöüß])','i').test(low));
+    const konj=count(/\b(wäre|wären|hätte|hätten|würde|würden|könnte|könnten|müsste|müssten|dürfte|dürften|sollte|sollten)(?![a-zäöüß])/gi,txt);
+    const pass=count(/(^|[^a-zäöüß])(wird|werden|wurde|wurden|worden)(?![a-zäöüß])/gi,txt);
+    const nom=words.filter(w=>/^[A-ZÄÖÜ][a-zäöüß-]*(ung|heit|keit|ion|ität|nis|schaft)(en|se|sse)?$/.test(w));
+    const c1=C1.filter(c=>low.includes(c));
+    const freq={};words.forEach(w=>{const k=w.toLowerCase();if(k.length>4&&!STOP.has(k))freq[k]=(freq[k]||0)+1;});
+    const reps=Object.entries(freq).filter(([k,v])=>v>=4).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const sents=txt.split(/[.!?]+/).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>2);
+    const avg=sents.length?Math.round(wc/sents.length):0;
+    const lenOk=wc>=target*0.9;
+    const rows=[
+      ['Länge',`${wc} / ca. ${target}`,lenOk,lenOk?'Zielumfang erreicht.':`Noch etwa ${Math.max(0,Math.round(target*0.9)-wc)} Wörter bis zum Mindestumfang.`],
+      ['Konnektoren',`${conns.length} verschiedene`,conns.length>=(target>150?6:4),conns.length?conns.join(', '):'Verbinde deine Sätze: zudem, allerdings, zumal, folglich …'],
+      ['Nominalstil',`${nom.length} Nomen`,nom.length>=(target>150?6:3),nom.length?[...new Set(nom)].slice(0,6).join(', '):'Nomen auf -ung, -heit, -keit, -ion machen den Text sachlicher.'],
+      ['Konjunktiv II',`${konj}×`,konj>=2,'Für Vorschläge und Hypothesen: Es wäre sinnvoll, … / Man könnte …'],
+      ['Passiv / werden',`${pass}×`,pass>=2,'Sachliche Aussagen: Es wird oft behauptet, dass …'],
+      ['C1-Redemittel',`${c1.length}`,c1.length>=2,c1.length?c1.join(', '):'Zum Beispiel: Ich vertrete die Auffassung … / Man darf nicht außer Acht lassen …'],
+      ['Wiederholungen',reps.length?`${reps.length} Wörter`:'keine',reps.length===0,reps.length?'Synonym suchen: '+reps.map(([k,v])=>`${k} (${v}×)`).join(', '):'Keine Wörter auffällig oft wiederholt.'],
+      ['Satzlänge',`Ø ${avg} Wörter`,avg>=12&&avg<=28,avg?(avg<12?'Viele kurze Sätze. Verbinde sie mit Nebensätzen.':avg>28?'Sehr lange Sätze. Teil sie für die Lesbarkeit.':'Gute Mischung.'):'Noch kein ganzer Satz.']
+    ];
+    $('#w-checks').innerHTML=rows.map(([l,v,ok,d])=>`<div class="check"><span class="lbl">${l}: <span style="font-weight:500">${esc(v)}</span></span><span class="pill ${ok?'ok':'no'}">${ok?'erreicht':'offen'}</span><span class="det">${esc(d)}</span></div>`).join('');
+    if(wc>=target*0.9)markDoneOnce();
+  }
+  let doneFlag=false;function markDoneOnce(){if(!doneFlag){doneFlag=true;markDone('schreiben');}}
+  let saveT;
+  ta.addEventListener('input',()=>{analyze();clearTimeout(saveT);saveT=setTimeout(()=>{S.draft=ta.value;save();},400);});
+  $('#w-new').onclick=()=>{pi=(pi+1)%PROMPTS.length;renderPrompt();};
+  $('#w-copy').onclick=async()=>{const b=$('#w-copy');try{await navigator.clipboard.writeText(ta.value);b.textContent='Kopiert';}catch(e){ta.select();b.textContent='Markiert: Strg+C';}setTimeout(()=>b.textContent='Text kopieren',1800);};
+  const tEl=$('#w-timer');
+  timer=makeTimer(tEl,left=>tEl.classList.toggle('low',left<=120),()=>{$('#w-start').textContent='Start';});
+  const setIdle=()=>{tEl.textContent=fmtTime(+$('#w-min').value*60);tEl.classList.remove('low');};
+  $('#w-min').onchange=()=>{if(!timer.running)setIdle();};
+  $('#w-start').onclick=()=>{if(timer.running){timer.stop();setIdle();$('#w-start').textContent='Start';}else{timer.start(+$('#w-min').value*60);$('#w-start').textContent='Stopp';ta.focus();}};
+  renderPrompt();
+})();
+
+/* ---------- sprechen ---------- */
+(function(){
+  let ti=Math.floor(Math.random()*TOPICS.length),oi=0;
+  const tEl=$('#s-timer'),oEl=$('#o-timer');
+  function renderTopic(){
+    $('#s-topic').textContent=TOPICS[ti].t;
+    $('#s-phases').innerHTML=PHASES.map((p,i)=>`<li data-i="${i}"><span class="when">${fmtTime(p.from)}–${fmtTime(p.to)}</span><span class="what">${p.what}</span><span class="say">${p.say}</span></li>`).join('');
+  }
+  const timer=makeTimer(tEl,left=>{const el=240-left;$$('#s-phases li').forEach((li,i)=>li.classList.toggle('now',left>0&&el>=PHASES[i].from&&el<PHASES[i].to));},()=>{$('#s-start').textContent='Vortrag starten';$$('#s-phases li').forEach(li=>li.classList.remove('now'));markDone('sprechen');$('#o-text').textContent='Gut gemacht. Jetzt der Einwand: Zieh einen und antworte.';});
+  $('#s-start').onclick=()=>{if(timer.running){timer.stop();tEl.textContent='4:00';$('#s-start').textContent='Vortrag starten';$$('#s-phases li').forEach(li=>li.classList.remove('now'));}else{timer.start(240);$('#s-start').textContent='Abbrechen';}};
+  $('#s-new').onclick=()=>{if(timer.running)$('#s-start').click();ti=(ti+1)%TOPICS.length;oi=0;renderTopic();$('#o-text').textContent='Zieh einen Einwand und antworte 60 Sekunden lang.';$('#o-chips').innerHTML='';};
+  const otimer=makeTimer(oEl,null,()=>{$('#o-draw').textContent='Einwand ziehen';});
+  $('#o-draw').onclick=()=>{
+    const o=TOPICS[ti].o;$('#o-text').textContent='„'+o[oi%o.length]+'“';oi++;
+    $('#o-chips').innerHTML=shuffle(WIDERSPRUCH).slice(0,3).map(w=>`<span class="chip">${esc(w)}</span>`).join('');
+    otimer.start(60);$('#o-draw').textContent='Nächster Einwand';
+  };
+  renderTopic();
+})();
+
+/* ---------- fehlerheft view ---------- */
+(function(){
+  let reviewed=0,cur=null;
+  const qHtml=e=>esc(e.q).replace(/___/g,'<span class="blank">___</span>');
+  function renderList(){
+    const n=S.errors.length,b=$('#fh-badge');
+    b.hidden=!n;b.textContent=n;
+    $('#fh-meta').textContent=n?`${n} Einträge · ${fhDue().length} fällig · heute ${reviewed} wiederholt`:'leer';
+    $('#fh-clear').hidden=!n;
+    $('#fh-list').innerHTML=n?S.errors.map((e,i)=>`<li class="fh-row"><span class="k">${esc(KIND[e.k]||e.k)}</span><span>${qHtml(e)} <span class="a">→ ${esc(e.a)}</span></span><button data-i="${i}" aria-label="Eintrag entfernen">entfernen</button>${e.n>1?`<span class="x">${e.n}× falsch</span>`:''}</li>`).join(''):'<li class="empty">Noch keine Fehler gesammelt. Mach eine Runde in Wortschatz, Grammatik oder der Wortliste.</li>';
+  }
+  function renderQuiz(){
+    const due=fhDue();
+    if(!due.length){$('#fh-quiz').innerHTML=S.errors.length?'<p class="empty" style="padding:0">Heute nichts fällig. Deine Fehler kommen nach 1, 3, 7 und 14 Tagen wieder. Nach vier richtigen Wiederholungen verschwinden sie.</p>':'<p class="empty" style="padding:0">Nichts zu wiederholen. Falsche Antworten aus den Übungen erscheinen hier automatisch.</p>';cur=null;return;}
+    if(!cur||!due.includes(cur))cur=due[0];
+    const e=cur;const bx=srsBox(fhId(e));
+    $('#fh-quiz').innerHTML=`<div class="flash"><span class="cat">${esc(KIND[e.k]||e.k)}${e.n>1?' · '+e.n+'× falsch':''} · ${bx?'Fach '+bx+' von 4':'neu'}</span><p class="q" style="margin:0">${qHtml(e)}</p><p class="hint">Erst selbst antworten, dann aufdecken.</p><div id="fh-ans" hidden><p class="to"><span class="mark on">${esc(e.a)}</span></p><p class="ex" style="margin-top:6px">${e.ex||''}</p></div></div><div class="row" style="margin-top:16px"><button class="btn" id="fh-show">Aufdecken</button><button class="btn ghost" id="fh-ok" hidden>Sitzt jetzt</button><button class="btn ghost" id="fh-keep" hidden>Bleibt drin</button></div>`;
+    $('#fh-show').onclick=()=>{$('#fh-ans').hidden=false;$('#fh-show').hidden=true;$('#fh-ok').hidden=false;$('#fh-keep').hidden=false;$('#fh-ok').focus();};
+    const done=()=>{reviewed++;if(reviewed===5)markDone('fehler');save();renderAll();};
+    $('#fh-ok').onclick=()=>{if(srsGrade(fhId(e),true)>=4){S.errors.splice(S.errors.indexOf(e),1);delete S.srs[fhId(e)];}cur=null;done();};
+    $('#fh-keep').onclick=()=>{srsGrade(fhId(e),false);S.errors.push(S.errors.splice(S.errors.indexOf(e),1)[0]);cur=null;done();};
+  }
+  function renderAll(){renderList();renderQuiz();renderPlan();}
+  $('#fh-list').addEventListener('click',ev=>{const i=ev.target.dataset.i;if(i===undefined)return;S.errors.splice(+i,1);save();renderAll();});
+  const clr=$('#fh-clear');let armed=false;
+  clr.onclick=()=>{if(!armed){armed=true;clr.textContent='Wirklich leeren?';setTimeout(()=>{armed=false;clr.textContent='Alles leeren';},3000);return;}S.errors=[];save();armed=false;clr.textContent='Alles leeren';renderAll();};
+  window.__renderFehler=()=>{renderList();if(!cur)renderQuiz();renderPlan();};
+  renderList();renderQuiz();
+})();
+
+/* ---------- speech helper ---------- */
+function deVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/^de[-_]DE/i.test(v.lang))||vs.find(v=>/^de/i.test(v.lang))||null;}catch(e){return null;}}
+function ttsSpeak(text,rate){
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return false;
+  try{
+    speechSynthesis.cancel();const v=deVoice();
+    (text.match(/[^.!?]+[.!?]+/g)||[text]).forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='de-DE';if(v)u.voice=v;u.rate=rate||0.95;speechSynthesis.speak(u);});
+    return true;
+  }catch(e){return false;}
+}
+function listenBlock(el,H,o){
+  let plays=0;const nm='lq'+Math.random().toString(36).slice(2,8);
+  el.innerHTML=`<span class="kicker">${esc(H.title)}</span><div class="row" style="margin:10px 0"><button class="btn" data-play>Anhören</button><button class="btn ghost" data-stop>Stopp</button><span class="meta" data-plays></span></div>`+
+    H.q.map((q,i)=>`<fieldset class="lq-q" data-i="${i}"><legend>${i+1}. ${esc(q.q)}</legend>${shuffle([q.a,...q.d]).map(op=>`<label><input type="radio" name="${nm}-${i}" value="${esc(op)}"> ${esc(op)}</label>`).join('')}</fieldset>`).join('')+
+    (o.transcript?`<details class="transcript"><summary>Transkript zeigen</summary><p style="margin-top:8px">${esc(H.text)}</p></details>`:'');
+  const pl=$('[data-plays]',el),pb=$('[data-play]',el);
+  const upd=()=>{pl.textContent=o.max?`${plays} von ${o.max}× gehört`:(plays?`${plays}× gehört`:'');};upd();
+  pb.onclick=()=>{
+    if(o.max&&plays>=o.max)return;
+    if(!ttsSpeak(H.text,o.rate?o.rate():0.95)){pl.textContent='Keine Sprachausgabe verfügbar. Probiere Chrome oder Edge.';return;}
+    plays++;upd();if(o.max&&plays>=o.max)pb.disabled=true;
+  };
+  $('[data-stop]',el).onclick=()=>{try{speechSynthesis.cancel();}catch(e){}};
+  return{grade(){
+    let ok=0;try{speechSynthesis.cancel();}catch(e){}
+    $$('.lq-q',el).forEach(fs=>{
+      const q=H.q[fs.dataset.i],sel=$('input:checked',fs),r=!!sel&&sel.value===q.a;
+      if(r)ok++;else if(o.errors)addError({k:'hoer',q:q.q,a:q.a,ex:esc(H.title)});
+      fs.classList.toggle('right',r);fs.classList.toggle('wrong',!r);
+      $$('label',fs).forEach(l=>{if($('input',l).value===q.a)l.classList.add('sol');});
+      $$('input',fs).forEach(x=>x.disabled=true);
+    });
+    pb.disabled=true;return{ok,tot:H.q.length};
+  }};
+}
+
+/* ---------- hörtexte (Übung) ---------- */
+(function(){
+  let hi=0,blk=null;
+  function pick(){
+    $('#ht-pick').innerHTML=HOER.map((h,i)=>`<button class="fchip" data-i="${i}" aria-pressed="${i===hi}">Hörtext ${i+1}</button>`).join('');
+    $$('#ht-pick .fchip').forEach(b=>b.onclick=()=>{hi=+b.dataset.i;pick();render();});
+  }
+  function render(){blk=listenBlock($('#ht'),HOER[hi],{transcript:true,errors:true,rate:()=>parseFloat($('#d-rate').value)});$('#ht-res').textContent='';$('#ht-check').disabled=false;}
+  $('#ht-check').onclick=()=>{const r=blk.grade();$('#ht-check').disabled=true;$('#ht-res').innerHTML=`<b>${r.ok} von ${r.tot}</b> richtig. ${r.ok===r.tot?'Alles verstanden.':'Lies das Transkript und such die Stelle: Wie wurde die Lösung umschrieben?'}`;markDone('hoeren');};
+  $('#ht-reset').onclick=render;
+  pick();render();
+})();
+
+/* ---------- umformung ---------- */
+(function(){
+  const cats=['Alle',...Object.keys(UMF_I)];let cat='Alle',done=0,cur=null;
+  const norm=s=>s.toLowerCase().replace(/[.,;:!?„“"()…\/–]/g,' ').replace(/\s+/g,' ').trim();
+  const uid=u=>'um:'+u.s;
+  $('#um-cats').innerHTML=cats.map(c=>`<button class="fchip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+  $$('#um-cats .fchip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('#um-cats .fchip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
+  function pick(){
+    const p=UMF.filter(u=>cat==='Alle'||u.c===cat);
+    const due=p.filter(u=>srsDue(uid(u))&&u!==cur);
+    const src=due.length?due:p.filter(u=>u!==cur);
+    return src[Math.floor(Math.random()*src.length)]||p[0];
+  }
+  function render(){
+    cur=pick();const u=cur;
+    $('#um-meta').textContent=`${UMF.filter(x=>srsDue(uid(x))).length} fällig · heute ${done}`;
+    $('#um').innerHTML=`<span class="cat">${esc(u.c)} · ${srsBox(uid(u))?'Fach '+srsBox(uid(u))+' von 5':'neu'}</span><p class="note" style="margin:4px 0 0">${esc(UMF_I[u.c])}</p><p class="um-src">${esc(u.s)}</p>${u.h?`<p class="um-hint">Struktur: ${esc(u.h)}</p>`:''}<label for="um-in" class="kicker" style="display:block;margin-bottom:6px">Deine Umformung</label><textarea id="um-in" rows="2" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="um-check">Prüfen</button><button class="btn ghost" id="um-skip">Überspringen</button></div><div id="um-res" aria-live="polite"></div>`;
+    $('#um-skip').onclick=render;
+    $('#um-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!$('#um-check').disabled)$('#um-check').click();}});
+    $('#um-check').onclick=()=>{
+      const v=norm($('#um-in').value);if(!v){$('#um-in').focus();return;}
+      const res=u.k.map(g=>({g,ok:g.some(x=>v.includes(norm(x)))}));const all=res.every(r=>r.ok);
+      $('#um-res').innerHTML=`<div class="keys">${res.map(r=>`<span class="key ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'} ${esc(r.g[0])}</span>`).join('')}</div><p class="model">Musterlösung: <span class="mark">${esc(u.m)}</span></p><p class="note">${all?'Alle Schlüsselelemente sind drin.':'Es fehlen Schlüsselelemente. Vergleiche mit der Musterlösung.'} Andere Formulierungen können auch richtig sein, entscheide selbst.</p><div class="row" style="margin-top:12px"><button class="btn ${all?'':'ghost'}" id="um-ok">War richtig</button><button class="btn ${all?'ghost':''}" id="um-no">War falsch</button></div>`;
+      $('#um-check').disabled=true;
+      const fin=ok=>{srsGrade(uid(u),ok);if(!ok)addError({k:'um',q:u.s+(u.h?' ('+u.h+')':''),a:u.m,ex:esc(UMF_I[u.c])});done++;if(done===5)markDone('umform');render();$('#um-in').focus({preventScroll:true});};
+      $('#um-ok').onclick=()=>fin(true);$('#um-no').onclick=()=>fin(false);
+      (all?$('#um-ok'):$('#um-no')).focus({preventScroll:true});
+    };
+  }
+  render();
+})();
+
+/* ---------- prüfungssimulation ---------- */
+function rubric(el,crit,onDone){
+  const vals={};
+  el.innerHTML=`<div class="rubric">${crit.map((c,i)=>`<div class="rub" data-i="${i}"><b>${esc(c[0])}</b><div class="seg" role="group" aria-label="${esc(c[0])}">${[0,1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div><span class="d">${esc(c[1])}</span></div>`).join('')}</div><p class="note">0 = nicht erfüllt · 3 = teilweise · 5 = voll erfüllt, wie auf C1 erwartet</p><div class="row" style="margin-top:12px"><button class="btn" data-save disabled>Bewertung speichern</button></div>`;
+  $$('.rub',el).forEach(r=>$$('button',r).forEach(b=>b.onclick=()=>{
+    $$('button',r).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+    vals[r.dataset.i]=+b.dataset.v;$('[data-save]',el).disabled=Object.keys(vals).length<crit.length;
+  }));
+  $('[data-save]',el).onclick=()=>{const sum=Object.values(vals).reduce((a,b)=>a+b,0);onDone(Math.round(sum/(crit.length*5)*100));};
+}
+(function(){
+  const MODS=[['lesen','Lesen','30 Min'],['hoeren','Hören','20 Min'],['schreiben','Schreiben','30–50 Min'],['sprechen','Sprechen','ca. 8 Min']];
+  const area=$('#mock'),tEl=$('#mock-timer');let timer=null,active=null;
+  function stopTimer(){if(timer)timer.stop();timer=null;tEl.textContent='';tEl.classList.remove('low');}
+  function startTimer(min,onEnd){stopTimer();timer=makeTimer(tEl,l=>tEl.classList.toggle('low',l<=120),onEnd);timer.start(min*60);}
+  function picker(){
+    $('#mock-pick').innerHTML=MODS.map(([k,n,t])=>`<button class="fchip" data-m="${k}" aria-pressed="${active===k}">${n} · ${t}</button>`).join('');
+    $$('#mock-pick .fchip').forEach(b=>b.onclick=()=>start(b.dataset.m));
+  }
+  function intro(){
+    const res=Array.isArray(S.results)?S.results:[];
+    area.innerHTML=`<p>Wähl oben ein Modul. Die Zeit läuft ab dem Klick.</p>`+(res.length?`<p class="note">Letzte Ergebnisse: ${SKILLS.map(m=>{const r=res.filter(x=>x.m===m);return r.length?`${NAMES[m]} ${r[r.length-1].s}`:null;}).filter(Boolean).join(' · ')}</p>`:'<p class="note">Noch keine Simulation gemacht. Fang mit deinem schwächsten Modul an.</p>');
+  }
+  function finish(m,score,note){
+    stopTimer();
+    S.results=Array.isArray(S.results)?S.results:[];
+    S.results.push({m,s:score,d:today()});S.scores[m]=score;save();
+    const inp=$('#sc-'+m);if(inp){inp.value=score;inp.dispatchEvent(new Event('input',{bubbles:true}));}
+    markDone('mock');renderProgress();
+    const pass=score>=60;
+    area.insertAdjacentHTML('afterbegin',`<div class="verdict mock-sec" style="border-top:0;margin-top:0;padding-top:0;margin-bottom:20px"><span class="big" style="color:${pass?'var(--good)':'var(--pen)'}">${score}</span><div><h3>${NAMES[m]}: ${pass?'bestanden':'noch nicht bestanden'}</h3><p class="note" style="margin-top:4px">${note||''} ${pass?'Weiter so.':`Dir fehlen ${60-score} Punkte. Dein Tagesplan setzt jetzt hier an.`}</p></div><button class="btn ghost" id="mk-new">Neue Simulation</button></div>`);
+    $('#mk-new').onclick=()=>{active=null;picker();intro();};
+    active=null;picker();
+    area.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function start(m){
+    active=m;picker();stopTimer();try{speechSynthesis.cancel();}catch(e){}
+    ({lesen:mLesen,hoeren:mHoeren,schreiben:mSchreiben,sprechen:mSprechen})[m]();
+  }
+  function gradeFieldsets(){
+    let ok=0,tot=0;
+    $$('select',area).forEach(s=>{tot++;const r=s.value===s.dataset.a;if(r)ok++;s.classList.toggle('right',r);s.classList.toggle('wrong',!r);s.disabled=true;});
+    $$('fieldset.mk',area).forEach(fs=>{tot++;const sel=$('input:checked',fs);const r=!!sel&&sel.value===fs.dataset.a;if(r)ok++;fs.classList.toggle('right',r);fs.classList.toggle('wrong',!r);$$('label',fs).forEach(l=>{if($('input',l).value===fs.dataset.a)l.classList.add('sol');});$$('input',fs).forEach(x=>x.disabled=true);});
+    return{ok,tot};
+  }
+  function mLesen(){
+    const texts=shuffle(TEXTS).slice(0,2),paras=shuffle(PARA).slice(0,5),nm='ml'+Date.now();
+    let html='';
+    texts.forEach((T,ti)=>{
+      let g=0;
+      html+=`<div class="mock-sec"><span class="kicker">Teil ${ti+1}: ${esc(T.title)}</span><div class="text" style="margin-top:8px">${T.segs.map(seg=>{if(typeof seg==='string')return esc(seg);g++;return `<select data-a="${esc(seg.a)}" aria-label="Lücke ${g}"><option value="">(${g})</option>${shuffle([seg.a,...seg.d]).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;}).join('')}</div>`+
+        T.tf.map((t,i)=>`<fieldset class="lq-q mk" data-a="${t.a?'1':'0'}"><legend>${esc(t.s)}</legend><label><input type="radio" name="${nm}-${ti}-${i}" value="1"> richtig</label><label><input type="radio" name="${nm}-${ti}-${i}" value="0"> falsch</label></fieldset>`).join('')+`</div>`;
+    });
+    html+=`<div class="mock-sec"><span class="kicker">Teil 3: Welche Aussage bedeutet dasselbe?</span>${paras.map((p,i)=>`<fieldset class="lq-q mk" data-a="${esc(p.a)}"><legend>${esc(p.q)}</legend>${shuffle([p.a,...p.d]).map(o=>`<label><input type="radio" name="${nm}-p${i}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</fieldset>`).join('')}</div>`;
+    html+=`<div class="row" style="margin-top:18px"><button class="btn" id="mk-go">Abgeben und auswerten</button></div>`;
+    area.innerHTML=html;
+    const submit=()=>{const r=gradeFieldsets();$('#mk-go').remove();finish('lesen',Math.round(r.ok/r.tot*100),`${r.ok} von ${r.tot} richtig.`);};
+    $('#mk-go').onclick=submit;startTimer(30,submit);
+  }
+  function mHoeren(){
+    const hs=shuffle(HOER).slice(0,2);
+    area.innerHTML=`<p class="note" style="margin-bottom:8px">Lies zuerst die Fragen. Jeder Text darf höchstens zweimal gehört werden.</p>`+hs.map((h,i)=>`<div class="mock-sec" id="mh-${i}"></div>`).join('')+`<div class="row" style="margin-top:18px"><button class="btn" id="mk-go">Abgeben und auswerten</button></div>`;
+    const blocks=hs.map((h,i)=>listenBlock($('#mh-'+i),h,{max:2}));
+    const submit=()=>{let ok=0,tot=0;blocks.forEach(b=>{const r=b.grade();ok+=r.ok;tot+=r.tot;});$('#mk-go').remove();finish('hoeren',Math.round(ok/tot*100),`${ok} von ${tot} richtig.`);};
+    $('#mk-go').onclick=submit;startTimer(20,submit);
+  }
+  function mSchreiben(){
+    const P=PROMPTS[Math.floor(Math.random()*PROMPTS.length)],min=P.w>150?50:30;
+    area.innerHTML=`<span class="kicker">${esc(P.t)} · ca. ${P.w} Wörter · ${min} Minuten</span><p class="prompt" style="margin-top:10px">${esc(P.p)}</p><textarea id="mk-text" lang="de" spellcheck="false" style="min-height:320px" placeholder="Unter Prüfungsbedingungen: keine Hilfen, keine Rechtschreibprüfung."></textarea><div class="row" style="margin-top:10px;justify-content:space-between"><span class="meta" id="mk-wc">0 Wörter</span><button class="btn" id="mk-go">Abgeben</button></div><div id="mk-rate"></div>`;
+    const ta=$('#mk-text');ta.oninput=()=>{$('#mk-wc').textContent=(ta.value.match(/[A-Za-zÄÖÜäöüß-]+/g)||[]).length+' Wörter';};
+    const CONN=['allerdings','jedoch','zudem','außerdem','darüber hinaus','folglich','somit','demnach','dennoch','trotzdem','zumal','wohingegen','obwohl','sofern','indem','sodass','einerseits','andererseits','vielmehr','hingegen','dagegen','deshalb','daher','abschließend','zusammenfassend','beispielsweise','insofern','während','aufgrund'];
+    const submit=()=>{
+      stopTimer();ta.readOnly=true;$('#mk-go').remove();
+      const wc=(ta.value.match(/[A-Za-zÄÖÜäöüß-]+/g)||[]).length,low=ta.value.toLowerCase();
+      const nc=CONN.filter(c=>new RegExp('(^|[^a-zäöüß])'+c+'(?![a-zäöüß])').test(low)).length;
+      const el=$('#mk-rate');
+      el.innerHTML=`<div class="mock-sec"><h3>Jetzt selbst bewerten</h3><p class="note" style="margin-top:6px">Wörter: <b>${wc}</b> (Ziel ca. ${P.w})${wc<P.w*0.9?' → zu kurz: Aufgabenerfüllung höchstens 3.':''} · Verschiedene Konnektoren: <b>${nc}</b>${nc<5?' → Kohärenz eher 3 oder weniger.':''}</p><p class="note">Tipp für echtes Feedback: Kopiere den Text und lass ihn von Claude nach den Goethe-C1-Kriterien korrigieren.</p><div class="row" style="margin:10px 0 6px"><button class="btn ghost" id="mk-copy">Text mit Korrekturauftrag kopieren</button></div><div id="mk-rub"></div></div>`;
+      $('#mk-copy').onclick=async()=>{const b=$('#mk-copy');const t=`Bitte korrigiere meinen Text für die Goethe-Prüfung C1 (${P.t}, ca. ${P.w} Wörter). Aufgabe: ${P.p}\n\nBewerte Aufgabenerfüllung, Kohärenz, Wortschatz und Strukturen, markiere Fehler und schlage C1-Formulierungen vor.\n\nMein Text:\n${ta.value}`;try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';}catch(e){ta.readOnly=false;ta.select();b.textContent='Kopieren nicht erlaubt: Text ist markiert';}};
+      rubric($('#mk-rub'),[['Aufgabenerfüllung','Alle Leitpunkte behandelt, Textsorte und Länge passen.'],['Kohärenz','Klarer Aufbau mit Absätzen, Konnektoren verbinden die Gedanken logisch.'],['Wortschatz','Präzise und abwechslungsreich, passendes Register, kaum Wiederholungen.'],['Strukturen','Komplexe Sätze (Nebensätze, Passiv, Konjunktiv) mit wenigen Fehlern.']],s=>finish('schreiben',s,'Selbsteinschätzung.'));
+    };
+    $('#mk-go').onclick=submit;startTimer(min,submit);ta.focus({preventScroll:true});
+  }
+  function mSprechen(){
+    const T=TOPICS[Math.floor(Math.random()*TOPICS.length)],obj=T.o[Math.floor(Math.random()*T.o.length)];
+    const steps=[
+      {t:'Vorbereitung',min:2,h:'Notiere Stichpunkte zu: Einleitung, Situation im Heimatland, Vor- und Nachteile, Meinung, Schluss.'},
+      {t:'Vortrag',min:4,h:'Sprich laut und ohne Unterbrechung. Tipp: Nimm dich mit dem Handy auf.'},
+      {t:'Einwand',min:1,h:'„'+obj+'“ Reagiere 60 Sekunden lang.'}
+    ];
+    let si=0;
+    function step(){
+      if(si>=steps.length){stopTimer();
+        area.innerHTML=`<p class="topic">${esc(T.t)}</p><div class="mock-sec"><h3>Jetzt selbst bewerten</h3><p class="note" style="margin-top:6px">Wenn du dich aufgenommen hast: Hör es zuerst an, dann bewerte.</p><div id="mk-rub" style="margin-top:8px"></div></div>`;
+        rubric($('#mk-rub'),[['Aufgabenerfüllung','Thema vollständig, mit Beispielen und eigener Meinung, Zeit gut genutzt.'],['Flüssigkeit','Kaum lange Pausen, Selbstkorrekturen ohne Abbruch.'],['Kohärenz','Klare Struktur, Überleitungen, roter Faden.'],['Wortschatz','Präzise Ausdrücke, C1-Redemittel, wenig Wiederholung.'],['Korrektheit','Grammatik weitgehend korrekt, auch in komplexen Sätzen.'],['Aussprache','Verständlich, natürliche Betonung und Satzmelodie.']],s=>finish('sprechen',s,'Selbsteinschätzung.'));
+        return;
+      }
+      const s=steps[si];
+      area.innerHTML=`<span class="kicker">Schritt ${si+1} von 3 · ${s.t} · ${s.min} Min</span><p class="topic" style="margin-top:10px">${esc(T.t)}</p><p class="${si===2?'objection':'prompt'}" style="margin-top:16px">${esc(s.h)}</p><div class="row" style="margin-top:16px"><button class="btn" id="mk-next">${si<2?'Weiter zum nächsten Schritt':'Fertig, jetzt bewerten'}</button></div>`;
+      $('#mk-next').onclick=()=>{si++;step();};
+      startTimer(s.min,()=>{si++;step();});
+    }
+    step();
+  }
+  picker();intro();
+})();
+
+/* ---------- fortschritt ---------- */
+function renderProgress(){
+  const res=Array.isArray(S.results)?S.results:[];
+  const COL={lesen:'var(--ink)',hoeren:'var(--marker)',schreiben:'var(--pen)',sprechen:'var(--good)'};
+  const W=640,H=240,L=36,R=14,T=14,B=28,mono='JetBrains Mono, monospace';
+  const xs=res.map(r=>Date.parse(r.d));const x0=xs.length?Math.min(...xs):Date.parse(today());let x1=xs.length?Math.max(...xs):x0;if(x1-x0<7*864e5)x1=x0+7*864e5;
+  const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(100-v)/100*(H-T-B);
+  const fd=t=>{const d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'.';};
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ergebnisse der Prüfungssimulationen">`;
+  [0,20,40,60,80,100].forEach(v=>{svg+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-family="${mono}" font-size="11" fill="var(--muted)">${v}</text>`;});
+  svg+=`<line x1="${L}" x2="${W-R}" y1="${Y(60)}" y2="${Y(60)}" stroke="var(--pen)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(60)-6}" text-anchor="end" font-family="${mono}" font-size="11" fill="var(--pen)">bestanden ab 60</text>`;
+  svg+=`<text x="${L}" y="${H-8}" font-family="${mono}" font-size="11" fill="var(--muted)">${fd(x0)}</text><text x="${W-R}" y="${H-8}" text-anchor="end" font-family="${mono}" font-size="11" fill="var(--muted)">${fd(x1)}</text>`;
+  SKILLS.forEach(m=>{
+    const pts=res.filter(r=>r.m===m).map(r=>[X(Date.parse(r.d)),Y(r.s)]);if(!pts.length)return;
+    if(pts.length>1)svg+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${COL[m]}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    pts.forEach((p,i)=>{const last=i===pts.length-1;svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="${last?5:3.5}" fill="${last?COL[m]:'var(--card)'}" stroke="${COL[m]}" stroke-width="2"/>`;});
+  });
+  if(!res.length)svg+=`<text x="${(L+W-R)/2}" y="${Y(82)}" text-anchor="middle" font-size="15" fill="var(--muted)" font-family="Source Serif 4, Georgia, serif">Noch keine Simulation. Starte eine unter „Prüfung“.</text>`;
+  $('#chart').innerHTML=svg+'</svg>';
+  $('#chart-meta').textContent=res.length?`${res.length} Simulation${res.length>1?'en':''}`:'';
+  $('#chart-legend').innerHTML=SKILLS.map(m=>{const r=res.filter(x=>x.m===m);return `<span><i style="background:${COL[m]}"></i>${NAMES[m]}${r.length?`: <b>${r[r.length-1].s}</b>`:''}</span>`;}).join('');
+  /* heatmap */
+  const end=new Date();end.setHours(12,0,0,0);const start=new Date(end);start.setDate(start.getDate()-83);
+  while(start.getDay()!==1)start.setDate(start.getDate()-1);
+  let cells='',active=0;
+  for(const d=new Date(start);d<=end||d.getDay()!==1;d.setDate(d.getDate()+1)){
+    const k=dkey(d),n=S.days[k]?Object.values(S.days[k]).filter(Boolean).length:0,future=d>end;
+    if(n&&!future)active++;
+    cells+=`<i title="${k}: ${n} Aufgaben" style="${future?'background:transparent':n?`background:var(--good);opacity:${(0.35+0.65*Math.min(n,4)/4).toFixed(2)}`:''}"></i>`;
+  }
+  $('#heat').innerHTML=cells;$('#heat').setAttribute('aria-label',`${active} aktive Tage in den letzten 12 Wochen`);
+  $('#heat-meta').textContent=`${active} Tage aktiv`;
+  /* srs boxes */
+  const ids=[...REDEMITTEL.map(r=>'rm:'+r[2]),...WORDS.map(w=>'w:'+w[0]),...UMF.map(u=>'um:'+u.s)];
+  const cnt=[0,0,0,0,0,0];ids.forEach(id=>cnt[srsBox(id)]++);
+  const mx=Math.max(...cnt,1);
+  $('#boxes').innerHTML=cnt.map((c,i)=>`<div><span>${c}</span><i style="height:${Math.round(c/mx*100)}px;${i===0?'background:var(--line)':i===5?'background:var(--good)':''}"></i><span>${i===0?'neu':'Fach '+i}</span></div>`).join('');
+}
+renderProgress();
+
+/* ---------- wort des tages + prüfungstermin ---------- */
+(function(){
+  const w=WORDS[dayIndex()%WORDS.length];
+  $('#wotd-w').textContent=w[0];$('#wotd-cat').textContent=w[4]?w[1]+' · '+w[4]:w[1];
+  $('#wotd-x').innerHTML=`${esc(w[2])} · <em>${esc(w[3])}</em>`;
+  const inp=$('#exam-date');inp.value=S.examDate||'';
+  function upd(){
+    if(!inp.value){$('#exam-left').textContent='';$('#exam-note').textContent='Trag dein Datum ein, dann zählt die Seite rückwärts und passt den Rat an.';return;}
+    const d=Math.round((Date.parse(inp.value)-Date.parse(today()))/864e5);
+    $('#exam-left').innerHTML=d>=0?`noch <b>${d}</b> ${d===1?'Tag':'Tage'}`:'vorbei';
+    $('#exam-note').textContent=d<0?'Der Termin liegt in der Vergangenheit. Trag den nächsten ein.':d<=14?'Endspurt: jeden zweiten Tag eine Simulation, täglich das Fehlerheft, keine neuen Themen mehr.':d<=56?`Etwa ${Math.round(d/7)} Wochen: jeden Tag der Tagesplan, alle zwei Wochen eine Simulation.`:'Genug Zeit für Grundlagen: täglich Wortliste und Umformungen, jeden Monat eine Simulation pro Modul.';
+  }
+  inp.onchange=()=>{S.examDate=inp.value;save();upd();};upd();
+})();
+
+/* ---------- backup ---------- */
+$('#bk-copy').onclick=async()=>{
+  const b=$('#bk-copy'),json=JSON.stringify(S);
+  try{await navigator.clipboard.writeText(json);b.textContent='Kopiert';}
+  catch(e){$('#bk-in').value=json;$('#bk-in').select();b.textContent='Markiert: mit Strg+C kopieren';}
+  setTimeout(()=>b.textContent='Fortschritt kopieren',2500);
+};
+$('#bk-load').onclick=()=>{
+  const msg=$('#bk-msg');
+  try{
+    const p=JSON.parse($('#bk-in').value.trim());
+    if(!p||typeof p!=='object'||!p.scores)throw new Error('kein Fortschritt');
+    Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,p);save();
+    msg.textContent='Geladen. Die Seite lädt neu …';setTimeout(()=>{try{location.reload();}catch(e){msg.textContent='Geladen. Bitte die Seite neu laden.';}},600);
+  }catch(e){msg.textContent='Das sieht nicht nach kopiertem Fortschritt aus. Bitte den ganzen Text einfügen.';}
+};
+
+renderPlan();
+})();
+</script>
+</body>
+</html>
