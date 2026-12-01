@@ -2,15 +2,26 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Weckruf Deutsch</title>
+<meta name="description" content="Tägliches Training von B2 zu C1 für das Goethe-Zertifikat: Wortschatz, Grammatik, Lesen, Hören, Schreiben, Sprechen.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#121A3A">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Weckruf">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weckruf Deutsch">
+<meta property="og:description" content="Dein Deutsch ist nicht weg. Es schläft nur. Tägliches Training von B2 zu C1.">
+<meta property="og:image" content="https://furkanork.github.io/weckruf-deutsch/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@500;700&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&family=Playfair+Display+SC:wght@400;700&family=EB+Garamond:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
@@ -451,31 +462,160 @@ footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wr
   .mark.on{animation:none}
   .bar i,.phases li{transition:none}
 }
+
+/* ================= Glow-up: app shell ================= */
+nav:not(.tb-links):not(.tabbar){position:static}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--ink);color:var(--paper);padding:8px 12px}
+.skip:focus{left:8px}
+body{-webkit-tap-highlight-color:transparent}
+.topbar{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--paper) 94%,transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:4px double var(--ink); padding-top:env(safe-area-inset-top)}
+.topbar .wrap{display:flex; align-items:center; gap:18px; height:62px}
+.brand{font-family:"UnifrakturCook",var(--display)!important; font-weight:700; font-size:30px!important; text-decoration:none; line-height:1; letter-spacing:0}
+.tb-title{display:none; font-family:var(--display); font-weight:700; font-size:17px; letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tb-links{display:flex; gap:2px; margin-left:auto; position:static!important; background:none!important; border:0!important}
+.tb-links a{font-family:var(--display); font-weight:700; font-size:15px; letter-spacing:.03em; text-decoration:none; padding:8px 10px; border-bottom:2px solid transparent; white-space:nowrap}
+.tb-links a:hover{border-bottom-color:var(--line)}
+.tb-links a.on{border-bottom-color:var(--ink)}
+.menu-btn{display:inline-flex; align-items:center; gap:8px; border:2px solid var(--ink); background:var(--ink); color:var(--paper); font-family:var(--display); font-weight:700; font-size:15px; letter-spacing:.03em; padding:8px 14px; cursor:pointer; min-height:42px; position:relative}
+.menu-btn svg,.tabbar svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.badge{font-family:var(--mono); font-size:11px; font-weight:700; background:var(--pen); color:var(--paper); border-radius:10px; padding:1px 6px; line-height:1.4}
+.menu-btn .badge{background:var(--paper); color:var(--ink)}
+@media (max-width:1180px){.tb-links{display:none} .tb-title{display:block; flex:1; text-align:center}}
+
+/* menu sheet */
+.menu{position:fixed; inset:0; z-index:40; background:var(--paper); overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:calc(40px + env(safe-area-inset-bottom)); animation:menu-in .18s ease-out}
+.menu[hidden]{display:none}
+@keyframes menu-in{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+body.menu-open{overflow:hidden}
+.menu-head{position:sticky; top:0; z-index:1; background:var(--paper); border-bottom:4px double var(--ink); padding-top:env(safe-area-inset-top)}
+.menu-head .wrap{display:flex; justify-content:space-between; align-items:center; height:62px}
+.menu-close{border:2px solid var(--ink); background:transparent; font-family:var(--display); font-weight:700; font-size:15px; padding:8px 14px; min-height:42px; cursor:pointer}
+.menu-group h4{font:700 13px/1 var(--display); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:28px 0 12px}
+.menu-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px}
+.menu-grid a{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 14px; padding:14px 16px; border:1.5px solid var(--ink); background:var(--card); text-decoration:none; min-height:68px; transition:background .12s,color .12s}
+.menu-grid a .n{grid-row:1/3; font-family:var(--mono); font-size:13px; font-weight:700; opacity:.55; min-width:22px}
+.menu-grid a b{font-family:var(--display); font-weight:700; font-size:18px; line-height:1.2; display:flex; gap:8px; align-items:center}
+.menu-grid a small{color:var(--muted); font-size:14px; line-height:1.3}
+.menu-grid a:hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.menu-grid a.on{background:var(--ink); color:var(--paper)}
+.menu-grid a.on small{color:inherit; opacity:.75}
+.menu-grid a.on .badge{background:var(--paper); color:var(--ink)}
+
+/* bottom tab bar (phones and small tablets) */
+.tabbar{display:none}
+@media (max-width:900px){
+  .tabbar{top:auto!important; height:auto; border-bottom:0!important; display:grid; grid-template-columns:repeat(5,1fr); position:fixed; left:0; right:0; bottom:0; z-index:25; background:color-mix(in srgb,var(--paper) 96%,transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-top:4px double var(--ink); padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{appearance:none; border:0; background:none; color:var(--muted); display:grid; justify-items:center; align-content:center; gap:2px; font:700 11px/1.1 var(--display); letter-spacing:.04em; text-decoration:none; min-height:52px; cursor:pointer; position:relative; padding:4px 0}
+  .tabbar .on{color:var(--ink)}
+  .tabbar .on::before{content:""; position:absolute; top:-6px; left:28%; right:28%; height:3px; background:var(--ink)}
+  .tabbar .badge{position:absolute; top:2px; left:calc(50% + 6px); font-size:10px; padding:0 5px}
+  .menu-btn{display:none}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .tb-title{text-align:right}
+}
+
+/* one area at a time */
+header.hero,section.mod{display:none}
+header.hero.is-active,section.mod.is-active{display:block; animation:view-in .22s ease-out}
+@keyframes view-in{from{opacity:0}to{opacity:1}}
+section.mod{border-top:0!important; padding:52px 0 36px}
+.sec-foot{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:44px; padding-top:18px; border-top:4px double var(--ink)}
+.sec-foot a{font-family:var(--display); font-weight:700; font-size:16px; letter-spacing:.03em; text-decoration:none; padding:12px 0; min-height:44px}
+.sec-foot a:hover{text-decoration:underline}
+.sec-foot .nx{margin-left:auto; text-align:right}
+footer{margin-top:0}
+
+/* home */
+header.hero{padding:44px 0 36px}
+.home-areas{margin-top:40px; border-top:4px double var(--ink); padding-top:16px}
+.home-areas .menu-grid{margin-top:6px}
+.today .panel,.strip .panel{border-top:4px double var(--ink)}
+
+/* touch targets everywhere */
+.btn{min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:6px}
+.fchip{min-height:38px}
+.lv{min-height:38px; min-width:44px}
+input[type=checkbox]{width:20px; height:20px; accent-color:var(--ink); flex:none}
+input[type=date],input[type=number],input[type=search],input[type=text],select{min-height:44px}
+textarea{font-size:17px}
+
+/* ================= Phones ================= */
+@media (max-width:700px){
+  .wrap{padding:0 16px}
+  .topbar .wrap,.menu-head .wrap{height:56px}
+  .brand{font-size:26px!important}
+  header.hero{padding:22px 0 28px}
+  header.hero .wrap{display:flex; flex-direction:column}
+  .hero-grid{display:contents}
+  .hero-grid>div:first-child{order:1}
+  .today{order:2; margin-top:22px; gap:22px}
+  .today>.panel:nth-child(2){order:-1}
+  .score-row{padding:5px 0}
+  .score-row .gap{margin-top:-4px; font-size:12px}
+  .home-areas{order:3; margin-top:28px}
+  .strip{order:4}
+  .ladder{order:5; margin-top:28px}
+  .hero h1{font-size:clamp(40px,12vw,60px)!important; line-height:1.05}
+  .lede{font-size:17px; margin-top:14px}
+  .score-row{grid-template-columns:86px 60px 1fr; gap:10px}
+  .score-row .gap{grid-column:1/-1; text-align:left}
+  #plan li{min-height:52px}
+  section.mod{padding:24px 0 28px}
+  .mod-grid{gap:18px}
+  .mod-side h2{font-size:clamp(32px,9.5vw,44px)!important}
+  .mod-side p{font-size:16px; margin-top:10px}
+  .mod-side .tag{margin-bottom:10px}
+  .tools{gap:18px}
+  .card,.ladder{padding:18px!important}
+  .card-head{gap:6px; flex-wrap:wrap}
+  .card-head h3,h3{font-size:20px}
+  .text,.bl-text{font-size:18px; line-height:1.75}
+  .row{gap:8px}
+  .row>.btn{flex:1 1 auto}
+  .tf-row{grid-template-columns:1fr!important; gap:8px}
+  .tf-row .seg{width:100%}
+  .tf-row .seg button{flex:1; min-height:42px; padding:6px 4px}
+  .filters{flex-wrap:nowrap; overflow-x:auto; margin-left:-16px; margin-right:-16px; padding:0 16px 4px; scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{flex:none}
+  .menu-grid{grid-template-columns:1fr}
+  .menu-grid a{min-height:62px; padding:12px 14px}
+  .sec-foot{margin-top:28px}
+  .sec-foot a{flex:1 1 100%; text-align:left!important; padding:10px 0}
+  .sec-foot .nx{order:-1; font-size:18px}
+  footer{padding-bottom:24px}
+  .zt-paper{padding:14px}
+  .zt-gloss .row>.btn,.bl-gloss .row>.btn{flex:1 1 40%}
+}
+@media (prefers-reduced-motion:reduce){header.hero.is-active,section.mod.is-active,.menu{animation:none}}
 </style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#start">Weck<span>ruf</span></a>
-    <div class="links">
-      <a href="#pareto">80/20</a>
-      <a href="#fehlerheft">Fehlerheft<span class="badge" id="fh-badge" hidden></span></a>
-      <a href="#wortliste">Wortliste</a>
-      <a href="#wortschatz">Wortschatz</a>
-      <a href="#grammatik">Grammatik</a>
-      <a href="#lesen">Lesen</a>
-      <a href="#zeitung">Zeitung</a>
-      <a href="#berlin">Berlin</a>
-      <a href="#hoeren">Hören</a>
-      <a href="#schreiben">Schreiben</a>
-      <a href="#sprechen">Sprechen</a>
-      <a href="#pruefung">Prüfung</a>
-      <a href="#fortschritt">Fortschritt</a>
-    </div>
-    <div class="pal" id="pal" role="group" aria-label="Farbschema wählen"></div>
+    <a class="brand" href="#start" aria-label="Weckruf, zur Startseite">Weckruf</a>
+    <span class="tb-title" id="tb-title" aria-hidden="true"></span>
+    <nav class="tb-links" id="tb-links" aria-label="Hauptbereiche"></nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Alle Bereiche</span><span class="badge fhb" hidden></span></button>
   </div>
+</header>
+
+<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Alle Bereiche">
+  <div class="menu-head"><div class="wrap"><span class="brand">Weckruf</span><button class="menu-close" id="menu-close" type="button" aria-label="Menü schließen">Schließen ✕</button></div></div>
+  <div class="wrap" id="menu-body"></div>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Schnellzugriff">
+  <a href="#start" data-nav="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Heute</span></a>
+  <a href="#fehlerheft" data-nav="fehlerheft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M9.5 8h5M9.5 12h5"/></svg><span>Fehler</span><span class="badge fhb" hidden></span></a>
+  <a href="#pruefung" data-nav="pruefung"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l3 2M9 2.5h6"/></svg><span>Prüfung</span></a>
+  <a href="#fortschritt" data-nav="fortschritt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M2.5 20h19"/></svg><span>Fortschritt</span></a>
+  <button type="button" id="tab-menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button>
 </nav>
 
+
+<div id="main"></div>
 <header class="hero" id="start">
   <div class="wrap">
     <div class="hero-grid">
@@ -518,6 +658,10 @@ footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wr
         <ul id="plan"></ul>
         <p class="note">Aufgaben haken sich ab, sobald du eine Runde beendest. Fortschritt bleibt nur in diesem Browser.</p>
       </div>
+    </div>
+    <div class="home-areas">
+      <div class="panel-head"><h3>Alle Bereiche</h3><span class="meta">Tippen zum Öffnen</span></div>
+      <div id="home-tiles"></div>
     </div>
     <div class="strip">
       <div class="panel">
@@ -947,41 +1091,21 @@ const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Str
 const today=()=>dkey(new Date());
 
 /* ---------- palettes ---------- */
-const PALETTES={
- schwarzweiss:{name:'Schwarz-Weiß',
-  light:{paper:'#F7F6F2',card:'#FFFFFF',ink:'#111111',muted:'#5E5E5E',line:'#D6D6D6',marker:'#111111','on-marker':'#FFFFFF',pen:'#000000',good:'#5A5A5A'},
-  dark:{paper:'#0E0E0E',card:'#171717',ink:'#F2F2F2',muted:'#A3A3A3',line:'#333333',marker:'#F2F2F2','on-marker':'#0E0E0E',pen:'#FFFFFF',good:'#A8A8A8'}},
- kaiserzeit:{name:'Kaiserzeit',
-  light:{paper:'#F2E9D3',card:'#FAF4E4',ink:'#1E1A14',muted:'#6B5C44',line:'#DCCDA9',marker:'#C9A227','on-marker':'#1E1A14',pen:'#1F3F6B',good:'#46682C'},
-  dark:{paper:'#11161F',card:'#19202C',ink:'#EEE4CC',muted:'#A89C80',line:'#2C3442',marker:'#D4AF37','on-marker':'#11161F',pen:'#8FB2E3',good:'#9CC07A'}},
- strom:{name:'Strom',
-  light:{paper:'#F3F4FA',card:'#FFFFFF',ink:'#121A3A',muted:'#5A6284',line:'#D8DBEA',marker:'#FF9A3C','on-marker':'#121A3A',pen:'#D6245A',good:'#12805A'},
-  dark:{paper:'#0C1130',card:'#141B42',ink:'#E9ECFA',muted:'#98A0C6',line:'#262E5C',marker:'#FFA552','on-marker':'#0C1130',pen:'#FF5C8A',good:'#4FD69C'}},
- wald:{name:'Wald',
-  light:{paper:'#F1F4EE',card:'#FFFFFF',ink:'#10241B',muted:'#566B5F',line:'#D3DCD0',marker:'#C2F05E','on-marker':'#10241B',pen:'#D9432B',good:'#1C7A52'},
-  dark:{paper:'#0C1812',card:'#13241B',ink:'#E5EFE8',muted:'#93A89B',line:'#233A2D',marker:'#B4E853','on-marker':'#0C1812',pen:'#FF7A5F',good:'#5BD69A'}},
- kirsche:{name:'Kirsche',
-  light:{paper:'#FBF2F2',card:'#FFFFFF',ink:'#2B0E16',muted:'#7A5560',line:'#EDD5DA',marker:'#FFB3C7','on-marker':'#2B0E16',pen:'#B3123F',good:'#24775A'},
-  dark:{paper:'#1A0B10',card:'#26121A',ink:'#F6E7EB',muted:'#C29AA6',line:'#43222D',marker:'#FF8FB0','on-marker':'#1A0B10',pen:'#FF6B8E',good:'#5ED3A4'}},
- klassik:{name:'Klassik (gelb)',
-  light:{paper:'#FAF7EC',card:'#FFFFFF',ink:'#17150F',muted:'#6B6555',line:'#E2DAC2',marker:'#FFE14D','on-marker':'#17150F',pen:'#C92E1C',good:'#2B7A4B'},
-  dark:{paper:'#14130E',card:'#1D1B15',ink:'#EFEADB',muted:'#A39D8A',line:'#343025',marker:'#F0CF2E','on-marker':'#17150F',pen:'#FF6E5A',good:'#5DC48B'}}
-};
+const PAL={
+  light:{paper:'#F7F6F2',card:'#FFFFFF',ink:'#111111',muted:'#5E5E5E',line:'#D9D7D0',marker:'#111111','on-marker':'#FFFFFF',pen:'#000000',good:'#5A5A5A'},
+  dark:{paper:'#0E0E0E',card:'#171717',ink:'#F2F2F2',muted:'#A3A3A3',line:'#333333',marker:'#F2F2F2','on-marker':'#0E0E0E',pen:'#FFFFFF',good:'#A8A8A8'}};
 const root=document.documentElement;
 let mq=null;try{mq=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}
 function isDark(){const t=root.getAttribute('data-theme');if(t==='dark')return true;if(t==='light')return false;return !!(mq&&mq.matches);}
 function applyPalette(){
-  const pk=PALETTES[S.palette]?S.palette:'kaiserzeit';const p=PALETTES[pk];root.setAttribute('data-pal',pk==='schwarzweiss'?'kaiserzeit':pk);root.toggleAttribute('data-mono',pk==='schwarzweiss');const v=p[isDark()?'dark':'light'];
+  const v=PAL[isDark()?'dark':'light'];
   Object.entries(v).forEach(([k,c])=>root.style.setProperty('--'+k,c));
   root.style.colorScheme=isDark()?'dark':'light';
-  $$('#pal button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===pk)));
+  root.setAttribute('data-pal','kaiserzeit');root.setAttribute('data-mono','');
 }
-$('#pal').innerHTML=Object.entries(PALETTES).map(([k,p])=>`<button data-p="${k}" title="${p.name}" aria-label="Farbschema ${p.name}" style="--sw-a:${p.light.ink};--sw-b:${p.light.marker}"></button>`).join('');
-$$('#pal button').forEach(b=>b.onclick=()=>{S.palette=b.dataset.p;save();applyPalette();});
 try{new MutationObserver(applyPalette).observe(root,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
 try{mq&&mq.addEventListener('change',applyPalette);}catch(e){}
-if(!S.kzSeen){S.kzSeen=1;S.palette='kaiserzeit';save();}
-if(!S.swSeen){S.swSeen=1;S.palette='schwarzweiss';save();}
+delete S.palette;delete S.kzSeen;delete S.swSeen;
 applyPalette();
 
 /* ---------- spaced repetition (Leitner: 5 Fächer) ---------- */
@@ -1859,8 +1983,8 @@ function makeTimer(el,onTick,onEnd){
   let reviewed=0,cur=null;
   const qHtml=e=>esc(e.q).replace(/___/g,'<span class="blank">___</span>');
   function renderList(){
-    const n=S.errors.length,b=$('#fh-badge');
-    b.hidden=!n;b.textContent=n;
+    const n=S.errors.length;
+    $$('.fhb').forEach(b=>{b.hidden=!n;b.textContent=n;});
     $('#fh-meta').textContent=n?`${n} Einträge · ${fhDue().length} fällig · heute ${reviewed} wiederholt`:'leer';
     $('#fh-clear').hidden=!n;
     $('#fh-list').innerHTML=n?S.errors.map((e,i)=>`<li class="fh-row"><span class="k">${esc(KIND[e.k]||e.k)}</span><span>${qHtml(e)} <span class="a">→ ${esc(e.a)}</span></span><button data-i="${i}" aria-label="Eintrag entfernen">entfernen</button>${e.n>1?`<span class="x">${e.n}× falsch</span>`:''}</li>`).join(''):'<li class="empty">Noch keine Fehler gesammelt. Mach eine Runde in Wortschatz, Grammatik oder der Wortliste.</li>';
@@ -2562,6 +2686,55 @@ const BERLIN=[
     timer=setInterval(()=>{t--;show();if(t<=0){stopTimer();$('#bl-timer').textContent='Zeit!';markDone('berlin');}},1000);
   };
   render();
+})();
+
+
+/* ---------- app shell: one area at a time ---------- */
+(function(){
+  const NAV=[
+   {g:'Start',items:[['start','Heute','Tagesplan, Punkte, Wort des Tages'],['fehlerheft','Fehlerheft','Deine Fehler kommen zur Wiederholung'],['fortschritt','Fortschritt','Diagramm, Kalender, Sicherung'],['pareto','80/20','Was die meisten Punkte bringt']]},
+   {g:'Wortschatz & Grammatik',items:[['wortliste','Wortliste','Kernwörter, Wortfamilien, Affixe'],['wortschatz','Wortschatz','Redemittel und Nomen-Verb-Verbindungen'],['grammatik','Grammatik','Konnektoren, Präpositionen, Umformung']]},
+   {g:'Prüfungsteile',items:[['lesen','Lesen','Lückentexte und Umschreibungen'],['hoeren','Hören','Diktat und Hörtexte'],['schreiben','Schreiben','Texte auf Zeit mit Checkliste'],['sprechen','Sprechen','Vorträge und Diskussionen'],['pruefung','Prüfung','Simulation mit Zeitlimit']]},
+   {g:'Lesen & Entdecken',items:[['zeitung','Alte Zeitung','Zeitungsdeutsch um 1900'],['berlin','Berlin','Sechs Kapitel durch die Stadt']]}
+  ];
+  const FLAT=NAV.flatMap(g=>g.items);
+  const NAME=Object.fromEntries(FLAT.map(i=>[i[0],i[1]]));
+  const TOP=['start','wortschatz','grammatik','lesen','hoeren','schreiben','sprechen','pruefung'];
+  const views=[...document.querySelectorAll('header.hero,section.mod')];
+  const tile=(it,n)=>`<a href="#${it[0]}" data-nav="${it[0]}"><span class="n">${String(n).padStart(2,'0')}</span><b>${esc(it[1])}${it[0]==='fehlerheft'?' <span class="badge fhb" hidden></span>':''}</b><small>${esc(it[2])}</small></a>`;
+  let n=0;
+  $('#menu-body').innerHTML=NAV.map(g=>`<div class="menu-group"><h4>${esc(g.g)}</h4><div class="menu-grid">${g.items.map(it=>tile(it,++n)).join('')}</div></div>`).join('');
+  n=0;
+  $('#home-tiles').innerHTML=`<div class="menu-grid">${FLAT.filter(i=>i[0]!=='start').map(it=>tile(it,++n)).join('')}</div>`;
+  $('#tb-links').innerHTML=TOP.map(id=>`<a href="#${id}" data-nav="${id}">${esc(NAME[id])}</a>`).join('');
+  // previous / next at the end of every area
+  views.forEach(v=>{
+    if(v.id==='start')return;
+    const i=FLAT.findIndex(x=>x[0]===v.id);if(i<0)return;
+    const p=FLAT[i-1],q=FLAT[i+1];
+    v.insertAdjacentHTML('beforeend',`<div class="wrap"><div class="sec-foot">${p?`<a href="#${p[0]}" class="pv">← ${esc(p[1])}</a>`:''}${q?`<a href="#${q[0]}" class="nx">Weiter: ${esc(q[1])} →</a>`:''}</div></div>`);
+  });
+  const menu=$('#menu'),btns=[$('#menu-btn'),$('#tab-menu')];
+  let lastFocus=null;
+  function openMenu(){lastFocus=document.activeElement;menu.hidden=false;document.body.classList.add('menu-open');btns.forEach(b=>b.setAttribute('aria-expanded','true'));const on=$('#menu-body a.on')||$('#menu-body a');on&&on.focus({preventScroll:true});}
+  function closeMenu(){if(menu.hidden)return;menu.hidden=true;document.body.classList.remove('menu-open');btns.forEach(b=>b.setAttribute('aria-expanded','false'));if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true});}catch(e){}}
+  btns.forEach(b=>b.onclick=()=>menu.hidden?openMenu():closeMenu());
+  $('#menu-close').onclick=closeMenu;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+  menu.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)closeMenu();});
+  function show(id){
+    if(!views.some(v=>v.id===id))id='start';
+    views.forEach(v=>v.classList.toggle('is-active',v.id===id));
+    document.body.dataset.view=id;
+    $$('[data-nav]').forEach(a=>{const on=a.dataset.nav===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    $('#tb-title').textContent=id==='start'?'':(NAME[id]||'');
+    document.title=id==='start'?'Weckruf Deutsch':(NAME[id]||'')+' · Weckruf Deutsch';
+    closeMenu();
+    try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}
+  }
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1)||'start');
+  if(window.__renderFehler)window.__renderFehler();
 })();
 
 renderPlan();
