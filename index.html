@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Weckruf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@500;700&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&family=Playfair+Display+SC:wght@400;700&family=EB+Garamond:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a student's marked-up workbook. Highlighter = what is awake (C1), pen = corrections. Left-aligned, asymmetric two-column sections. Default palette "Strom": navy ink, electric orange marker; a picker in the nav swaps palettes. */
 :root{
@@ -326,6 +326,126 @@ details.transcript summary{cursor:pointer; font-family:var(--display); font-weig
 footer{border-top:1.5px solid var(--ink); padding:28px 0 48px; color:var(--muted); font-size:15px}
 footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
 
+
+/* ---------- Kaiserzeit theme: Gründerzeit print, ca. 1900. Fraktur titles, parchment, gold leaf, Prussian blue. ---------- */
+:root[data-pal="kaiserzeit"]{
+  --display:"Playfair Display SC","Didot",Georgia,serif;
+  --body:"EB Garamond","Source Serif 4",Georgia,serif;
+  --fraktur:"UnifrakturCook","Playfair Display SC",Georgia,serif;
+}
+:root[data-pal="kaiserzeit"] body{
+  font-size:19px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 0%,color-mix(in srgb,var(--marker) 10%,transparent),transparent 55%),
+    radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--muted) 14%,transparent),transparent 60%),
+    repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 2.5%,transparent) 0 1px,transparent 1px 4px);
+  background-attachment:fixed;
+}
+:root[data-pal="kaiserzeit"] h1,:root[data-pal="kaiserzeit"] h2,:root[data-pal="kaiserzeit"] .brand{
+  font-family:var(--fraktur); font-weight:700; font-stretch:normal; letter-spacing:0;
+}
+:root[data-pal="kaiserzeit"] .hero h1{line-height:1.08}
+:root[data-pal="kaiserzeit"] h2{line-height:1.1}
+:root[data-pal="kaiserzeit"] h2::after{
+  content:"❧"; display:block; font-family:Georgia,serif; font-size:.42em; color:var(--marker); margin-top:.25em; letter-spacing:.5em;
+}
+:root[data-pal="kaiserzeit"] h3{font-stretch:normal; letter-spacing:.02em}
+:root[data-pal="kaiserzeit"] nav{
+  background:var(--paper); border-bottom:4px double var(--ink);
+}
+:root[data-pal="kaiserzeit"] .brand span{background:none; color:var(--marker); padding:0}
+:root[data-pal="kaiserzeit"] .links a{border-radius:0; letter-spacing:.03em}
+:root[data-pal="kaiserzeit"] .links a:hover{background:none; color:var(--pen); text-decoration:underline; text-decoration-color:var(--marker); text-underline-offset:5px}
+/* gold-leaf underline instead of a marker pen (wraps cleanly over several lines) */
+:root[data-pal="kaiserzeit"] .mark{
+  background:none; color:inherit; border-radius:0; padding:0;
+  text-decoration:underline; text-decoration-color:var(--marker); text-decoration-thickness:.3em;
+  text-underline-offset:-.05em; text-decoration-skip-ink:none;
+}
+:root[data-pal="kaiserzeit"] .hero h1 .mark{color:inherit; text-underline-offset:.02em}
+@keyframes kz-ink{from{text-decoration-color:transparent}to{text-decoration-color:var(--marker)}}
+:root[data-pal="kaiserzeit"] .mark.on{animation:kz-ink .8s ease backwards}
+:root[data-pal="kaiserzeit"] .hero h1 .mark.on{animation-delay:.35s}
+/* framed plates: square corners, double rule, inner gilt line */
+:root[data-pal="kaiserzeit"] .card,:root[data-pal="kaiserzeit"] .ladder{
+  border:4px double var(--ink); border-radius:0;
+  box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--marker) 70%,transparent);
+  padding:26px;
+}
+:root[data-pal="kaiserzeit"] .panel{border-top:4px double var(--ink)}
+:root[data-pal="kaiserzeit"] .btn{border-radius:0; letter-spacing:.04em; border-width:2px}
+:root[data-pal="kaiserzeit"] .btn:hover{background:var(--pen); border-color:var(--pen); color:var(--paper)}
+:root[data-pal="kaiserzeit"] .btn.ghost:hover{background:var(--marker); color:var(--on-marker); border-color:var(--ink)}
+:root[data-pal="kaiserzeit"] .lvls,:root[data-pal="kaiserzeit"] .bar,:root[data-pal="kaiserzeit"] .bar i{border-radius:0}
+:root[data-pal="kaiserzeit"] .bar i{background:linear-gradient(90deg,var(--ink),var(--pen))}
+:root[data-pal="kaiserzeit"] input,:root[data-pal="kaiserzeit"] select,:root[data-pal="kaiserzeit"] textarea{border-radius:0!important}
+:root[data-pal="kaiserzeit"] footer{border-top:4px double var(--ink)}
+:root[data-pal="kaiserzeit"] footer::before{
+  content:"❦"; display:block; text-align:center; font-family:Georgia,serif; color:var(--marker); font-size:22px; margin:-8px 0 16px;
+}
+
+/* Schwarz-Weiß: same print layout, pure monochrome like a newspaper page */
+:root[data-mono] body{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 2%,transparent) 0 1px,transparent 1px 4px)}
+:root[data-mono] .mark{text-decoration-thickness:.12em; text-underline-offset:.12em}
+:root[data-mono] .hero h1 .mark{text-decoration-thickness:.08em; text-underline-offset:.1em}
+:root[data-mono] .brand span{color:var(--ink); font-style:normal}
+:root[data-mono] .card,:root[data-mono] .ladder{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--line)}
+:root[data-mono] .bar i{background:var(--ink)}
+:root[data-mono] h2::after,:root[data-mono] footer::before{color:var(--ink)}
+
+/* alte zeitung */
+.zt-paper{background:var(--card); border:1px solid var(--ink); padding:22px 26px 26px; color:var(--ink);
+  background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 3%,transparent) 0 1px,transparent 1px 3px)}
+@media (max-width:520px){.zt-paper{padding:16px}}
+.zt-mast{border-bottom:3px double var(--ink); padding-bottom:8px; margin-bottom:16px; text-align:center}
+.zt-mast-row{display:flex; justify-content:space-between; gap:12px; font-family:var(--display); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:3px 0}
+.zt-mast-row:first-child{border-top:0}
+.zt-name{font-family:"UnifrakturCook",var(--display); font-weight:700; font-size:clamp(40px,7vw,64px); line-height:1.05; margin:6px 0}
+.zt-title{font-family:"UnifrakturCook",var(--display); font-weight:700; font-size:clamp(26px,3.4vw,36px); text-align:center; line-height:1.15; font-stretch:normal}
+.zt-sub{text-align:center; font-style:italic; color:var(--muted); margin:6px 0 14px; padding-bottom:12px; border-bottom:1px solid var(--line)}
+.zt-body{columns:2 18em; column-gap:30px; column-rule:1px solid var(--line); font-size:18px; line-height:1.7; text-align:justify; hyphens:auto}
+.zt-body p::first-letter{font-family:"UnifrakturCook",var(--display); font-size:3.1em; float:left; line-height:.9; margin:4px 8px 0 0}
+.zt-paper.fraktur .zt-body{font-family:"UnifrakturMaguntia",var(--body); font-size:20px; line-height:1.75}
+.gl{all:unset; cursor:pointer; text-decoration:underline dotted; text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-color:var(--muted)}
+.gl:hover,.gl.on{text-decoration-style:solid; text-decoration-color:var(--ink); background:color-mix(in srgb,var(--marker) 22%,transparent)}
+.gl:focus-visible{outline:2px solid var(--pen); outline-offset:1px}
+.gl.saved{text-decoration-style:solid; text-decoration-color:var(--good)}
+.zt-toggle{display:flex; gap:8px; align-items:center; font-family:var(--display); font-weight:600; font-size:15px; cursor:pointer}
+.zt-gloss{margin-top:14px; border-top:1px solid var(--line); padding-top:14px; min-height:96px}
+.zt-gloss .gw{font-family:var(--display); font-weight:700; font-size:22px}
+.zt-gloss .gm{margin-top:4px}
+.zt-alt{font-style:italic; font-size:19px; border-left:3px solid var(--ink); padding-left:14px}
+.zt-tf .tf-row{grid-template-columns:1fr auto}
+.zt-tf .sol{grid-column:1/-1; font-family:var(--mono); font-size:13px; color:var(--pen)}
+.zt-tf .sol.ok{color:var(--good)}
+@media (max-width:640px){.zt-tf .tf-row{grid-template-columns:1fr} .zt-body{text-align:left}}
+
+/* berlin */
+.tools,.tools>.card{min-width:0}
+.bl-route{overflow-x:auto; margin:-4px 0 14px; padding-bottom:4px}
+.bl-line{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); position:relative}
+@media (max-width:760px){.bl-line{grid-template-columns:repeat(6,118px); min-width:708px}}
+.bl-line::before{content:""; position:absolute; left:calc(100%/12); right:calc(100%/12); top:11px; height:6px; background:var(--ink); border-radius:3px}
+.bl-line button{all:unset; box-sizing:border-box; cursor:pointer; display:grid; justify-items:center; gap:6px; width:100%; text-align:center; position:relative}
+.bl-line .dot{width:16px; height:16px; border-radius:50%; background:var(--card); border:4px solid var(--ink); margin-top:2px}
+.bl-line .done .dot{background:var(--marker)}
+.bl-line [aria-current="step"] .dot{width:22px; height:22px; margin-top:-1px; background:var(--ink); box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+.bl-line .nm{font-family:var(--display); font-weight:700; font-size:13px; line-height:1.15; padding:0 2px}
+.bl-line [aria-current="step"] .nm{text-decoration:underline; text-decoration-color:var(--marker); text-decoration-thickness:3px; text-underline-offset:3px}
+.bl-line button:focus-visible{outline:2px solid var(--pen); outline-offset:3px}
+.bl-fig{margin:0; border:1px solid var(--line); background:var(--card)}
+.ill{display:block; width:100%; height:auto; color:var(--ink)}
+.ill .s{fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.ill .a{fill:var(--marker); opacity:.38}
+.ill .f{fill:currentColor}
+.ill .p{fill:var(--card)}
+.ill-t{font:700 6.2px Georgia,serif; letter-spacing:.3px; fill:currentColor}
+.ill-big{font:700 22px Georgia,serif; fill:currentColor}
+.bl-title{font-size:clamp(26px,3.2vw,34px); margin-top:4px}
+.bl-text{margin-top:14px}
+.bl-timer{font-family:var(--mono); font-size:22px!important; font-weight:700; color:var(--ink)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .mark.on{animation:none}
@@ -344,6 +464,8 @@ footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wr
       <a href="#wortschatz">Wortschatz</a>
       <a href="#grammatik">Grammatik</a>
       <a href="#lesen">Lesen</a>
+      <a href="#zeitung">Zeitung</a>
+      <a href="#berlin">Berlin</a>
       <a href="#hoeren">Hören</a>
       <a href="#schreiben">Schreiben</a>
       <a href="#sprechen">Sprechen</a>
@@ -572,6 +694,90 @@ footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wr
   </div>
 </section>
 
+<section class="mod" id="zeitung">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Lesen · Wortschatz</span>
+      <h2>Aus alten Zeitungen</h2>
+      <p>Zeitungsdeutsch um 1900 ist C1-Training in Reinform: lange Sätze, Nominalstil, Konjunktiv, gehobene Konnektoren. Vieles davon steht noch heute in Prüfungstexten.</p>
+      <p>So arbeitest du: einmal lesen, unterstrichene Wörter antippen, die Aussagen prüfen, dann zwei Sätze in heutiges Deutsch übertragen.</p>
+      <p style="font-size:14px">Die Artikel sind im Stil der Zeit nachempfunden. Die geschilderten Ereignisse sind historisch belegt.</p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div class="filters" id="zt-pick" role="group" aria-label="Ausgabe wählen" style="margin-bottom:16px"></div>
+        <article class="zt-paper" id="zt-paper">
+          <header class="zt-mast">
+            <div class="zt-mast-row"><span>Morgen-Ausgabe</span><span>Preis 10 Pfennig</span></div>
+            <p class="zt-name">Der Weckruf</p>
+            <div class="zt-mast-row"><span id="zt-rubrik"></span><span id="zt-ort"></span></div>
+          </header>
+          <h3 class="zt-title" id="zt-title"></h3>
+          <p class="zt-sub" id="zt-sub"></p>
+          <div class="zt-body" id="zt-body"></div>
+        </article>
+        <div class="row" style="margin-top:16px;justify-content:space-between">
+          <label class="zt-toggle"><input type="checkbox" id="zt-fraktur"> In Fraktur lesen</label>
+          <span class="row"><button class="btn ghost" id="zt-read">Vorlesen</button><button class="btn ghost" id="zt-stop">Stopp</button></span>
+        </div>
+        <p class="meta" id="zt-meta" style="margin-top:10px"></p>
+        <div class="zt-gloss" id="zt-gloss" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Verstanden?</h3><span class="meta">richtig · falsch · nicht im Text</span></div>
+        <div class="tf zt-tf" id="zt-tf" style="margin-top:4px;border-top:0;padding-top:0"></div>
+        <div class="row" style="margin-top:18px"><button class="btn" id="zt-check">Auswerten</button><button class="btn ghost" id="zt-reset">Zurücksetzen</button></div>
+        <p class="ex" id="zt-res" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Ins heutige Deutsch</h3><span class="meta" id="zt-um-meta"></span></div>
+        <div id="zt-um"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="berlin">
+  <div class="wrap mod-grid">
+    <div class="mod-side">
+      <span class="tag">Lesen · Sprechen</span>
+      <h2>Berlin in Kapiteln</h2>
+      <p>Eine Fahrt durch die Stadt, Station für Station. Jedes Kapitel ist ein kurzer C1-Sachtext, so wie er im Prüfungsteil Lesen vorkommen könnte.</p>
+      <p>Pro Kapitel: lesen, Wörter antippen, vier Aussagen prüfen, dann 90 Sekunden frei sprechen – mit den Redemitteln als Stütze.</p>
+      <p class="kicker" id="bl-progress" style="margin-top:18px"></p>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <div id="bl-route" class="bl-route" role="navigation" aria-label="Kapitel wählen"></div>
+        <figure class="bl-fig" id="bl-ill"></figure>
+        <p class="kicker" id="bl-kicker" style="margin-top:6px"></p>
+        <h3 class="bl-title" id="bl-title"></h3>
+        <p class="text bl-text" id="bl-text"></p>
+        <div class="row" style="margin-top:16px;justify-content:space-between">
+          <span class="meta" id="bl-meta"></span>
+          <span class="row"><button class="btn ghost" id="bl-read">Vorlesen</button><button class="btn ghost" id="bl-stop">Stopp</button></span>
+        </div>
+        <div class="zt-gloss" id="bl-gloss" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Verstanden?</h3><span class="meta">richtig · falsch · nicht im Text</span></div>
+        <div class="tf zt-tf" id="bl-tf" style="margin-top:4px;border-top:0;padding-top:0"></div>
+        <div class="row" style="margin-top:18px"><button class="btn" id="bl-check">Auswerten</button><button class="btn ghost" id="bl-reset">Zurücksetzen</button></div>
+        <p class="ex" id="bl-res" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Sprich darüber</h3><span class="meta bl-timer" id="bl-timer">1:30</span></div>
+        <p id="bl-sp-q" style="font-size:20px"></p>
+        <div class="chips" id="bl-sp-rm"></div>
+        <div class="row" style="margin-top:16px;justify-content:space-between">
+          <button class="btn" id="bl-go">Sprechzeit starten</button>
+          <span class="row"><button class="btn ghost" id="bl-prev">← Vorige Station</button><button class="btn ghost" id="bl-next">Nächste Station →</button></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="mod" id="hoeren">
   <div class="wrap mod-grid">
     <div class="mod-side">
@@ -742,6 +948,12 @@ const today=()=>dkey(new Date());
 
 /* ---------- palettes ---------- */
 const PALETTES={
+ schwarzweiss:{name:'Schwarz-Weiß',
+  light:{paper:'#F7F6F2',card:'#FFFFFF',ink:'#111111',muted:'#5E5E5E',line:'#D6D6D6',marker:'#111111','on-marker':'#FFFFFF',pen:'#000000',good:'#5A5A5A'},
+  dark:{paper:'#0E0E0E',card:'#171717',ink:'#F2F2F2',muted:'#A3A3A3',line:'#333333',marker:'#F2F2F2','on-marker':'#0E0E0E',pen:'#FFFFFF',good:'#A8A8A8'}},
+ kaiserzeit:{name:'Kaiserzeit',
+  light:{paper:'#F2E9D3',card:'#FAF4E4',ink:'#1E1A14',muted:'#6B5C44',line:'#DCCDA9',marker:'#C9A227','on-marker':'#1E1A14',pen:'#1F3F6B',good:'#46682C'},
+  dark:{paper:'#11161F',card:'#19202C',ink:'#EEE4CC',muted:'#A89C80',line:'#2C3442',marker:'#D4AF37','on-marker':'#11161F',pen:'#8FB2E3',good:'#9CC07A'}},
  strom:{name:'Strom',
   light:{paper:'#F3F4FA',card:'#FFFFFF',ink:'#121A3A',muted:'#5A6284',line:'#D8DBEA',marker:'#FF9A3C','on-marker':'#121A3A',pen:'#D6245A',good:'#12805A'},
   dark:{paper:'#0C1130',card:'#141B42',ink:'#E9ECFA',muted:'#98A0C6',line:'#262E5C',marker:'#FFA552','on-marker':'#0C1130',pen:'#FF5C8A',good:'#4FD69C'}},
@@ -759,15 +971,17 @@ const root=document.documentElement;
 let mq=null;try{mq=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}
 function isDark(){const t=root.getAttribute('data-theme');if(t==='dark')return true;if(t==='light')return false;return !!(mq&&mq.matches);}
 function applyPalette(){
-  const p=PALETTES[S.palette]||PALETTES.strom;const v=p[isDark()?'dark':'light'];
+  const pk=PALETTES[S.palette]?S.palette:'kaiserzeit';const p=PALETTES[pk];root.setAttribute('data-pal',pk==='schwarzweiss'?'kaiserzeit':pk);root.toggleAttribute('data-mono',pk==='schwarzweiss');const v=p[isDark()?'dark':'light'];
   Object.entries(v).forEach(([k,c])=>root.style.setProperty('--'+k,c));
   root.style.colorScheme=isDark()?'dark':'light';
-  $$('#pal button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===(S.palette||'strom'))));
+  $$('#pal button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===pk)));
 }
 $('#pal').innerHTML=Object.entries(PALETTES).map(([k,p])=>`<button data-p="${k}" title="${p.name}" aria-label="Farbschema ${p.name}" style="--sw-a:${p.light.ink};--sw-b:${p.light.marker}"></button>`).join('');
 $$('#pal button').forEach(b=>b.onclick=()=>{S.palette=b.dataset.p;save();applyPalette();});
 try{new MutationObserver(applyPalette).observe(root,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
 try{mq&&mq.addEventListener('change',applyPalette);}catch(e){}
+if(!S.kzSeen){S.kzSeen=1;S.palette='kaiserzeit';save();}
+if(!S.swSeen){S.swSeen=1;S.palette='schwarzweiss';save();}
 applyPalette();
 
 /* ---------- spaced repetition (Leitner: 5 Fächer) ---------- */
@@ -780,7 +994,7 @@ function srsGrade(id,ok){const b=ok?Math.min(srsBox(id)+1,5):1;S.srs[id]={b,due:
 
 /* ---------- fehlerheft store ---------- */
 S.errors=Array.isArray(S.errors)?S.errors:[];
-const KIND={nvv:'Nomen-Verb',konn:'Konnektor',prep:'Präposition',wort:'Wort',lesen:'Lesen',para:'Umschreiben',um:'Umformung',hoer:'Hören'};
+const KIND={alt:'Altes Deutsch',nvv:'Nomen-Verb',konn:'Konnektor',prep:'Präposition',wort:'Wort',lesen:'Lesen',para:'Umschreiben',um:'Umformung',hoer:'Hören'};
 const fhId=e=>'fh:'+e.k+':'+e.q;
 const fhDue=()=>S.errors.filter(e=>srsDue(fhId(e)));
 function addError(e){
@@ -1311,13 +1525,15 @@ const TASKS={
  lesen:{t:'Lückentext lösen',h:'#lesen',m:'8 Min'},
  hoeren:{t:'3 Sätze diktieren',h:'#hoeren',m:'8 Min'},
  schreiben:{t:'Ein Text auf Zeit',h:'#schreiben',m:'20 Min'},
- sprechen:{t:'Ein Vortrag, laut, 4 Minuten',h:'#sprechen',m:'8 Min'}
+ sprechen:{t:'Ein Vortrag, laut, 4 Minuten',h:'#sprechen',m:'8 Min'},
+ zeitung:{t:'Alte Zeitung: 1 Artikel lesen und prüfen',h:'#zeitung',m:'10 Min'},
+ berlin:{t:'Berlin: 1 Kapitel lesen und darüber sprechen',h:'#berlin',m:'10 Min'}
 };
 const dayIndex=()=>Math.floor((new Date().setHours(12,0,0,0))/864e5);
 function plan(){
   const di=dayIndex();
   const sk=SKILLS.map((s,i)=>({s,v:+S.scores[s]||0,r:(i+di)%4})).sort((a,b)=>a.v-b.v||a.r-b.r);
-  const base=[di%2?'redemittel':'wortliste',sk[0].s,sk[1].s,['umform','konn','para','nvv','umform','prep'][di%6]];
+  const base=[di%2?'redemittel':'wortliste',sk[0].s,sk[1].s,['umform','konn','para','nvv',Math.floor(di/6)%2?'berlin':'zeitung','prep'][di%6]];
   const res=Array.isArray(S.results)?S.results:[];
   const last=res.length?res[res.length-1].d:null;
   const mockDue=!last||(Date.parse(today())-Date.parse(last))/864e5>=14;
@@ -1926,6 +2142,427 @@ $('#bk-load').onclick=()=>{
     msg.textContent='Geladen. Die Seite lädt neu …';setTimeout(()=>{try{location.reload();}catch(e){msg.textContent='Geladen. Bitte die Seite neu laden.';}},600);
   }catch(e){msg.textContent='Das sieht nicht nach kopiertem Fortschritt aus. Bitte den ganzen Text einfügen.';}
 };
+
+/* ---------- Alte Zeitung: data ---------- */
+/* Text markup: {Wort} = glossed word, key is the text inside the braces. */
+const ZEITUNG=[
+{id:'benz',nr:1,jahr:1888,ort:'Pforzheim, im August 1888.',rubrik:'Vermischtes',
+ title:'Eine Dame im Motorwagen',sub:'Frau Benz fährt ohne Pferd von Mannheim nach Pforzheim',
+ text:`{Nicht geringes Erstaunen} rief in diesen Tagen ein {Gefährt} hervor, das ohne jegliche Pferdekraft, einzig {vermittels} eines Benzinmotors, die Landstraße von Mannheim nach Pforzheim befuhr. Am Steuer saß, {wie man hört}, {keineswegs} der Erbauer des Wagens, der Mannheimer Ingenieur Carl Benz, sondern dessen {Gattin} Bertha, begleitet von ihren beiden {halbwüchsigen} Söhnen. Die Reise, welche sie ohne Wissen ihres Gatten {angetreten haben soll}, erstreckte sich über mehr als hundert Kilometer und {nahm} den ganzen Tag {in Anspruch}. Unterwegs {ging} der Brennstoff {zur Neige}, woraufhin die tapfere Dame in einer Apotheke zu Wiesloch Ligroin {erstand}, ein Reinigungsmittel, das dem Motor als Treibstoff dient. An den Steigungen des Weges {mußten} die Söhne das Fahrzeug schieben. {Gleichwohl} erreichte die kleine Gesellschaft Pforzheim noch am selben Abend {wohlbehalten}. Ob der {Kraftwagen} {dereinst} die Kutsche verdrängen wird, darüber gehen die Meinungen weit auseinander; manch einer hält ihn für ein bloßes Spielzeug. Unbestritten ist {indes}, daß Frau Benz {einen} beachtlichen {Beweis} seiner {Tauglichkeit} {erbracht} hat.`,
+ gl:{
+  'Nicht geringes Erstaunen':['großes Erstaunen','Litotes: Man verneint das Gegenteil, um etwas zu betonen. „nicht unerheblich“, „nicht ohne Grund“ klingen auch heute gehoben.'],
+  'Gefährt':['Fahrzeug','Heute leicht ironisch: „Was ist denn das für ein Gefährt?“'],
+  'vermittels':['mithilfe (+ Gen.)','Heute: mittels / mithilfe. „mittels“ ist im Amts- und Fachdeutsch noch üblich.'],
+  'wie man hört':['angeblich, wie berichtet wird','Distanzformel: Der Schreiber gibt eine Information weiter, ohne sie zu garantieren.'],
+  'keineswegs':['überhaupt nicht','Starke Verneinung, auch heute in C1-Texten sehr nützlich.'],
+  'Gattin':['Ehefrau','Gehoben, heute fast nur noch förmlich oder ironisch.'],
+  'halbwüchsigen':['jugendlichen','halbwüchsig = noch nicht erwachsen, etwa 12–17 Jahre.'],
+  'angetreten haben soll':['angeblich begonnen hat','„sollen“ + Infinitiv Perfekt = Behauptung anderer. Wichtige C1-Struktur für Lesen und Hören.'],
+  'nahm':['dauerte (den ganzen Tag)','etwas nimmt Zeit in Anspruch = etwas dauert / kostet Zeit. Nomen-Verb-Verbindung, heute noch gängig.'],
+  'in Anspruch':['(Zeit) kosten','in Anspruch nehmen: Zeit, Hilfe, eine Leistung beanspruchen.'],
+  'ging':['wurde knapp','zur Neige gehen = fast aufgebraucht sein. Heute noch gehoben üblich: „Die Vorräte gehen zur Neige.“'],
+  'zur Neige':['fast aufgebraucht','die Neige = der letzte Rest (im Glas).'],
+  'erstand':['kaufte','erstehen = (etwas Besonderes) kaufen. Nicht verwechseln mit „entstehen“.'],
+  'mußten':['mussten','Alte Rechtschreibung: ß nach kurzem Vokal galt bis 1996. Heute: mussten, dass, Fluss.'],
+  'Gleichwohl':['trotzdem','Gehobener Konnektor, heute noch in Fachtexten: „Gleichwohl bleiben Zweifel.“'],
+  'wohlbehalten':['gesund und ohne Schaden','Heute noch fest: „wohlbehalten ankommen“.'],
+  'Kraftwagen':['Auto','Amtsdeutsch: Kraftfahrzeug, Kfz, Lkw = Lastkraftwagen, Pkw = Personenkraftwagen.'],
+  'dereinst':['eines Tages (in der Zukunft)','Veraltet. Heute: irgendwann, eines Tages.'],
+  'indes':['jedoch','indes / indessen = jedoch, allerdings. Gehoben, kommt in C1-Lesetexten vor.'],
+  'einen':['(Beweis erbringen)','einen Beweis erbringen = etwas beweisen. Nomen-Verb-Verbindung, typisch für Nominalstil.'],
+  'Beweis':['Nachweis','einen Beweis erbringen / liefern = beweisen.'],
+  'Tauglichkeit':['Eignung','tauglich = geeignet. Heute z. B. „alltagstauglich“.'],
+  'erbracht':['geliefert, gezeigt','erbringen: einen Beweis, eine Leistung erbringen.']
+ },
+ tf:[
+  {s:'Carl Benz fuhr den Wagen selbst nach Pforzheim.',a:'f'},
+  {s:'Dem Bericht nach wusste Carl Benz womöglich nichts von der Fahrt.',a:'r'},
+  {s:'Den Treibstoff kaufte Frau Benz in einer Apotheke.',a:'r'},
+  {s:'Die Fahrt dauerte mehrere Tage.',a:'f'},
+  {s:'Die Söhne fuhren später selbst Automobilrennen.',a:'n'}
+ ],
+ um:[
+  {alt:'Unterwegs ging der Brennstoff zur Neige.',neu:'Unterwegs wurde der Treibstoff knapp.',note:'„zur Neige gehen“ → „knapp werden“. Brennstoff → Treibstoff/Benzin.'},
+  {alt:'Die Reise, welche sie ohne Wissen ihres Gatten angetreten haben soll, …',neu:'Angeblich hat sie die Reise angetreten, ohne dass ihr Mann davon wusste.',note:'„soll … haben“ = angeblich. „ohne Wissen + Gen.“ → „ohne dass …“-Satz (Verbalisierung).'}
+ ]},
+{id:'roentgen',nr:2,jahr:1896,ort:'Würzburg, im Januar 1896.',rubrik:'Wissenschaft',
+ title:'Eine neue Art von Strahlen',sub:'Professor Röntgen macht das Unsichtbare sichtbar',
+ text:`{Wie uns} aus Würzburg {berichtet wird}, ist es dem dortigen Professor der Physik, Herrn Wilhelm Conrad Röntgen, gelungen, eine {bislang} {gänzlich} unbekannte Art von Strahlen nachzuweisen. Der Gelehrte hatte im vergangenen November in seinem Laboratorium mit einer luftleeren Glasröhre experimentiert, als er bemerkte, {daß} ein in einiger Entfernung befindlicher Schirm {alsbald} zu leuchten begann. Die Strahlen, {welche} Röntgen vorläufig „X-Strahlen“ nennt, durchdringen Papier, Holz und selbst das menschliche Fleisch, werden jedoch von den Knochen und von Metallen zurückgehalten. {Dergestalt} {vermag} man auf einer photographischen Platte das {Gerippe} einer lebenden Hand abzubilden. Ein solches {Lichtbild}, welches die Hand der Gattin des Professors samt ihrem Ringe zeigt, erregt derzeit {allerorten} das größte Aufsehen. Die Herren Ärzte erhoffen sich von der Entdeckung nicht weniger als eine Umwälzung der {Heilkunde}, {gestattet sie doch} {fortan}, Knochenbrüche oder verschluckte Fremdkörper zu erkennen, ohne den Kranken mit dem Messer zu öffnen. Ob sich die hochgespannten Erwartungen erfüllen werden, {bleibt} {freilich} {abzuwarten}.`,
+ gl:{
+  'Wie uns':['laut Berichten','„Wie uns berichtet wird“: klassische Zeitungsformel für eine Nachricht aus zweiter Hand.'],
+  'berichtet wird':['(laut Berichten)','Passiv ohne Subjekt: Wer berichtet, ist egal. Typisch für Nachrichtentexte.'],
+  'bislang':['bisher','Heute noch sehr gebräuchlich, etwas gehobener als „bisher“.'],
+  'gänzlich':['völlig','gänzlich = ganz und gar. Heute gehoben.'],
+  'daß':['dass','Alte Schreibung bis 1996.'],
+  'alsbald':['sofort, kurz darauf','Veraltet. Heute: bald darauf, sogleich.'],
+  'welche':['die (Relativpronomen)','„welcher/welche/welches“ als Relativpronomen wirkt heute steif. Normal: der/die/das.'],
+  'Dergestalt':['auf diese Weise','Veraltet. Heute: so, auf diese Weise. „dergestalt, dass …“ = so, dass …'],
+  'vermag':['kann','vermögen + zu + Infinitiv = können. Gehoben, kommt in C1-Texten vor: „Niemand vermag das vorherzusagen.“'],
+  'Gerippe':['Skelett','Heute umgangssprachlich oder für Gebäude: „das Gerippe eines Hauses“.'],
+  'Lichtbild':['Foto','Amtsdeutsch bis heute: „Lichtbildausweis“ = Ausweis mit Foto.'],
+  'allerorten':['überall','Veraltet, heute: überall, vielerorts.'],
+  'Heilkunde':['Medizin','Heute noch in „Heilkunde“, „Heilpraktiker“.'],
+  'gestattet sie doch':['denn sie erlaubt','Verb an erster Stelle + „doch“ = Begründung. Gehoben: „…, ist er doch Experte.“ = denn er ist Experte.'],
+  'fortan':['von nun an','Gehoben, heute noch verständlich.'],
+  'bleibt':['(muss abgewartet werden)','„bleiben + zu + Infinitiv“ = Passiversatz mit „müssen“: Es bleibt abzuwarten = Man muss abwarten. Sehr C1!'],
+  'freilich':['allerdings','Heute noch in gehobenen Texten und süddeutsch: „Freilich!“ = Natürlich!'],
+  'abzuwarten':['abwarten (müssen)','Teil von „bleibt abzuwarten“.']
+ },
+ tf:[
+  {s:'Röntgen entdeckte die Strahlen bei einem Versuch mit einer Glasröhre.',a:'r'},
+  {s:'Knochen lassen die Strahlen leichter durch als Haut und Fleisch.',a:'f'},
+  {s:'Das berühmte Bild zeigt die Hand des Professors selbst.',a:'f'},
+  {s:'Röntgen erhielt für seine Entdeckung eine hohe Belohnung.',a:'n'},
+  {s:'Der Verfasser ist sicher, dass sich die Hoffnungen der Ärzte erfüllen.',a:'f'}
+ ],
+ um:[
+  {alt:'Dergestalt vermag man das Gerippe einer lebenden Hand abzubilden.',neu:'Auf diese Weise kann man das Skelett einer lebenden Hand abbilden.',note:'dergestalt → auf diese Weise; vermögen zu → können (zu fällt weg!); Gerippe → Skelett.'},
+  {alt:'Ob sich die hochgespannten Erwartungen erfüllen werden, bleibt freilich abzuwarten.',neu:'Ob sich die hohen Erwartungen erfüllen, muss man allerdings abwarten.',note:'„bleibt abzuwarten“ = muss abgewartet werden. Passiversatz, den du im Schreiben selbst benutzen kannst.'}
+ ]},
+{id:'schwebebahn',nr:3,jahr:1901,ort:'Elberfeld, den 2. März 1901.',rubrik:'Aus der Provinz',
+ title:'Die Bahn, die über dem Flusse schwebt',sub:'Eröffnung der Schwebebahn an der Wupper',
+ text:`Seit dem gestrigen Tage {verkehrt} in Elberfeld ein Verkehrsmittel, wie es die Welt {bislang} nicht gesehen hat. Die Wagen der neuen Schwebebahn laufen {nicht etwa} auf Schienen am Boden, sondern hängen an einem eisernen Gerüst, welches sich in {beträchtlicher} Höhe über dem Bett der Wupper dahinzieht. Erdacht hat das {kühne} Werk der Kölner Ingenieur Eugen Langen, der die Vollendung {desselben} leider nicht mehr erleben durfte. Bereits im Oktober des vergangenen Jahres hatte Seine Majestät der Kaiser eine Probefahrt unternommen und sich, {wie verlautet}, über die Ruhe der Fahrt höchst zufrieden geäußert. Die Bürgerschaft {indes} zeigte sich zunächst geteilt: Während die einen die Ersparnis an Raum in dem engen Tale {rühmten}, fürchteten die anderen, das Gerüst werde die Stadt {verunstalten}. {Nunmehr}, da die ersten Fahrgäste ohne Zwischenfall befördert worden sind, {dürfte} sich manche Besorgnis {gelegt haben}. Die Strecke soll {alsbald} bis nach Barmen verlängert werden. Wer sie befährt, genießt {überdies} einen Ausblick, der so manchem Spaziergänger {verwehrt bleibt}.`,
+ gl:{
+  'verkehrt':['fährt regelmäßig','verkehren = (Bus, Bahn) regelmäßig fahren. Heute Standard: „Der Zug verkehrt stündlich.“'],
+  'bislang':['bisher','Heute noch sehr gebräuchlich.'],
+  'nicht etwa':['nicht, wie man denken könnte','„nicht etwa …, sondern …“ korrigiert eine erwartete Annahme. Sehr nützlich im Schreiben.'],
+  'beträchtlicher':['großer, erheblicher','beträchtlich = erheblich. Gehoben, heute noch üblich.'],
+  'kühne':['mutige, gewagte','kühn = mutig und riskant. „ein kühner Plan“.'],
+  'desselben':['davon / des Werkes','„derselbe“ als Pronomen statt „dessen/davon“ wirkt heute altmodisch.'],
+  'wie verlautet':['wie berichtet wird','verlauten = bekannt werden. Heute noch: „Aus Regierungskreisen verlautete, dass …“'],
+  'indes':['jedoch','Gehoben, auch heute in Zeitungen.'],
+  'rühmten':['lobten','rühmen = sehr loben. Heute: „sich einer Sache rühmen“ = stolz darauf sein.'],
+  'verunstalten':['hässlich machen','Heute noch gebräuchlich.'],
+  'Nunmehr':['jetzt, inzwischen','Gehoben, Amtsdeutsch: „Der Antrag wird nunmehr bearbeitet.“'],
+  'dürfte':['vermutlich','„dürfte“ (Konjunktiv II) = Vermutung. C1-Klassiker: „Das dürfte schwierig werden.“'],
+  'gelegt haben':['nachgelassen haben','sich legen = schwächer werden (Sorge, Sturm, Aufregung). dürfte + Infinitiv Perfekt = Vermutung über Vergangenes.'],
+  'alsbald':['bald','Veraltet.'],
+  'überdies':['außerdem','Gehoben, heute noch in Texten.'],
+  'verwehrt bleibt':['nicht möglich ist','jemandem etwas verwehren = nicht erlauben. „Der Zutritt blieb ihm verwehrt.“']
+ },
+ tf:[
+  {s:'Die Wagen fahren auf Schienen am Flussufer.',a:'f'},
+  {s:'Der Erfinder der Bahn erlebte die Eröffnung nicht mehr.',a:'r'},
+  {s:'Der Kaiser hat die Bahn schon vor der Eröffnung getestet.',a:'r'},
+  {s:'Die Bürger waren von Anfang an einhellig begeistert.',a:'f'},
+  {s:'Eine Fahrt kostet zehn Pfennig.',a:'n'}
+ ],
+ um:[
+  {alt:'…, der die Vollendung desselben leider nicht mehr erleben durfte.',neu:'…, der leider starb, bevor das Werk fertig war.',note:'Nominalstil (die Vollendung) → Nebensatz (bevor … fertig war). „desselben“ → „des Werkes“.'},
+  {alt:'Nunmehr dürfte sich manche Besorgnis gelegt haben.',neu:'Inzwischen sind viele Sorgen vermutlich kleiner geworden.',note:'„dürfte … gelegt haben“ = vermutlich hat sich … gelegt. Nunmehr → inzwischen/jetzt.'}
+ ]},
+{id:'wahlrecht',nr:4,jahr:1919,ort:'Berlin, den 20. Januar 1919.',rubrik:'Politik',
+ title:'Zum ersten Male an der Wahlurne',sub:'Die Frauen wählen die Nationalversammlung',
+ text:`Der gestrige Sonntag wird {in die Geschichte eingehen}: Zum ersten Male waren in ganz Deutschland auch die Frauen {aufgerufen}, ihre {Stimme abzugeben}. Vor den Wahllokalen bildeten sich {vielerorts} lange Schlangen, und den Berichten {zufolge} {machten} die Wählerinnen von ihrem neuen Rechte in {überaus} großer Zahl {Gebrauch}. Noch vor wenigen Jahren {hätte} kaum jemand für möglich {gehalten}, was {nunmehr} Wirklichkeit geworden ist. Jahrzehntelang hatten Frauenvereine {unermüdlich} für das Stimmrecht {gestritten}, waren dabei jedoch vielfach auf Spott und Ablehnung {gestoßen}. Erst der {Umsturz} des vergangenen Novembers brachte die {ersehnte} Wende. Die gewählte Nationalversammlung, die in Kürze in Weimar {zusammentreten} soll, hat die schwierige Aufgabe, dem Lande eine neue Verfassung zu geben. Unter den Abgeordneten werden sich, {soweit} {bislang} bekannt, mehrere Dutzend Frauen befinden. Man darf gespannt sein, in welcher Weise sie die Beratungen {bereichern} werden.`,
+ gl:{
+  'in die Geschichte eingehen':['historisch bedeutend werden','Feste Wendung, heute sehr gebräuchlich.'],
+  'aufgerufen':['aufgefordert','zu etwas aufgerufen sein = aufgefordert sein. „zur Wahl aufrufen“.'],
+  'Stimme abzugeben':['zu wählen','seine Stimme abgeben = wählen. Nomen-Verb-Verbindung.'],
+  'vielerorts':['an vielen Orten','Gehoben, heute noch in Zeitungen.'],
+  'zufolge':['laut','„den Berichten zufolge“: zufolge steht NACH dem Nomen und verlangt Dativ.'],
+  'machten':['nutzten','von etwas Gebrauch machen = etwas nutzen. Nomen-Verb-Verbindung.'],
+  'Gebrauch':['Nutzung','Teil von „Gebrauch machen von“.'],
+  'überaus':['sehr, äußerst','Gehoben.'],
+  'hätte':['(hätte gedacht)','Konjunktiv II Vergangenheit: etwas Irreales in der Vergangenheit. „hätte … für möglich gehalten“.'],
+  'gehalten':['gedacht','etwas für möglich halten = glauben, dass es möglich ist.'],
+  'nunmehr':['jetzt','Gehoben.'],
+  'unermüdlich':['ohne aufzugeben','Heute noch üblich: „sich unermüdlich einsetzen“.'],
+  'gestritten':['gekämpft','für etwas streiten (alt/gehoben) = für etwas kämpfen. Heute meist: sich für etwas einsetzen.'],
+  'gestoßen':['begegnet','auf Ablehnung / Widerstand stoßen = Ablehnung erfahren. Sehr nützlich!'],
+  'Umsturz':['Revolution','Gemeint ist die Novemberrevolution 1918.'],
+  'ersehnte':['lang gewünschte','ersehnen = sich sehr wünschen.'],
+  'zusammentreten':['sich versammeln','Fachwort für Parlamente und Gremien: „Der Ausschuss tritt morgen zusammen.“'],
+  'soweit':['nach dem, was','„soweit bekannt“ = nach dem, was man bisher weiß.'],
+  'bislang':['bisher','Heute sehr gebräuchlich.'],
+  'bereichern':['wertvoller machen','etwas bereichern = etwas Positives hinzufügen.']
+ },
+ tf:[
+  {s:'Die Wahl fand an einem Sonntag statt.',a:'r'},
+  {s:'Nur wenige Frauen nutzten ihr neues Wahlrecht.',a:'f'},
+  {s:'Die Frauenvereine wurden lange Zeit nicht ernst genommen.',a:'r'},
+  {s:'Die neue Verfassung war am Wahltag bereits beschlossen.',a:'f'},
+  {s:'Die meisten weiblichen Abgeordneten waren Lehrerinnen.',a:'n'}
+ ],
+ um:[
+  {alt:'Den Berichten zufolge machten die Wählerinnen von ihrem neuen Rechte in überaus großer Zahl Gebrauch.',neu:'Laut Berichten haben sehr viele Wählerinnen ihr neues Recht genutzt.',note:'„zufolge“ → „laut“. „Gebrauch machen von“ → „nutzen“. „dem Rechte“: altes Dativ-e, heute „dem Recht“.'},
+  {alt:'Noch vor wenigen Jahren hätte kaum jemand für möglich gehalten, was nunmehr Wirklichkeit geworden ist.',neu:'Noch vor ein paar Jahren hätte fast niemand gedacht, dass das jetzt wahr werden würde.',note:'Konjunktiv II Vergangenheit bleibt! Nur der Wortschatz wird moderner.'}
+ ]}
+];
+
+/* ---------- Alte Zeitung: logic ---------- */
+(function(){
+  S.zeitung=S.zeitung&&typeof S.zeitung==='object'?S.zeitung:{};
+  const Z=S.zeitung;Z.read=Z.read||{};Z.saved=Z.saved||{};
+  let zi=Math.min(Z.last||0,ZEITUNG.length-1),umI=0;
+  const plain=t=>t.replace(/[{}]/g,'');
+  function picker(){
+    $('#zt-pick').innerHTML=ZEITUNG.map((a,i)=>`<button class="fchip" data-i="${i}" aria-pressed="${i===zi}">Nr. ${a.nr} · ${a.jahr}${Z.read[a.id]?' ✓':''}</button>`).join('');
+    $$('#zt-pick .fchip').forEach(b=>b.onclick=()=>{zi=+b.dataset.i;Z.last=zi;save();render();});
+  }
+  function render(){
+    const A=ZEITUNG[zi];umI=0;picker();
+    $('#zt-rubrik').textContent=A.rubrik;
+    $('#zt-ort').textContent=A.ort;
+    $('#zt-title').textContent=A.title;
+    $('#zt-sub').textContent=A.sub;
+    const parts=A.text.split(/\{([^}]+)\}/);
+    $('#zt-body').innerHTML='<p>'+parts.map((p,i)=>i%2?`<button type="button" class="gl${Z.saved[A.id+':'+p]?' saved':''}" data-g="${esc(p)}">${esc(p)}</button>`:esc(p)).join('')+'</p>';
+    const n=Object.keys(A.gl).length,sv=Object.keys(A.gl).filter(k=>Z.saved[A.id+':'+k]).length;
+    $('#zt-meta').textContent=`${n} markierte Ausdrücke · ${sv} gemerkt`;
+    $('#zt-gloss').innerHTML='<p class="empty" style="padding:0">Tippe auf ein unterstrichenes Wort. Du siehst die heutige Bedeutung und kannst es ins Fehlerheft legen; dort kommt es zur Wiederholung zurück.</p>';
+    renderTf();renderUm();
+  }
+  function gloss(key,btn){
+    const A=ZEITUNG[zi],g=A.gl[key];if(!g)return;
+    $$('#zt-body .gl').forEach(b=>b.classList.toggle('on',b===btn));
+    const id=A.id+':'+key,saved=!!Z.saved[id];
+    const sent=(plain(A.text).match(/[^.!?:;]*[.!?:;]/g)||[]).find(s=>s.includes(key))||'';
+    $('#zt-gloss').innerHTML=`<p class="gw">${esc(key)}</p><p class="gm">heute: <b>${esc(g[0])}</b></p><p class="ex" style="margin-top:6px">${esc(g[1])}</p>
+      <div class="row" style="margin-top:12px"><button class="btn${saved?' ghost':''}" id="zt-save" ${saved?'disabled':''}>${saved?'Im Fehlerheft':'Merken'}</button><button class="btn ghost" id="zt-say">Anhören</button></div>`;
+    $('#zt-save').onclick=()=>{Z.saved[id]=1;save();addError({k:'alt',q:key+(sent?' — „'+sent.trim()+'“':''),a:g[0],ex:esc(g[1])});btn.classList.add('saved');gloss(key,btn);
+      const n=Object.keys(A.gl).length,sv=Object.keys(A.gl).filter(k=>Z.saved[A.id+':'+k]).length;$('#zt-meta').textContent=`${n} markierte Ausdrücke · ${sv} gemerkt`;};
+    $('#zt-say').onclick=()=>{if(!ttsSpeak(sent||key,0.9))$('#zt-say').textContent='Nicht verfügbar';};
+  }
+  $('#zt-body').addEventListener('click',e=>{const b=e.target.closest('.gl');if(b)gloss(b.dataset.g,b);});
+  const LBL={r:'richtig',f:'falsch',n:'nicht im Text'};
+  function renderTf(){
+    const A=ZEITUNG[zi];
+    $('#zt-tf').innerHTML=A.tf.map((t,i)=>`<div class="tf-row" data-i="${i}"><span>${esc(t.s)}</span><div class="seg" role="group" aria-label="Aussage ${i+1}">${['r','f','n'].map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${LBL[v]}</button>`).join('')}</div></div>`).join('');
+    $$('#zt-tf .seg button').forEach(b=>b.onclick=()=>{$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');});
+    $('#zt-res').textContent='';
+  }
+  $('#zt-check').onclick=()=>{
+    const A=ZEITUNG[zi];let ok=0;
+    $$('#zt-tf .tf-row').forEach(row=>{const t=A.tf[row.dataset.i],p=$('[aria-pressed="true"]',row),r=!!p&&p.dataset.v===t.a;if(r)ok++;else addError({k:'lesen',q:t.s,a:LBL[t.a],ex:esc('Alte Zeitung: '+A.title)});row.classList.toggle('right',r);row.classList.toggle('wrong',!r);
+      const old=$('.sol',row);if(old)old.remove();if(!r)row.insertAdjacentHTML('beforeend',`<span class="sol">✗ Lösung: ${LBL[t.a]}</span>`);else row.insertAdjacentHTML('beforeend','<span class="sol ok">✓</span>');});
+    $('#zt-res').innerHTML=`<b>${ok} von ${A.tf.length}</b> richtig. ${ok===A.tf.length?'Ausgezeichnet.':'„Nicht im Text“ ist die Falle: Wähle es nur, wenn der Text dazu wirklich nichts sagt.'}`;
+    Z.read[A.id]=1;save();picker();markDone('zeitung');
+  };
+  $('#zt-reset').onclick=renderTf;
+  function renderUm(){
+    const A=ZEITUNG[zi],u=A.um[umI];
+    $('#zt-um-meta').textContent=`Satz ${umI+1} von ${A.um.length}`;
+    $('#zt-um').innerHTML=`<p class="zt-alt">${esc(u.alt)}</p><label class="kicker" for="zt-um-in" style="display:block;margin:14px 0 6px">Dein Satz in heutigem Deutsch</label><textarea id="zt-um-in" rows="3"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="zt-um-show">Vergleichen</button></div><div id="zt-um-sol" hidden><p class="to" style="margin-top:14px"><span class="mark on">${esc(u.neu)}</span></p><p class="ex" style="margin-top:6px">${esc(u.note)}</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="zt-um-ok">Passt so</button><button class="btn ghost" id="zt-um-again">Noch unsicher</button></div></div>`;
+    $('#zt-um-show').onclick=()=>{$('#zt-um-sol').hidden=false;$('#zt-um-show').hidden=true;};
+    const next=()=>{umI=(umI+1)%A.um.length;renderUm();};
+    $('#zt-um-ok').onclick=next;
+    $('#zt-um-again').onclick=()=>{addError({k:'para',q:u.alt,a:u.neu,ex:esc(u.note)});next();};
+  }
+  const fr=$('#zt-fraktur');fr.checked=!!Z.fraktur;$('#zt-paper').classList.toggle('fraktur',fr.checked);
+  fr.onchange=()=>{Z.fraktur=fr.checked;save();$('#zt-paper').classList.toggle('fraktur',fr.checked);};
+  $('#zt-read').onclick=()=>{const A=ZEITUNG[zi];if(!ttsSpeak(A.title+'. '+plain(A.text),0.9))$('#zt-read').textContent='Vorlesen nicht verfügbar';};
+  $('#zt-stop').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}};
+  render();
+})();
+
+
+const BERLIN_ILL={"alex": "<svg class=\"ill\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"Alexanderplatz mit Fernsehturm, Weltzeituhr und Straßenbahn\"><path class=\"s\" d=\"M10 205H390\"/><rect class=\"s\" x=\"20\" y=\"150\" width=\"40\" height=\"55\"/><rect class=\"s\" x=\"26.2\" y=\"156.2\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"37.5\" y=\"156.2\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"48.8\" y=\"156.2\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"26.2\" y=\"168.4\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"37.5\" y=\"168.4\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"48.8\" y=\"168.4\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"26.2\" y=\"180.6\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"37.5\" y=\"180.6\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"48.8\" y=\"180.6\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"26.2\" y=\"192.8\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"37.5\" y=\"192.8\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"48.8\" y=\"192.8\" width=\"5\" height=\"6\"/><rect class=\"p\" x=\"258\" y=\"118\" width=\"74\" height=\"87\"/><rect class=\"s\" x=\"258\" y=\"118\" width=\"74\" height=\"87\"/><rect class=\"s\" x=\"263.4\" y=\"123.6\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"274.9\" y=\"123.6\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"286.3\" y=\"123.6\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"297.7\" y=\"123.6\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"309.1\" y=\"123.6\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"320.6\" y=\"123.6\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"263.4\" y=\"135.2\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"274.9\" y=\"135.2\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"286.3\" y=\"135.2\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"297.7\" y=\"135.2\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"309.1\" y=\"135.2\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"320.6\" y=\"135.2\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"263.4\" y=\"146.9\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"274.9\" y=\"146.9\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"286.3\" y=\"146.9\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"297.7\" y=\"146.9\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"309.1\" y=\"146.9\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"320.6\" y=\"146.9\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"263.4\" y=\"158.5\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"274.9\" y=\"158.5\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"286.3\" y=\"158.5\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"297.7\" y=\"158.5\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"309.1\" y=\"158.5\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"320.6\" y=\"158.5\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"263.4\" y=\"170.1\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"274.9\" y=\"170.1\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"286.3\" y=\"170.1\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"297.7\" y=\"170.1\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"309.1\" y=\"170.1\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"320.6\" y=\"170.1\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"263.4\" y=\"181.8\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"274.9\" y=\"181.8\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"286.3\" y=\"181.8\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"297.7\" y=\"181.8\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"309.1\" y=\"181.8\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"320.6\" y=\"181.8\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"263.4\" y=\"193.4\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"274.9\" y=\"193.4\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"286.3\" y=\"193.4\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"297.7\" y=\"193.4\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"309.1\" y=\"193.4\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"320.6\" y=\"193.4\" width=\"6\" height=\"6\"/><rect class=\"s\" x=\"338\" y=\"142\" width=\"48\" height=\"63\"/><rect class=\"s\" x=\"343.6\" y=\"147.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"354.2\" y=\"147.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"364.8\" y=\"147.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"375.4\" y=\"147.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"343.6\" y=\"159.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"354.2\" y=\"159.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"364.8\" y=\"159.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"375.4\" y=\"159.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"343.6\" y=\"170.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"354.2\" y=\"170.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"364.8\" y=\"170.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"375.4\" y=\"170.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"343.6\" y=\"182.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"354.2\" y=\"182.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"364.8\" y=\"182.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"375.4\" y=\"182.0\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"343.6\" y=\"193.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"354.2\" y=\"193.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"364.8\" y=\"193.5\" width=\"5\" height=\"6\"/><rect class=\"s\" x=\"375.4\" y=\"193.5\" width=\"5\" height=\"6\"/><path class=\"s\" d=\"M186 205L193 190L197 108M214 205L207 190L203 108\"/><circle class=\"a\" cx=\"200\" cy=\"86\" r=\"23\"/><circle class=\"s\" cx=\"200\" cy=\"86\" r=\"23\"/><path class=\"s\" d=\"M178 80Q200 88 222 80M177 91Q200 99 223 91\"/><path class=\"s\" d=\"M197 63V40H203V63M200 40V10M196 52H204\"/><path class=\"s\" d=\"M95 205V158M86 205H104\"/><rect class=\"a\" x=\"72\" y=\"136\" width=\"46\" height=\"22\" rx=\"3\"/><rect class=\"s\" x=\"72\" y=\"136\" width=\"46\" height=\"22\" rx=\"3\"/><path class=\"s\" d=\"M84 136V158M95 136V158M106 136V158M95 136V124\"/><circle class=\"f\" cx=\"95\" cy=\"112\" r=\"3\"/><ellipse class=\"s\" cx=\"95\" cy=\"112\" rx=\"14\" ry=\"5\"/><ellipse class=\"s\" cx=\"95\" cy=\"112\" rx=\"14\" ry=\"5\" transform=\"rotate(60 95 112)\"/><ellipse class=\"s\" cx=\"95\" cy=\"112\" rx=\"14\" ry=\"5\" transform=\"rotate(-60 95 112)\"/><path class=\"s\" d=\"M112 168H250\" stroke-dasharray=\"2 5\"/><path class=\"s\" d=\"M146 180L152 168L158 180\"/><rect class=\"p\" x=\"122\" y=\"180\" width=\"62\" height=\"22\" rx=\"6\"/><rect class=\"s\" x=\"122\" y=\"180\" width=\"62\" height=\"22\" rx=\"6\"/><path class=\"s\" d=\"M128 186H178V193H128Z\"/><circle class=\"f\" cx=\"135\" cy=\"203\" r=\"2.5\"/><circle class=\"f\" cx=\"171\" cy=\"203\" r=\"2.5\"/></svg>", "tor": "<svg class=\"ill\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"Brandenburger Tor mit Quadriga\"><path class=\"s\" d=\"M10 205H390\"/><path class=\"s\" d=\"M56 205V196H344V205\"/><rect class=\"s\" x=\"18\" y=\"140\" width=\"40\" height=\"65\"/><path class=\"s\" d=\"M15 140L38 125L61 140Z\"/><rect class=\"s\" x=\"31\" y=\"168\" width=\"14\" height=\"28\"/><rect class=\"s\" x=\"342\" y=\"140\" width=\"40\" height=\"65\"/><path class=\"s\" d=\"M339 140L362 125L385 140Z\"/><rect class=\"s\" x=\"355\" y=\"168\" width=\"14\" height=\"28\"/><rect class=\"a\" x=\"66\" y=\"92\" width=\"268\" height=\"18\"/><rect class=\"s\" x=\"66\" y=\"92\" width=\"268\" height=\"18\"/><path class=\"s\" d=\"M66 101H334\"/><path class=\"s\" d=\"M128 92V80H272V92M148 80V68H252V80\"/><rect class=\"s\" x=\"80\" y=\"112\" width=\"12\" height=\"84\"/><path class=\"s\" d=\"M78 112H94M84 116V192M88 116V192\"/><rect class=\"s\" x=\"118\" y=\"112\" width=\"12\" height=\"84\"/><path class=\"s\" d=\"M116 112H132M122 116V192M126 116V192\"/><rect class=\"s\" x=\"156\" y=\"112\" width=\"12\" height=\"84\"/><path class=\"s\" d=\"M154 112H170M160 116V192M164 116V192\"/><rect class=\"s\" x=\"232\" y=\"112\" width=\"12\" height=\"84\"/><path class=\"s\" d=\"M230 112H246M236 116V192M240 116V192\"/><rect class=\"s\" x=\"270\" y=\"112\" width=\"12\" height=\"84\"/><path class=\"s\" d=\"M268 112H284M274 116V192M278 116V192\"/><rect class=\"s\" x=\"308\" y=\"112\" width=\"12\" height=\"84\"/><path class=\"s\" d=\"M306 112H322M312 116V192M316 116V192\"/><path class=\"s\" d=\"M190 66V52H210V66\"/><path class=\"s\" d=\"M200 52V32\"/><circle class=\"s\" cx=\"200\" cy=\"28\" r=\"3.5\"/><path class=\"s\" d=\"M197 36Q186 30 184 42M203 36Q214 30 216 42\"/><path class=\"s\" d=\"M205 50L213 16\"/><circle class=\"s\" cx=\"213.5\" cy=\"13\" r=\"4.5\"/><ellipse class=\"s\" cx=\"156\" cy=\"58\" rx=\"8\" ry=\"4\"/><path class=\"s\" d=\"M150 56L146 46L142 47M151 61V66M161 61V66\"/><ellipse class=\"s\" cx=\"172\" cy=\"58\" rx=\"8\" ry=\"4\"/><path class=\"s\" d=\"M166 56L162 46L158 47M167 61V66M177 61V66\"/><ellipse class=\"s\" cx=\"228\" cy=\"58\" rx=\"8\" ry=\"4\"/><path class=\"s\" d=\"M234 56L238 46L242 47M223 61V66M233 61V66\"/><ellipse class=\"s\" cx=\"244\" cy=\"58\" rx=\"8\" ry=\"4\"/><path class=\"s\" d=\"M250 56L254 46L258 47M239 61V66M249 61V66\"/></svg>", "reichstag": "<svg class=\"ill\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"Reichstagsgebäude mit gläserner Kuppel\"><path class=\"s\" d=\"M10 205H390\"/><path class=\"a\" d=\"M155 96A45 46 0 0 1 245 96Z\"/><path class=\"s\" d=\"M155 96A45 46 0 0 1 245 96\"/><path class=\"s\" d=\"M200 50V96M200 50Q178 62 172 96M200 50Q222 62 228 96M200 50Q166 64 160 96M200 50Q234 64 240 96\"/><path class=\"s\" d=\"M163 80Q200 72 237 80M176 62Q200 57 224 62\" stroke-dasharray=\"3 3\"/><path class=\"s\" d=\"M190 50H210\"/><rect class=\"p\" x=\"40\" y=\"112\" width=\"320\" height=\"93\"/><rect class=\"s\" x=\"40\" y=\"112\" width=\"320\" height=\"93\"/><rect class=\"p\" x=\"40\" y=\"90\" width=\"50\" height=\"115\"/><rect class=\"s\" x=\"40\" y=\"90\" width=\"50\" height=\"115\"/><path class=\"s\" d=\"M37 90H93M37 96H93\"/><rect class=\"s\" x=\"51.3\" y=\"109.4\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"70.7\" y=\"109.4\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"51.3\" y=\"130.8\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"70.7\" y=\"130.8\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"51.3\" y=\"152.2\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"70.7\" y=\"152.2\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"51.3\" y=\"173.6\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"70.7\" y=\"173.6\" width=\"8\" height=\"12\"/><rect class=\"p\" x=\"310\" y=\"90\" width=\"50\" height=\"115\"/><rect class=\"s\" x=\"310\" y=\"90\" width=\"50\" height=\"115\"/><path class=\"s\" d=\"M307 90H363M307 96H363\"/><rect class=\"s\" x=\"321.3\" y=\"109.4\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"340.7\" y=\"109.4\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"321.3\" y=\"130.8\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"340.7\" y=\"130.8\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"321.3\" y=\"152.2\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"340.7\" y=\"152.2\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"321.3\" y=\"173.6\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"340.7\" y=\"173.6\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"100.5\" y=\"132.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"117.0\" y=\"132.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"133.5\" y=\"132.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"100.5\" y=\"153.0\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"117.0\" y=\"153.0\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"133.5\" y=\"153.0\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"100.5\" y=\"173.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"117.0\" y=\"173.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"133.5\" y=\"173.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"258.5\" y=\"132.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"275.0\" y=\"132.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"291.5\" y=\"132.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"258.5\" y=\"153.0\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"275.0\" y=\"153.0\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"291.5\" y=\"153.0\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"258.5\" y=\"173.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"275.0\" y=\"173.5\" width=\"8\" height=\"12\"/><rect class=\"s\" x=\"291.5\" y=\"173.5\" width=\"8\" height=\"12\"/><path class=\"p\" d=\"M148 118L200 94L252 118Z\"/><path class=\"s\" d=\"M148 118L200 94L252 118Z\"/><circle class=\"s\" cx=\"200\" cy=\"108\" r=\"4\"/><rect class=\"s\" x=\"148\" y=\"118\" width=\"104\" height=\"10\"/><text x=\"200\" y=\"125.5\" text-anchor=\"middle\" class=\"ill-t\">DEM DEUTSCHEN VOLKE</text><rect class=\"s\" x=\"158.0\" y=\"130\" width=\"8\" height=\"64\"/><rect class=\"s\" x=\"174.5\" y=\"130\" width=\"8\" height=\"64\"/><rect class=\"s\" x=\"191.0\" y=\"130\" width=\"8\" height=\"64\"/><rect class=\"s\" x=\"207.5\" y=\"130\" width=\"8\" height=\"64\"/><rect class=\"s\" x=\"224.0\" y=\"130\" width=\"8\" height=\"64\"/><rect class=\"s\" x=\"240.5\" y=\"130\" width=\"8\" height=\"64\"/><path class=\"s\" d=\"M140 205V200H260V205M150 200V196H250V200\"/></svg>", "mauer": "<svg class=\"ill\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"Bemalte Mauer der East Side Gallery an der Spree, dahinter der Fernsehturm\"><path class=\"s\" d=\"M330 112V44M327 112L330 60L333 112\"/><circle class=\"s\" cx=\"330\" cy=\"46\" r=\"7\"/><path class=\"s\" d=\"M330 39V20\"/><path class=\"s\" d=\"M10 207Q30 202 50 207T90 207T130 207T170 207T210 207T250 207T290 207T330 207T370 207T410 207\"/><path class=\"s\" d=\"M30 215Q50 210 70 215T110 215T150 215T190 215T230 215T270 215T310 215T350 215\"/><rect class=\"p\" x=\"16\" y=\"118\" width=\"368\" height=\"80\"/><rect class=\"s\" x=\"16\" y=\"118\" width=\"368\" height=\"80\"/><rect class=\"p\" x=\"12\" y=\"110\" width=\"376\" height=\"10\" rx=\"5\"/><rect class=\"s\" x=\"12\" y=\"110\" width=\"376\" height=\"10\" rx=\"5\"/><path class=\"s\" d=\"M10 198H390\"/><path class=\"s\" d=\"M62 120V198\"/><path class=\"s\" d=\"M108 120V198\"/><path class=\"s\" d=\"M154 120V198\"/><path class=\"s\" d=\"M200 120V198\"/><path class=\"s\" d=\"M246 120V198\"/><path class=\"s\" d=\"M292 120V198\"/><path class=\"s\" d=\"M338 120V198\"/><circle class=\"a\" cx=\"39\" cy=\"156\" r=\"17\"/><path class=\"s\" d=\"M39 132V138M39 174V180M15 156H21M57 156H63M22 139L26 143M52 169L56 173M56 139L52 143M26 169L22 173\"/><path class=\"s\" d=\"M70 170L80 140L90 170L100 140L104 156\"/><path class=\"a\" d=\"M131 176C108 160 112 140 124 140C130 140 131 146 131 148C131 146 132 140 138 140C150 140 154 160 131 176Z\"/><path class=\"s\" d=\"M131 176C108 160 112 140 124 140C130 140 131 146 131 148C131 146 132 140 138 140C150 140 154 160 131 176Z\"/><text x=\"177\" y=\"166\" text-anchor=\"middle\" class=\"ill-big\">1989</text><ellipse class=\"s\" cx=\"223\" cy=\"158\" rx=\"16\" ry=\"9\"/><circle class=\"a\" cx=\"223\" cy=\"158\" r=\"6\"/><circle class=\"s\" cx=\"223\" cy=\"158\" r=\"6\"/><path class=\"s\" d=\"M246 178Q256 130 268 178M262 150Q274 136 282 160\"/><circle class=\"a\" cx=\"315\" cy=\"152\" r=\"6\"/><ellipse class=\"s\" cx=\"315\" cy=\"140\" rx=\"5\" ry=\"8\" transform=\"rotate(0 315 152)\"/><ellipse class=\"s\" cx=\"315\" cy=\"140\" rx=\"5\" ry=\"8\" transform=\"rotate(60 315 152)\"/><ellipse class=\"s\" cx=\"315\" cy=\"140\" rx=\"5\" ry=\"8\" transform=\"rotate(120 315 152)\"/><ellipse class=\"s\" cx=\"315\" cy=\"140\" rx=\"5\" ry=\"8\" transform=\"rotate(180 315 152)\"/><ellipse class=\"s\" cx=\"315\" cy=\"140\" rx=\"5\" ry=\"8\" transform=\"rotate(240 315 152)\"/><ellipse class=\"s\" cx=\"315\" cy=\"140\" rx=\"5\" ry=\"8\" transform=\"rotate(300 315 152)\"/><path class=\"s\" d=\"M315 166V180\"/><path class=\"s\" d=\"M342 156Q350 144 358 154Q366 144 374 156M358 154V162\"/><path class=\"s\" d=\"M352 168Q358 172 364 168\"/></svg>", "museum": "<svg class=\"ill\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"Altes Museum auf der Museumsinsel mit Säulenhalle, dahinter die Kuppel des Doms\"><path class=\"s\" d=\"M300 100Q300 58 335 52Q370 58 370 100\"/><path class=\"s\" d=\"M335 52V40M331 40H339M335 40V32\"/><circle class=\"s\" cx=\"335\" cy=\"44\" r=\"3\"/><path class=\"s\" d=\"M10 207Q30 202 50 207T90 207T130 207T170 207T210 207T250 207T290 207T330 207T370 207T410 207\"/><rect class=\"p\" x=\"150\" y=\"82\" width=\"100\" height=\"18\"/><rect class=\"s\" x=\"150\" y=\"82\" width=\"100\" height=\"18\"/><rect class=\"a\" x=\"46\" y=\"98\" width=\"308\" height=\"16\"/><rect class=\"s\" x=\"46\" y=\"98\" width=\"308\" height=\"16\"/><path class=\"s\" d=\"M46 104H354\"/><rect class=\"p\" x=\"50\" y=\"114\" width=\"300\" height=\"60\"/><path class=\"s\" d=\"M58 120H342\"/><rect class=\"s\" x=\"58.0\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"74.4\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"90.7\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"107.1\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"123.4\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"139.8\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"156.1\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"172.5\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"188.8\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"205.2\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"221.5\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"237.9\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"254.2\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"270.6\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"286.9\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"303.3\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"319.6\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"336.0\" y=\"114\" width=\"6\" height=\"60\"/><rect class=\"s\" x=\"44\" y=\"174\" width=\"312\" height=\"12\"/><path class=\"s\" d=\"M160 186V196H240V186M168 190H232\"/><path class=\"s\" d=\"M10 196H390\"/></svg>", "tempelhof": "<svg class=\"ill\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"Tempelhofer Feld mit Drachen, altem Flughafengebäude und Rosinenbomber\"><circle class=\"a\" cx=\"68\" cy=\"50\" r=\"16\"/><circle class=\"s\" cx=\"68\" cy=\"50\" r=\"16\"/><path class=\"s\" d=\"M118 58L150 54L160 46L164 54L176 53L176 57L150 61L120 62Z\"/><path class=\"s\" d=\"M140 57L132 70M144 57L154 68\"/><path class=\"s\" d=\"M150 80Q156 72 162 80\"/><path class=\"s\" d=\"M150 80L156 90L162 80\"/><rect class=\"s\" x=\"153.5\" y=\"90\" width=\"5\" height=\"5\"/><path class=\"p\" d=\"M20 150V138Q200 102 380 138V150Z\"/><path class=\"s\" d=\"M20 150V138Q200 102 380 138V150\"/><path class=\"s\" d=\"M20 144Q200 110 380 144\"/><path class=\"s\" d=\"M36 149V146\"/><path class=\"s\" d=\"M50 149V146\"/><path class=\"s\" d=\"M64 149V146\"/><path class=\"s\" d=\"M78 149V146\"/><path class=\"s\" d=\"M92 149V146\"/><path class=\"s\" d=\"M106 149V146\"/><path class=\"s\" d=\"M120 149V146\"/><path class=\"s\" d=\"M134 149V146\"/><path class=\"s\" d=\"M148 149V146\"/><path class=\"s\" d=\"M162 149V146\"/><path class=\"s\" d=\"M176 149V146\"/><path class=\"s\" d=\"M190 149V146\"/><path class=\"s\" d=\"M204 149V146\"/><path class=\"s\" d=\"M218 149V146\"/><path class=\"s\" d=\"M232 149V146\"/><path class=\"s\" d=\"M246 149V146\"/><path class=\"s\" d=\"M260 149V146\"/><path class=\"s\" d=\"M274 149V146\"/><path class=\"s\" d=\"M288 149V146\"/><path class=\"s\" d=\"M302 149V146\"/><path class=\"s\" d=\"M316 149V146\"/><path class=\"s\" d=\"M330 149V146\"/><path class=\"s\" d=\"M344 149V146\"/><path class=\"s\" d=\"M358 149V146\"/><path class=\"s\" d=\"M372 149V146\"/><path class=\"s\" d=\"M10 150H390\"/><path class=\"s\" d=\"M150 218L194 152M250 218L206 152\"/><path class=\"s\" d=\"M200 154V218\" stroke-dasharray=\"6 6\"/><path class=\"a\" d=\"M300 28L313 44L300 62L287 44Z\"/><path class=\"s\" d=\"M300 28L313 44L300 62L287 44ZM300 28V62M287 44H313\"/><path class=\"s\" d=\"M300 62Q292 74 304 82T300 100\"/><path class=\"s\" d=\"M300 62Q320 120 336 172\"/><circle class=\"s\" cx=\"342\" cy=\"168\" r=\"4.5\"/><path class=\"s\" d=\"M342 173V192M342 192L336 205M342 192L348 205M342 179L336 172\"/><path class=\"s\" d=\"M60 190L63 184M66 190L68 185M240 198L243 191M247 198L249 192M90 176L93 170M300 186L302 180M370 196L372 190M120 205L122 199\"/></svg>"};
+/* ---------- Berlin in Kapiteln: data ---------- */
+const BERLIN=[
+{id:'alex',ill:'alex',station:'Alexanderplatz',short:'Alex',bezirk:'Mitte',title:'Der Platz, der nie fertig wird',
+ text:`Kaum ein Platz in Berlin hat sein Gesicht so oft verändert wie der Alexanderplatz. Seinen Namen {verdankt} er dem russischen Zaren Alexander I., der Berlin 1805 {einen Besuch abstattete}; zuvor war hier ein Ochsenmarkt abgehalten worden. In den Zwanzigerjahren entwickelte sich der „Alex“ zu einem der {verkehrsreichsten} Orte Europas, und Alfred Döblin {setzte} ihm 1929 mit seinem Roman „Berlin Alexanderplatz“ ein literarisches {Denkmal}. Nach den schweren Zerstörungen des Zweiten Weltkriegs gestaltete die DDR den Platz als sozialistisches Zentrum neu. Der 368 Meter hohe Fernsehturm, 1969 eröffnet, {sollte} die {Leistungsfähigkeit} des Staates {demonstrieren} und ist bis heute das höchste Bauwerk Deutschlands. Im selben Jahr wurde die Weltzeituhr aufgestellt, die {mittlerweile} als beliebter Treffpunkt {gilt}. Am 4. November 1989 versammelten sich hier Hunderttausende zu einer der größten Demonstrationen in der Geschichte der DDR und {forderten} Meinungs- und Reisefreiheit. Wenige Tage später fiel die Mauer. Heute {prägen} Kaufhäuser, Straßenbahnen und Baustellen das Bild – der Platz bleibt, was er immer war: unfertig.`,
+ gl:{
+  'verdankt':['hat ihn wegen','etwas jemandem verdanken = etwas wegen jemandem haben. „Ihren Erfolg verdankt sie ihrer Ausdauer.“'],
+  'einen Besuch abstattete':['besuchte','einen Besuch abstatten: Nomen-Verb-Verbindung, gehoben. Gut für den Nominalstil im Schreiben.'],
+  'verkehrsreichsten':['belebtesten, mit dem meisten Verkehr','Komposita mit -reich: verkehrsreich, erfolgreich, aufschlussreich.'],
+  'setzte':['(ein Denkmal setzen)','jemandem/etwas ein Denkmal setzen = an jemanden/etwas dauerhaft erinnern, ihn ehren.'],
+  'Denkmal':['Erinnerungszeichen','Hier im übertragenen Sinn: Der Roman erinnert für immer an den Platz.'],
+  'sollte':['war dazu gedacht','„sollte + Infinitiv“ in der Vergangenheit = Absicht, Zweck: Der Turm sollte zeigen …'],
+  'Leistungsfähigkeit':['Stärke, Können','leistungsfähig = fähig, viel zu leisten. Häufig in Wirtschaftstexten.'],
+  'demonstrieren':['zeigen, vorführen','Hier: deutlich zeigen. Nicht nur „auf die Straße gehen“.'],
+  'mittlerweile':['inzwischen','Sehr nützlicher Zeitausdruck, auch im Sprechen.'],
+  'gilt':['wird angesehen als','gelten als = von vielen so gesehen werden. „Er gilt als Experte.“ C1-Klassiker!'],
+  'forderten':['verlangten','fordern = mit Nachdruck verlangen. Nomen: die Forderung.'],
+  'prägen':['bestimmen, kennzeichnen','etwas prägt das Bild / die Stadt / eine Person = gibt ihr ihren Charakter.']
+ },
+ tf:[
+  {s:'Der Platz wurde nach einem russischen Herrscher benannt.',a:'r'},
+  {s:'Der Fernsehturm wurde nach der Wiedervereinigung gebaut.',a:'f'},
+  {s:'Döblins Roman erschien zu DDR-Zeiten.',a:'f'},
+  {s:'Die Demonstration am 4. November wurde von der Polizei aufgelöst.',a:'n'}
+ ],
+ sp:{q:'Beschreiben Sie einen Platz in Ihrer Heimatstadt, der sich stark verändert hat.',rm:['Früher diente der Platz als …','Inzwischen prägen … das Bild.','Was mir besonders auffällt, ist …','Ob das eine Verbesserung ist, darüber lässt sich streiten.']}},
+{id:'tor',ill:'tor',station:'Brandenburger Tor',short:'Brandenburger Tor',bezirk:'Pariser Platz',title:'Ein Tor, durch das niemand gehen durfte',
+ text:`Das Brandenburger Tor ist das bekannteste {Wahrzeichen} Berlins – und eines der {symbolträchtigsten} Bauwerke Europas. {Errichtet} wurde es zwischen 1788 und 1791 nach Plänen von Carl Gotthard Langhans, der sich an den Torbauten der Athener Akropolis {orientierte}. Die Quadriga auf dem Dach, ein von vier Pferden gezogener Wagen mit einer geflügelten Göttin, stammt von Johann Gottfried Schadow. Nachdem Napoleon Berlin 1806 {eingenommen} hatte, ließ er die Figurengruppe als {Beute} nach Paris bringen; erst 1814 kehrte sie zurück. Im 20. Jahrhundert wurde das Tor zum {Sinnbild} der deutschen Teilung: Nach dem Mauerbau 1961 lag es im {Sperrgebiet} {unmittelbar} an der Grenze und war fast drei Jahrzehnte lang für die Bevölkerung nicht {passierbar}. Als es am 22. Dezember 1989 wieder geöffnet wurde, feierten Zehntausende auf beiden Seiten. Seitdem {steht} das Tor {für} Einheit und Freiheit; Silvester wird hier ebenso gefeiert wie große Sportereignisse. Wer es heute durchschreitet, bewegt sich {buchstäblich} durch die Geschichte.`,
+ gl:{
+  'Wahrzeichen':['Symbol einer Stadt','Das Wahrzeichen von Paris ist der Eiffelturm.'],
+  'symbolträchtigsten':['mit der stärksten Symbolkraft','-trächtig = voll von: symbolträchtig, geschichtsträchtig, bedeutungsträchtig.'],
+  'Errichtet':['gebaut','errichten = (ein großes Gebäude) bauen. Gehoben, typisch in Sachtexten.'],
+  'orientierte':['nahm sich zum Vorbild','sich an etwas orientieren = etwas als Vorbild nehmen.'],
+  'eingenommen':['erobert','eine Stadt einnehmen = sie militärisch erobern. Achtung: auch „Geld/Medikamente einnehmen“.'],
+  'Beute':['geraubte Dinge','Kriegsbeute = was der Sieger mitnimmt.'],
+  'Sinnbild':['Symbol','Gehoben für Symbol. „zum Sinnbild für etwas werden“.'],
+  'Sperrgebiet':['Gebiet, das man nicht betreten darf','sperren = schließen, blockieren.'],
+  'unmittelbar':['direkt','unmittelbar an/neben/nach = direkt an/neben/nach. Sehr häufig in C1-Texten.'],
+  'passierbar':['durchquerbar','passieren = durchgehen, durchfahren. -bar = kann man: passierbar, lesbar.'],
+  'steht':['ist Symbol (für)','für etwas stehen = etwas symbolisieren, repräsentieren.'],
+  'für':['(stehen für)','Teil von „für etwas stehen“.'],
+  'buchstäblich':['wirklich, im wörtlichen Sinn','Betont, dass ein Bild wörtlich zutrifft.']
+ },
+ tf:[
+  {s:'Das Tor wurde im 18. Jahrhundert gebaut.',a:'r'},
+  {s:'Die Quadriga hat Berlin nie verlassen.',a:'f'},
+  {s:'Während der Teilung konnten die Berliner frei durch das Tor gehen.',a:'f'},
+  {s:'Langhans erhielt für den Bau eine Auszeichnung des Königs.',a:'n'}
+ ],
+ sp:{q:'Welches Bauwerk ist ein Symbol für Ihr Land? Begründen Sie Ihre Wahl.',rm:['… gilt als Sinnbild für …','Das hängt vor allem damit zusammen, dass …','Nicht zuletzt deshalb …','Für viele Menschen steht es für …']}},
+{id:'reichstag',ill:'reichstag',station:'Reichstag',bezirk:'Platz der Republik',title:'Über den Köpfen der Abgeordneten',
+ text:`Wer heute auf der gläsernen Kuppel des Reichstagsgebäudes steht, blickt buchstäblich auf die Arbeit des Parlaments hinab – und genau das ist {beabsichtigt}. Das Gebäude wurde 1894 nach {Entwürfen} des Architekten Paul Wallot fertiggestellt; die Inschrift „Dem deutschen Volke“ kam erst 1916 hinzu. Die Geschichte des Hauses {spiegelt} die {Brüche} der deutschen Geschichte {wider}: Hier {rief} Philipp Scheidemann 1918 die Republik {aus}, im Februar 1933 brannte der Plenarsaal, und die Nationalsozialisten nutzten den Brand, um Grundrechte {außer Kraft zu setzen}. 1945 wurde das schwer beschädigte Gebäude zum {Schauplatz} der letzten Kämpfe um Berlin. Während der Teilung lag es unmittelbar an der Mauer und wurde kaum genutzt. 1995 {verhüllten} die Künstler Christo und Jeanne-Claude den Bau zwei Wochen lang mit silbrigem Stoff – Millionen Menschen kamen. Anschließend baute der Brite Norman Foster das Haus um; seit 1999 {tagt} hier der Deutsche Bundestag. Die {begehbare} Kuppel soll zeigen: In einer Demokratie stehen die Bürgerinnen und Bürger über ihren {Vertretern}.`,
+ gl:{
+  'beabsichtigt':['gewollt','beabsichtigen = planen, wollen. Nomen: die Absicht.'],
+  'Entwürfen':['Plänen','der Entwurf = erster Plan, Skizze; auch: Gesetzentwurf.'],
+  'spiegelt':['(widerspiegeln)','etwas spiegelt etwas wider = zeigt es deutlich. Trennbares Verb!'],
+  'Brüche':['plötzliche Veränderungen','der Bruch = abrupte Wende, Ende einer Kontinuität.'],
+  'wider':['(widerspiegeln)','Verbzusatz von „widerspiegeln“ – steht am Satzende.'],
+  'rief':['(ausrufen)','die Republik ausrufen = offiziell erklären, dass es jetzt eine Republik gibt.'],
+  'aus':['(ausrufen)','Verbzusatz von „ausrufen“.'],
+  'außer Kraft zu setzen':['ungültig zu machen','etwas außer Kraft setzen ↔ in Kraft treten. Wichtig für Texte über Politik und Recht.'],
+  'Schauplatz':['Ort des Geschehens','der Schauplatz = Ort, an dem etwas passiert.'],
+  'verhüllten':['bedeckten vollständig','verhüllen = ganz mit Stoff bedecken. Gegenteil: enthüllen (auch: ein Geheimnis enthüllen).'],
+  'tagt':['hält Sitzungen ab','tagen = (Parlament, Ausschuss) eine Sitzung abhalten. Nomen: die Tagung.'],
+  'begehbare':['die man betreten kann','begehbar = man kann darauf gehen. Vgl. befahrbar, bewohnbar.'],
+  'Vertretern':['Repräsentanten','der Vertreter / die Vertreterin = jemand, der für andere handelt; Volksvertreter = Abgeordnete.']
+ },
+ tf:[
+  {s:'Die Inschrift war von Anfang an am Gebäude angebracht.',a:'f'},
+  {s:'Der Brand von 1933 wurde politisch ausgenutzt.',a:'r'},
+  {s:'Die Verhüllung dauerte mehrere Monate.',a:'f'},
+  {s:'Der Besuch der Kuppel ist kostenlos.',a:'n'}
+ ],
+ sp:{q:'Sollten Parlamentsgebäude für alle Bürgerinnen und Bürger offen sein? Nehmen Sie Stellung.',rm:['Ich vertrete die Auffassung, dass …','Einerseits …, andererseits …','Dagegen ließe sich einwenden, dass …','Daraus folgt für mich, dass …']}},
+{id:'mauer',ill:'mauer',station:'East Side Gallery',bezirk:'Friedrichshain',title:'„Ab sofort, unverzüglich“',
+ text:`Am Morgen des 13. August 1961 wachten die Berlinerinnen und Berliner in einer geteilten Stadt auf. Über Nacht hatte die DDR begonnen, die Sektorengrenze {abzuriegeln}; aus Stacheldraht wurde bald eine Mauer, die die Stadt 28 Jahre lang {durchschnitt}. Mindestens 140 Menschen {kamen} an der Berliner Mauer {ums Leben}, die meisten bei Fluchtversuchen. Am Abend des 9. November 1989 {verkündete} das SED-Politbüromitglied Günter Schabowski auf einer Pressekonferenz eher {beiläufig} eine neue Reiseregelung. Auf die Frage, ab wann sie gelte, antwortete er: „Das tritt nach meiner Kenntnis … ist das sofort, {unverzüglich}.“ Noch in derselben Nacht {strömten} Tausende an die Grenzübergänge, bis die Schlagbäume geöffnet wurden. Von der Mauer ist heute nur wenig {erhalten}. Das längste Stück, rund 1,3 Kilometer an der Spree, wurde 1990 von über hundert Künstlerinnen und Künstlern aus aller Welt bemalt: die East Side Gallery. Die Bilder sind {längst} zur Touristenattraktion geworden – und erinnern zugleich daran, wie schnell sich {scheinbar} {Unverrückbares} ändern kann.`,
+ gl:{
+  'abzuriegeln':['ganz zu schließen','abriegeln = komplett absperren. „Die Polizei riegelte das Gebiet ab.“'],
+  'durchschnitt':['teilte','durchschneiden (untrennbar) = mitten durch etwas gehen und es teilen.'],
+  'kamen':['(ums Leben kommen)','ums Leben kommen = sterben (bei Unfall, Gewalt). Neutraler, formeller Ausdruck.'],
+  'ums Leben':['(sterben)','Teil von „ums Leben kommen“.'],
+  'verkündete':['gab bekannt','verkünden = offiziell bekannt geben. Nomen: die Verkündung.'],
+  'beiläufig':['nebenbei, ohne Betonung','beiläufig erwähnen = so sagen, als wäre es unwichtig.'],
+  'unverzüglich':['sofort, ohne Verzögerung','Formell, oft in Verträgen und Behördenbriefen.'],
+  'strömten':['kamen in großer Zahl','strömen = (Wasser, Menschen) in großer Menge fließen/kommen.'],
+  'erhalten':['noch vorhanden','erhalten sein = noch existieren. Achtung: „einen Brief erhalten“ = bekommen.'],
+  'längst':['schon lange','„längst“ betont: schon seit langer Zeit. „Das weiß ich längst.“'],
+  'scheinbar':['dem Anschein nach (aber nicht wirklich)','scheinbar = es sieht so aus, ist aber nicht so. Nicht verwechseln mit „anscheinend“ (wahrscheinlich wirklich so).'],
+  'Unverrückbares':['etwas, das sich nicht ändern lässt','unverrückbar = fest, unveränderlich.']
+ },
+ tf:[
+  {s:'Die Mauer stand fast drei Jahrzehnte.',a:'r'},
+  {s:'Schabowski kündigte die neue Regelung ausführlich und sorgfältig vorbereitet an.',a:'f'},
+  {s:'Die East Side Gallery wurde ausschließlich von Berliner Künstlern gestaltet.',a:'f'},
+  {s:'Für die East Side Gallery muss man Eintritt bezahlen.',a:'n'}
+ ],
+ sp:{q:'Erzählen Sie von einem Ereignis, das plötzlich alles verändert hat – in Ihrem Leben oder in der Geschichte.',rm:['Niemand hätte damit gerechnet, dass …','Von einem Tag auf den anderen …','Rückblickend würde ich sagen, dass …','Was mich bis heute beschäftigt, ist …']}},
+{id:'museum',ill:'museum',station:'Museumsinsel',bezirk:'Mitte',title:'Fünf Museen auf einer Insel',
+ text:`Mitten in der Spree, im Norden einer Insel, liegt eines der {bedeutendsten} Museumsensembles der Welt. Über ein Jahrhundert lang, von 1830 bis 1930, {entstanden} hier fünf Museen: Den Anfang machte Karl Friedrich Schinkels Altes Museum mit seiner langen Säulenhalle, es folgten das Neue Museum, die Alte Nationalgalerie, das heutige Bode-Museum und schließlich das Pergamonmuseum. Die Idee dahinter war ebenso {ehrgeizig} wie {aufklärerisch}: Kunst und Wissenschaft sollten nicht länger nur dem Hof, sondern der ganzen Öffentlichkeit {zugänglich} sein. Im Zweiten Weltkrieg wurden die Gebäude schwer beschädigt; das Neue Museum stand jahrzehntelang als Ruine. Erst 2009 wurde es nach einer {behutsamen} Restaurierung durch den Architekten David Chipperfield wiedereröffnet, wobei die {Spuren} der Zerstörung {bewusst} sichtbar blieben. Hier ist auch die weltberühmte Büste der Nofretete zu sehen. Seit 1999 gehört die Museumsinsel zum UNESCO-Welterbe. Ein Besuch {lohnt sich} – {vorausgesetzt}, man bringt Zeit mit.`,
+ gl:{
+  'bedeutendsten':['wichtigsten','bedeutend = wichtig, mit großer Wirkung. Steigerung: bedeutender, am bedeutendsten.'],
+  'entstanden':['wurden gebaut','entstehen = neu da sein, gebaut/geschaffen werden. Sehr häufig in Sachtexten.'],
+  'ehrgeizig':['mit großen Zielen','ehrgeizig = will viel erreichen. Ein ehrgeiziges Projekt.'],
+  'aufklärerisch':['im Geist der Aufklärung','Die Aufklärung (18. Jh.): Wissen und Vernunft für alle.'],
+  'zugänglich':['offen, erreichbar','etwas ist jemandem zugänglich = jemand kann es nutzen/betreten. „barrierefrei zugänglich“.'],
+  'behutsamen':['vorsichtigen, sorgfältigen','behutsam = sehr vorsichtig, rücksichtsvoll.'],
+  'Spuren':['sichtbare Zeichen','die Spur = Zeichen, das etwas hinterlassen hat.'],
+  'bewusst':['absichtlich','bewusst = mit Absicht. Gegenteil: unbewusst, versehentlich.'],
+  'lohnt sich':['ist es wert','sich lohnen = es bringt etwas, ist die Mühe wert.'],
+  'vorausgesetzt':['unter der Bedingung','vorausgesetzt, (dass) … = nur wenn … Eleganter Konditionalanschluss!']
+ },
+ tf:[
+  {s:'Alle fünf Museen wurden gleichzeitig eröffnet.',a:'f'},
+  {s:'Die Museen sollten allen Menschen offenstehen.',a:'r'},
+  {s:'Beim Wiederaufbau des Neuen Museums wurden alle Kriegsschäden beseitigt.',a:'f'},
+  {s:'Die Nofretete wurde 1912 in Ägypten gefunden.',a:'n'}
+ ],
+ sp:{q:'Sollte der Eintritt in staatliche Museen kostenlos sein? Wägen Sie Argumente ab.',rm:['Für einen freien Eintritt spricht, dass …','Allerdings darf man nicht außer Acht lassen, dass …','Vorausgesetzt, dass …','Alles in allem bin ich der Meinung, dass …']}},
+{id:'tempelhof',ill:'tempelhof',station:'Tempelhofer Feld',short:'Tempelhof',bezirk:'Tempelhof',title:'Wo früher Flugzeuge landeten',
+ text:`Wo heute Menschen joggen, grillen und Drachen steigen lassen, landeten {einst} Flugzeuge {im Minutentakt}. Der Flughafen Tempelhof, dessen gewaltiges, bogenförmiges Gebäude ab 1936 errichtet wurde, schrieb 1948/49 Weltgeschichte: Als die Sowjetunion {sämtliche} Land- und Wasserwege nach West-Berlin blockierte, {versorgten} die Westalliierten die Stadt fast ein Jahr lang aus der Luft. Die Berliner nannten die Maschinen liebevoll „Rosinenbomber“, weil einige Piloten beim Anflug Süßigkeiten an kleinen Fallschirmen für die Kinder {abwarfen}. 2008 wurde der Flugbetrieb {eingestellt}. Was mit der riesigen Fläche geschehen sollte, war heftig {umstritten}: Der Senat plante Wohnungen, viele Bürgerinnen und Bürger wollten das Feld als Freiraum {bewahren}. 2014 entschieden die Berliner in einem {Volksentscheid}, dass das Feld unbebaut bleibt. Damit gehört es zu den größten innerstädtischen Freiflächen der Welt. Die Debatte ist allerdings nicht beendet – {angesichts} der Wohnungsnot wird regelmäßig über eine Bebauung der Ränder diskutiert.`,
+ gl:{
+  'einst':['früher','einst = vor langer Zeit. Gehoben.'],
+  'im Minutentakt':['jede Minute','im Takt = in regelmäßigen Abständen: im Stundentakt, im Minutentakt.'],
+  'sämtliche':['alle','sämtliche = alle ohne Ausnahme. Formell.'],
+  'versorgten':['belieferten (mit dem Nötigen)','jemanden mit etwas versorgen. Nomen: die Versorgung.'],
+  'abwarfen':['fallen ließen','abwerfen = von oben fallen lassen. Auch: „Gewinn abwerfen“ = Gewinn bringen.'],
+  'eingestellt':['beendet','den Betrieb einstellen = beenden. Achtung: „jemanden einstellen“ = anstellen.'],
+  'umstritten':['heftig diskutiert','umstritten = Menschen sind sich nicht einig. Sehr häufig in C1-Texten.'],
+  'bewahren':['erhalten, schützen','bewahren = so lassen, wie es ist; schützen.'],
+  'Volksentscheid':['Abstimmung aller Bürger','Direkte Demokratie: Die Bürger entscheiden selbst über eine Frage.'],
+  'angesichts':['wegen, mit Blick auf','angesichts + Genitiv = weil man etwas sieht/bedenkt. Typischer C1-Ausdruck!']
+ },
+ tf:[
+  {s:'Während der Blockade wurde West-Berlin über den Luftweg versorgt.',a:'r'},
+  {s:'Alle Piloten warfen regelmäßig Lebensmittelpakete für Kinder ab.',a:'f'},
+  {s:'Beim Volksentscheid stimmte die Mehrheit für Wohnungen auf dem Feld.',a:'f'},
+  {s:'Auf dem Feld finden jedes Jahr große Konzerte statt.',a:'n'}
+ ],
+ sp:{q:'Freiflächen erhalten oder neue Wohnungen bauen? Diskutieren Sie Vor- und Nachteile.',rm:['Angesichts der Wohnungsnot …','Es wäre kurzsichtig, …','Ein Kompromiss könnte darin bestehen, dass …','Unterm Strich überwiegen für mich …']}}
+];
+
+/* ---------- Berlin in Kapiteln: logic ---------- */
+(function(){
+  S.berlin=S.berlin&&typeof S.berlin==='object'?S.berlin:{};
+  const B=S.berlin;B.done=B.done||{};B.saved=B.saved||{};
+  let bi=Math.min(B.last||0,BERLIN.length-1),timer=null;
+  const LBL={r:'richtig',f:'falsch',n:'nicht im Text'};
+  const plain=t=>t.replace(/[{}]/g,'');
+  function route(){
+    const n=BERLIN.length;
+    $('#bl-route').innerHTML=`<ol class="bl-line">${BERLIN.map((c,i)=>`<li><button type="button" data-i="${i}" aria-current="${i===bi?'step':'false'}" class="${B.done[c.id]?'done':''}"><span class="dot" aria-hidden="true"></span><span class="nm">${esc(c.short||c.station)}</span></button></li>`).join('')}</ol>`;
+    $$('#bl-route button').forEach(b=>b.onclick=()=>{bi=+b.dataset.i;B.last=bi;save();render();});
+    $('#bl-progress').textContent=`${Object.keys(B.done).length} von ${n} Kapiteln geschafft`;
+  }
+  function meta(){const C=BERLIN[bi],k=Object.keys(C.gl);$('#bl-meta').textContent=`${k.length} markierte Ausdrücke · ${k.filter(x=>B.saved[C.id+':'+x]).length} gemerkt`;}
+  function render(){
+    const C=BERLIN[bi];route();
+    $('#bl-ill').innerHTML=BERLIN_ILL[C.ill];
+    $('#bl-kicker').textContent=`Kapitel ${bi+1} · ${C.station} · ${C.bezirk}`;
+    $('#bl-title').textContent=C.title;
+    const parts=C.text.split(/\{([^}]+)\}/);
+    $('#bl-text').innerHTML=parts.map((p,i)=>i%2?`<button type="button" class="gl${B.saved[C.id+':'+p]?' saved':''}" data-g="${esc(p)}">${esc(p)}</button>`:esc(p)).join('');
+    $('#bl-gloss').innerHTML='<p class="empty" style="padding:0">Tippe auf ein unterstrichenes Wort: Bedeutung, Beispiel, und mit „Merken“ landet es im Fehlerheft zur Wiederholung.</p>';
+    meta();
+    $('#bl-tf').innerHTML=C.tf.map((t,i)=>`<div class="tf-row" data-i="${i}"><span>${esc(t.s)}</span><div class="seg" role="group" aria-label="Aussage ${i+1}">${['r','f','n'].map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${LBL[v]}</button>`).join('')}</div></div>`).join('');
+    $$('#bl-tf .seg button').forEach(b=>b.onclick=()=>{$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');});
+    $('#bl-res').textContent='';
+    $('#bl-sp-q').textContent=C.sp.q;
+    $('#bl-sp-rm').innerHTML=C.sp.rm.map(r=>`<span class="chip">${esc(r)}</span>`).join('');
+    stopTimer();$('#bl-timer').textContent='1:30';
+    $('#bl-prev').disabled=bi===0;$('#bl-next').disabled=bi===BERLIN.length-1;
+  }
+  function gloss(key,btn){
+    const C=BERLIN[bi],g=C.gl[key];if(!g)return;
+    $$('#bl-text .gl').forEach(b=>b.classList.toggle('on',b===btn));
+    const id=C.id+':'+key,saved=!!B.saved[id];
+    const sent=(plain(C.text).match(/[^.!?:;–]*[.!?:;–]/g)||[]).find(s=>s.includes(key))||'';
+    $('#bl-gloss').innerHTML=`<p class="gw">${esc(key)}</p><p class="gm">bedeutet: <b>${esc(g[0])}</b></p><p class="ex" style="margin-top:6px">${esc(g[1])}</p>
+      <div class="row" style="margin-top:12px"><button class="btn${saved?' ghost':''}" id="bl-save" ${saved?'disabled':''}>${saved?'Im Fehlerheft':'Merken'}</button><button class="btn ghost" id="bl-say">Satz anhören</button></div>`;
+    $('#bl-save').onclick=()=>{B.saved[id]=1;save();addError({k:'wort',q:key+(sent?' — „'+sent.trim()+'“':''),a:g[0],ex:esc(g[1])});btn.classList.add('saved');gloss(key,btn);meta();};
+    $('#bl-say').onclick=()=>{if(!ttsSpeak(sent||key,0.95))$('#bl-say').textContent='Nicht verfügbar';};
+  }
+  $('#bl-text').addEventListener('click',e=>{const b=e.target.closest('.gl');if(b)gloss(b.dataset.g,b);});
+  $('#bl-check').onclick=()=>{
+    const C=BERLIN[bi];let ok=0;
+    $$('#bl-tf .tf-row').forEach(row=>{const t=C.tf[row.dataset.i],p=$('[aria-pressed="true"]',row),r=!!p&&p.dataset.v===t.a;if(r)ok++;else addError({k:'lesen',q:t.s,a:LBL[t.a],ex:esc('Berlin: '+C.station)});
+      row.classList.toggle('right',r);row.classList.toggle('wrong',!r);const o=$('.sol',row);if(o)o.remove();
+      row.insertAdjacentHTML('beforeend',r?'<span class="sol ok">✓</span>':`<span class="sol">✗ Lösung: ${LBL[t.a]}</span>`);});
+    $('#bl-res').innerHTML=`<b>${ok} von ${C.tf.length}</b> richtig. ${ok===C.tf.length?'Kapitel geschafft – weiter zur nächsten Station.':'Lies die Stelle noch einmal: Die Aussage steht fast nie wörtlich im Text.'}`;
+    B.done[C.id]=1;save();route();markDone('berlin');
+  };
+  $('#bl-reset').onclick=render;
+  $('#bl-read').onclick=()=>{const C=BERLIN[bi];if(!ttsSpeak(C.title+'. '+plain(C.text),0.95))$('#bl-read').textContent='Vorlesen nicht verfügbar';};
+  $('#bl-stop').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}};
+  $('#bl-prev').onclick=()=>{if(bi>0){bi--;B.last=bi;save();render();$('#berlin').scrollIntoView({block:'start'});}};
+  $('#bl-next').onclick=()=>{if(bi<BERLIN.length-1){bi++;B.last=bi;save();render();$('#berlin').scrollIntoView({block:'start'});}};
+  function stopTimer(){if(timer){clearInterval(timer);timer=null;}$('#bl-go').textContent='Sprechzeit starten';}
+  $('#bl-go').onclick=()=>{
+    if(timer){stopTimer();return;}
+    let t=90;const show=()=>$('#bl-timer').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');show();
+    $('#bl-go').textContent='Stopp';
+    timer=setInterval(()=>{t--;show();if(t<=0){stopTimer();$('#bl-timer').textContent='Zeit!';markDone('berlin');}},1000);
+  };
+  render();
+})();
 
 renderPlan();
 })();
